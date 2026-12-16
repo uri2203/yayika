@@ -56,7 +56,7 @@ serve(async (req: Request) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const { cycle_phase, cycle_day, energy_level, mood, last_checkin, streak_days, lang } = await req.json();
+    const { cycle_phase, cycle_day, energy_level, mood, last_checkin, streak_days, lang, hour } = await req.json();
     const user_id = user.id;
 
     // Determine what notification to send based on context
@@ -67,7 +67,8 @@ serve(async (req: Request) => {
       mood,
       last_checkin,
       streak_days,
-      lang: lang || "es"
+      lang: lang || "es",
+      hour: typeof hour === "number" ? hour : undefined
     });
 
     // Store notification
@@ -130,21 +131,31 @@ function generateSmartNotification(ctx: {
   last_checkin: string | null;
   streak_days: number | null;
   lang: string;
+  hour?: number;
 }): { title: string; body: string; icon: string; type: string } {
   
   const lang = ctx.lang || "es";
+  const hour = typeof ctx.hour === "number" ? ctx.hour : new Date().getUTCHours();
   
-  // Priority 1: No check-in today → remind
+  // Priority 1: No check-in today → remind, with a time-appropriate greeting.
   if (!ctx.last_checkin || ctx.last_checkin !== new Date().toISOString().split("T")[0]) {
-    const reminders: Record<string, { title: string; body: string }> = {
+    const morning: Record<string, { title: string; body: string }> = {
       es: { title: "☀️ Buenos días", body: "¿Cómo amaneciste? Haz tu check-in diario para ganar XP" },
       en: { title: "☀️ Good morning", body: "How did you wake up? Do your daily check-in to earn XP" },
       pt: { title: "☀️ Bom dia", body: "Como você acordou? Faça seu check-in diário para ganhar XP" },
       fr: { title: "☀️ Bonjour", body: "Comment t'es-tu réveillée ? Fais ton check-in quotidien" },
       de: { title: "☀️ Guten Morgen", body: "Wie bist du aufgewacht? Mache dein tägliches Check-in" }
     };
-    const r = reminders[lang] || reminders["es"];
-    return { title: r.title, body: r.body, icon: "☀️", type: "reminder" };
+    const later: Record<string, { title: string; body: string }> = {
+      es: { title: "💜 Tu check-in de hoy", body: "Aún puedes registrar tu día y ganar +10 XP" },
+      en: { title: "💜 Today's check-in", body: "You can still log your day and earn +10 XP" },
+      pt: { title: "💜 Seu check-in de hoje", body: "Você ainda pode registrar o dia e ganhar +10 XP" },
+      fr: { title: "💜 Votre check-in du jour", body: "Vous pouvez encore enregistrer votre journée et gagner +10 XP" },
+      de: { title: "💜 Dein Check-in heute", body: "Du kannst deinen Tag noch eintragen und +10 XP verdienen" }
+    };
+    const table = hour >= 6 && hour < 12 ? morning : later;
+    const r = table[lang] || table["es"];
+    return { title: r.title, body: r.body, icon: hour >= 6 && hour < 12 ? "☀️" : "💜", type: "reminder" };
   }
   
   // Priority 2: Streak milestone

@@ -136,6 +136,7 @@ const SmartPush = {
           mood: moodData?.mood || null,
           last_checkin: moodData?.check_date || null,
           streak_days: progress?.streak_days || 0,
+          hour: new Date().getHours(),
           lang: currentLang || 'es'
         })
       });
