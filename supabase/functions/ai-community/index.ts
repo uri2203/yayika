@@ -97,7 +97,7 @@ serve(async (req: Request) => {
 
         let query = supabase
           .from("yayika_community_posts")
-          .select("id, content, category_id, user_id, created_at")
+          .select("id, content, category_id, user_id, created_at, is_anonymous")
           .eq("status", "active")
           .order("created_at", { ascending: false })
           .range(offset, offset + Math.min(limit, 50) - 1);
@@ -155,7 +155,10 @@ serve(async (req: Request) => {
         const postsOut = all.map((p) => ({
           id: p.id,
           content: p.content,
-          user_name: authorMap[p.user_id]?.full_name || null,
+          // A post marked anonymous must never carry its author's name. The
+          // clients already render t('community_anonymous') when user_name is
+          // null, so hiding it here is enough.
+          user_name: p.is_anonymous ? null : (authorMap[p.user_id]?.full_name || null),
           category: translatedCategoryName(catMap[p.category_id], lang),
           category_slug: catMap[p.category_id]?.slug || null,
           created_at: p.created_at,
@@ -168,7 +171,7 @@ serve(async (req: Request) => {
       }
 
       case "createPost": {
-        const { content, category_slug = "logros", post_type = "text", achievement_type = null, achievement_data = {} } = body;
+        const { content, category_slug = "logros", post_type = "text", achievement_type = null, achievement_data = {}, is_anonymous = false } = body;
         if (!content || content.trim().length === 0) {
           return json({ error: "Content required" }, 400);
         }
@@ -200,6 +203,7 @@ serve(async (req: Request) => {
             post_type,
             achievement_type,
             achievement_data,
+            is_anonymous: is_anonymous === true,
             status: "active",
           })
           .select("id")
@@ -234,7 +238,7 @@ serve(async (req: Request) => {
       }
 
       case "addComment": {
-        const { post_id, content, parent_id = null } = body;
+        const { post_id, content, parent_id = null, is_anonymous = false } = body;
         if (!content || content.trim().length === 0) {
           return json({ error: "Content required" }, 400);
         }
@@ -254,6 +258,7 @@ serve(async (req: Request) => {
             post_id,
             content: content.trim(),
             parent_id,
+            is_anonymous: is_anonymous === true,
             status: "active",
           })
           .select("id")
@@ -266,7 +271,7 @@ serve(async (req: Request) => {
         const { post_id, limit = 20, offset = 0 } = body;
         const { data, error } = await supabase
           .from("yayika_community_comments")
-          .select("id, content, user_id, created_at")
+          .select("id, content, user_id, created_at, is_anonymous")
           .eq("post_id", post_id)
           .eq("status", "active")
           .order("created_at", { ascending: true })
@@ -279,7 +284,9 @@ serve(async (req: Request) => {
         if (userIds.length > 0) {
           const { data: authors } = await supabase
             .from("yayika_profiles")
-            .select("id, full_name, email")
+            // Never select email here: it used to be returned to every
+            // signed-in reader of the thread as comments[].user_email.
+            .select("id, full_name")
             .in("id", userIds);
           for (const a of authors || []) authorMap[a.id] = a;
         }
@@ -287,8 +294,7 @@ serve(async (req: Request) => {
         const comments = rows.map((c: any) => ({
           id: c.id,
           content: c.content,
-          user_name: authorMap[c.user_id]?.full_name || null,
-          user_email: authorMap[c.user_id]?.email || null,
+          user_name: c.is_anonymous ? null : (authorMap[c.user_id]?.full_name || null),
           created_at: c.created_at,
         }));
         return json({ comments });

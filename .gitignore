@@ -27,3 +27,5 @@ supabase/supabase/
 # Other
 stripe_links.json
 *.log
+
+_site/
