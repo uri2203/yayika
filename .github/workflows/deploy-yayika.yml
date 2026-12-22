@@ -20,14 +20,48 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      
+
+      # The artifact used to be the whole repo (path: '.'), which published the
+      # edge function sources and the internal notes on yayika.com -- e.g.
+      # yayika.com/MARKETING_GLOBAL.md and
+      # yayika.com/supabase/functions/admin-api/index.ts both returned 200.
+      # Only the static site is copied now, and the asserts below fail the
+      # build rather than let an internal path leak again.
+      - name: Stage static site
+        run: |
+          set -e
+          rm -rf _site
+          mkdir -p _site
+          tar -cf - \
+            --exclude='./_site' \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./supabase' \
+            --exclude='./qa' \
+            --exclude='./.gitignore' \
+            --exclude='*.md' \
+            . | tar -xf - -C _site
+          # Must be there: CNAME drives the custom domain.
+          test -f _site/CNAME
+          test -f _site/index.html
+          test -f _site/404.html
+          test -f _site/sw.js
+          test -f _site/js/app.js
+          # Must NOT be there.
+          test ! -e _site/supabase
+          test ! -e _site/qa
+          test ! -e _site/FIX_LOG.md
+          test ! -e _site/MARKETING_GLOBAL.md
+          test ! -e _site/js/I18N_AUDIT_REPORT.md
+          echo "Archivos publicados: $(find _site -type f | wc -l)"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
   deploy:
     environment:
