@@ -305,6 +305,20 @@ const ADMIN_FN = `${SB_URL}/functions/v1/admin-login`;
 
 let statsCache = null;
 
+// Escape every DB/user-controlled value before it goes into innerHTML
+function _esc(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+// Only plain #hex colors are allowed in inline styles
+function _avatarC(c) {
+  return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c || '') ? c : '#7B5EA7';
+}
+// IDs used inside onclick handlers / filters: UUID-safe charset only
+function _safeId(v) {
+  return String(v ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+}
+
 // Login (password verified server-side, rate-limited, never stored in client)
 async function doLogin() {
   const pass = document.getElementById('adminPass').value;
@@ -425,7 +439,7 @@ async function loadDashboard() {
 
     showTab('users');
   } catch (e) {
-    document.getElementById('tabContent').innerHTML = `<div class="empty-msg">Error cargando datos: ${e.message}</div>`;
+    document.getElementById('tabContent').innerHTML = `<div class="empty-msg">Error cargando datos: ${_esc(e.message)}</div>`;
   }
 }
 
@@ -498,32 +512,32 @@ function renderUsers() {
   const rows = list.map(u => {
     const name = u.full_name || 'Sin nombre';
     const initials = name.substring(0, 2).toUpperCase();
-    const color = u.avatar_color || '#7B5EA7';
+    const color = _avatarC(u.avatar_color);
     const date = new Date(u.created_at).toLocaleDateString('es-MX');
     const plan = u.sub?.plan || 'free';
     const planBadge = { semilla: 'badge-green', guerrera: 'badge-rosa', diamante: 'badge-oro', free: 'badge-gray' }[plan] || 'badge-gray';
     const banned = u.is_banned;
-    return `<tr onclick="viewUser('${u.id}')" style="${banned ? 'opacity:0.5' : ''}">
-      <td><div style="width:30px;height:30px;border-radius:50%;background:${color};color:white;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">${initials}</div></td>
-      <td>${name}</td>
-      <td>${u.email}</td>
-      <td><span class="badge ${planBadge}">${plan}</span></td>
+    return `<tr onclick="viewUser('${_safeId(u.id)}')" style="${banned ? 'opacity:0.5' : ''}">
+      <td><div style="width:30px;height:30px;border-radius:50%;background:${color};color:white;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">${_esc(initials)}</div></td>
+      <td>${_esc(name)}</td>
+      <td>${_esc(u.email)}</td>
+      <td><span class="badge ${planBadge}">${_esc(plan)}</span></td>
       <td>${date}</td>
       <td>${banned ? '<span class="badge badge-red">Baneado</span>' : '<span class="badge badge-green">Activo</span>'}</td>
       <td onclick="event.stopPropagation()">
         <div style="display:flex;gap:4px">
-          <button class="action-btn view" onclick="viewUser('${u.id}')">Ver</button>
-          <button class="action-btn edit" onclick="editUser('${u.id}')">Editar</button>
+          <button class="action-btn view" onclick="viewUser('${_safeId(u.id)}')">Ver</button>
+          <button class="action-btn edit" onclick="editUser('${_safeId(u.id)}')">Editar</button>
           ${banned
-            ? `<button class="action-btn unban" onclick="toggleBan('${u.id}',false)">Desbanear</button>`
-            : `<button class="action-btn ban" onclick="toggleBan('${u.id}',true)">Banear</button>`}
+            ? `<button class="action-btn unban" onclick="toggleBan('${_safeId(u.id)}',false)">Desbanear</button>`
+            : `<button class="action-btn ban" onclick="toggleBan('${_safeId(u.id)}',true)">Banear</button>`}
         </div>
       </td>
     </tr>`;
   }).join('');
   document.getElementById('tabContent').innerHTML = `
     <div class="search-bar">
-      <input class="search-input" placeholder="Buscar por nombre o email..." oninput="onSearch(this.value)" value="${searchQuery}">
+      <input class="search-input" placeholder="Buscar por nombre o email..." oninput="onSearch(this.value)" value="${_esc(searchQuery)}">
       <select class="filter-select" onchange="onFilterPlan(this.value)">
         <option value="all">Todos los planes</option>
         <option value="free" ${filterPlan==='free'?'selected':''}>Free</option>
@@ -553,7 +567,7 @@ function viewUser(id) {
   const email = u.email || 'N/A';
   const name = u.full_name || 'Sin nombre';
   const initials = name.substring(0, 2).toUpperCase();
-  const color = u.avatar_color || '#7B5EA7';
+  const color = _avatarC(u.avatar_color);
   const date = new Date(u.created_at).toLocaleDateString('es-MX');
   const plan = sub?.plan || 'free';
   const planBadge = { semilla: 'badge-green', guerrera: 'badge-rosa', diamante: 'badge-oro', free: 'badge-gray' }[plan] || 'badge-gray';
@@ -561,31 +575,31 @@ function viewUser(id) {
   document.getElementById('modalTitle').textContent = name;
   document.getElementById('modalBody').innerHTML = `
     <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
-      <div class="user-avatar-lg" style="background:${color}">${initials}</div>
+      <div class="user-avatar-lg" style="background:${color}">${_esc(initials)}</div>
       <div>
-        <div style="font-size:18px;font-weight:600">${name}</div>
-        <div style="font-size:13px;color:var(--suave)">${email}</div>
-        <div style="margin-top:4px"><span class="badge ${planBadge}">${plan}</span> ${u.is_banned ? '<span class="badge badge-red">Baneado</span>' : ''}</div>
+        <div style="font-size:18px;font-weight:600">${_esc(name)}</div>
+        <div style="font-size:13px;color:var(--suave)">${_esc(email)}</div>
+        <div style="margin-top:4px"><span class="badge ${planBadge}">${_esc(plan)}</span> ${u.is_banned ? '<span class="badge badge-red">Baneado</span>' : ''}</div>
       </div>
     </div>
     <div class="user-detail-grid">
-      <div class="detail-field"><div class="detail-label">ID</div><div class="detail-value" style="font-size:11px;font-family:monospace">${u.id}</div></div>
+      <div class="detail-field"><div class="detail-label">ID</div><div class="detail-value" style="font-size:11px;font-family:monospace">${_esc(u.id)}</div></div>
       <div class="detail-field"><div class="detail-label">Registro</div><div class="detail-value">${date}</div></div>
-      <div class="detail-field"><div class="detail-label">Plan actual</div><div class="detail-value">${plan}${sub ? ' — $' + ({semilla:5,guerrera:10,diamante:18}[plan]||0) + '/mes' : ''}</div></div>
-      <div class="detail-field"><div class="detail-label">Estado suscripción</div><div class="detail-value">${sub?.status || 'Sin suscripción'}</div></div>
+      <div class="detail-field"><div class="detail-label">Plan actual</div><div class="detail-value">${_esc(plan)}${sub ? ' — $' + ({semilla:5,guerrera:10,diamante:18}[plan]||0) + '/mes' : ''}</div></div>
+      <div class="detail-field"><div class="detail-label">Estado suscripción</div><div class="detail-value">${_esc(sub?.status || 'Sin suscripción')}</div></div>
       ${sub ? `<div class="detail-field"><div class="detail-label">Inicio</div><div class="detail-value">${new Date(sub.created_at).toLocaleDateString('es-MX')}</div></div>` : ''}
       ${sub ? `<div class="detail-field"><div class="detail-label">Próximo cobro</div><div class="detail-value">${sub.current_period_end ? new Date(sub.current_period_end).toLocaleDateString('es-MX') : 'N/A'}</div></div>` : ''}
-      ${aff ? `<div class="detail-field"><div class="detail-label">Código afiliada</div><div class="detail-value" style="font-family:monospace;color:var(--lila)">${aff.referral_code}</div></div>` : ''}
-      ${aff ? `<div class="detail-field"><div class="detail-label">Referidos</div><div class="detail-value">${aff.active_referrals || 0}</div></div>` : ''}
+      ${aff ? `<div class="detail-field"><div class="detail-label">Código afiliada</div><div class="detail-value" style="font-family:monospace;color:var(--lila)">${_esc(aff.referral_code)}</div></div>` : ''}
+      ${aff ? `<div class="detail-field"><div class="detail-label">Referidos</div><div class="detail-value">${_esc(aff.active_referrals || 0)}</div></div>` : ''}
       ${aff ? `<div class="detail-field"><div class="detail-label">Ganado total</div><div class="detail-value" style="color:var(--verde)">$${(parseFloat(aff.total_earnings)||0).toFixed(2)}</div></div>` : ''}
       ${aff ? `<div class="detail-field"><div class="detail-label">Pendiente pago</div><div class="detail-value" style="color:var(--oro)">$${(parseFloat(aff.pending_payout)||0).toFixed(2)}</div></div>` : ''}
     </div>`;
   document.getElementById('modalFooter').innerHTML = `
     <button class="action-btn secondary" onclick="closeModal()">Cerrar</button>
-    <button class="action-btn edit" onclick="closeModal();editUser('${u.id}')">Editar</button>
+    <button class="action-btn edit" onclick="closeModal();editUser('${_safeId(u.id)}')">Editar</button>
     ${u.is_banned
-      ? `<button class="action-btn unban" onclick="toggleBan('${u.id}',false);closeModal()">Desbanear</button>`
-      : `<button class="action-btn ban" onclick="toggleBan('${u.id}',true);closeModal()">Banear</button>`}`;
+      ? `<button class="action-btn unban" onclick="toggleBan('${_safeId(u.id)}',false);closeModal()">Desbanear</button>`
+      : `<button class="action-btn ban" onclick="toggleBan('${_safeId(u.id)}',true);closeModal()">Banear</button>`}`;
   document.getElementById('userModal').classList.add('active');
 }
 
@@ -601,7 +615,7 @@ function editUser(id) {
   document.getElementById('editModalBody').innerHTML = `
     <div class="form-group">
       <label>Nombre completo</label>
-      <input type="text" id="editName" value="${u.full_name || ''}">
+      <input type="text" id="editName" value="${_esc(u.full_name || '')}">
     </div>
     <div class="form-group">
       <label>Plan</label>
@@ -614,14 +628,14 @@ function editUser(id) {
     </div>
     <div class="form-group">
       <label>Email</label>
-      <input type="text" value="${u.email || 'N/A'}" disabled style="opacity:0.5">
+      <input type="text" value="${_esc(u.email || 'N/A')}" disabled style="opacity:0.5">
     </div>
     <div style="padding:10px;background:${u.is_banned?'#FDE8EA':'var(--verde-l)'};border-radius:10px;font-size:12px;font-weight:500;color:${u.is_banned?'#E74C3C':'var(--verde)'}">
       ${u.is_banned ? 'Este usuario está baneado' : 'Estado: Activo'}
     </div>`;
   document.getElementById('editModalFooter').innerHTML = `
     <button class="action-btn secondary" onclick="closeEditModal()">Cancelar</button>
-    <button class="action-btn primary" onclick="saveUser('${u.id}')">Guardar cambios</button>`;
+    <button class="action-btn primary" onclick="saveUser('${_safeId(u.id)}')">Guardar cambios</button>`;
   document.getElementById('editModal').classList.add('active');
 }
 
@@ -727,9 +741,9 @@ function renderSubs() {
   const priceMap = { semilla: '$5', guerrera: '$10', diamante: '$18' };
   const badgeClass = { semilla: 'badge-green', guerrera: 'badge-rosa', diamante: 'badge-oro' };
   const rows = subs.map(s => `<tr>
-    <td><span class="badge ${badgeClass[s.plan] || 'badge-lila'}">${s.plan}</span></td>
+    <td><span class="badge ${badgeClass[s.plan] || 'badge-lila'}">${_esc(s.plan)}</span></td>
     <td>${priceMap[s.plan] || '-'}<span style="color:var(--suave);font-size:11px">/mes</span></td>
-    <td><span class="badge badge-green">${s.status}</span></td>
+    <td><span class="badge badge-green">${_esc(s.status)}</span></td>
     <td style="color:var(--suave);font-size:12px">${new Date(s.created_at).toLocaleDateString('es-MX')}</td>
   </tr>`).join('');
   document.getElementById('tabContent').innerHTML = `
@@ -754,11 +768,11 @@ function renderAff() {
   const rows = affiliates.map(a => {
     const sc = a.status === 'active' ? 'badge-green' : 'badge-red';
     return `<tr>
-      <td style="font-family:monospace;color:var(--lila)">${a.referral_code}</td>
-      <td>${a.active_referrals || 0}</td>
+      <td style="font-family:monospace;color:var(--lila)">${_esc(a.referral_code)}</td>
+      <td>${_esc(a.active_referrals || 0)}</td>
       <td style="font-weight:500;color:var(--verde)">$${(parseFloat(a.total_earnings) || 0).toFixed(2)}</td>
       <td style="color:var(--oro)">$${(parseFloat(a.pending_payout) || 0).toFixed(2)}</td>
-      <td><span class="badge ${sc}">${a.status}</span></td>
+      <td><span class="badge ${sc}">${_esc(a.status)}</span></td>
     </tr>`;
   }).join('');
   document.getElementById('tabContent').innerHTML = `
@@ -1009,7 +1023,7 @@ async function loadContentData() {
       renderChallenges(area, challenges);
     }
   } catch (e) {
-    area.innerHTML = `<div class="empty-msg">Error: ${e.message}</div>`;
+    area.innerHTML = `<div class="empty-msg">Error: ${_esc(e.message)}</div>`;
   }
 }
 
@@ -1021,16 +1035,16 @@ function renderCourses(area, products, lessons) {
   const rows = products.map(p => {
     const lessonCount = lessons.filter(l => l.product_id === p.id).length;
     const totalMin = lessons.filter(l => l.product_id === p.id).reduce((s, l) => s + (l.duration_minutes || 0), 0);
-    return `<tr onclick="viewCourse('${p.id}')" style="cursor:pointer">
-      <td><div style="width:40px;height:40px;border-radius:10px;background:var(--lila-l);display:flex;align-items:center;justify-content:center;font-size:18px">${p.icon || '📚'}</div></td>
-      <td style="font-weight:500">${p.name}</td>
-      <td style="color:var(--suave);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.description || '-'}</td>
+    return `<tr onclick="viewCourse('${_safeId(p.id)}')" style="cursor:pointer">
+      <td><div style="width:40px;height:40px;border-radius:10px;background:var(--lila-l);display:flex;align-items:center;justify-content:center;font-size:18px">${_esc(p.icon || '📚')}</div></td>
+      <td style="font-weight:500">${_esc(p.name)}</td>
+      <td style="color:var(--suave);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_esc(p.description || '-')}</td>
       <td><span class="badge ${p.is_active ? 'badge-green' : 'badge-gray'}">${p.is_active ? 'Activo' : 'Inactivo'}</span></td>
       <td style="font-size:12px">${lessonCount} lecciones · ${totalMin}min</td>
-      <td style="font-size:12px;color:var(--suave)">${p.price ? '$' + p.price : 'Gratis'}</td>
+      <td style="font-size:12px;color:var(--suave)">${p.price ? '$' + _esc(p.price) : 'Gratis'}</td>
       <td onclick="event.stopPropagation()">
-        <button class="action-btn edit" onclick="editCourse('${p.id}')">Editar</button>
-        <button class="action-btn ${p.is_active ? 'ban' : 'unban'}" onclick="toggleCourseActive('${p.id}',${!p.is_active})">${p.is_active ? 'Desactivar' : 'Activar'}</button>
+        <button class="action-btn edit" onclick="editCourse('${_safeId(p.id)}')">Editar</button>
+        <button class="action-btn ${p.is_active ? 'ban' : 'unban'}" onclick="toggleCourseActive('${_safeId(p.id)}',${!p.is_active})">${p.is_active ? 'Desactivar' : 'Activar'}</button>
       </td>
     </tr>`;
   }).join('');
@@ -1054,10 +1068,10 @@ function renderBadges(area, badges) {
   const rows = Object.entries(grouped).map(([key, count]) => {
     const sample = badges.find(b => b.badge_key === key);
     return `<tr>
-      <td style="font-size:20px">${sample?.badge_icon || '🏆'}</td>
-      <td style="font-weight:500">${sample?.badge_name || key}</td>
-      <td style="color:var(--suave);font-size:12px">${sample?.badge_desc || '-'}</td>
-      <td><span class="badge ${tierColors[sample?.badge_tier] || 'badge-gray'}">${sample?.badge_tier || 'common'}</span></td>
+      <td style="font-size:20px">${_esc(sample?.badge_icon || '🏆')}</td>
+      <td style="font-weight:500">${_esc(sample?.badge_name || key)}</td>
+      <td style="color:var(--suave);font-size:12px">${_esc(sample?.badge_desc || '-')}</td>
+      <td><span class="badge ${tierColors[sample?.badge_tier] || 'badge-gray'}">${_esc(sample?.badge_tier || 'common')}</span></td>
       <td style="font-weight:600;color:var(--lila)">${count} earned</td>
     </tr>`;
   }).join('');
@@ -1074,15 +1088,15 @@ function renderChallenges(area, challenges) {
   }
   const diffColors = { easy: 'badge-green', medium: 'badge-rosa', hard: 'badge-oro' };
   const rows = challenges.map(c => `<tr>
-    <td style="font-weight:500">${c.title}</td>
-    <td style="color:var(--suave);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.description || '-'}</td>
-    <td><span class="badge ${diffColors[c.difficulty] || 'badge-gray'}">${c.difficulty || '-'}</span></td>
-    <td style="color:var(--lila);font-weight:500">${c.xp_reward || 0} XP</td>
+    <td style="font-weight:500">${_esc(c.title)}</td>
+    <td style="color:var(--suave);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_esc(c.description || '-')}</td>
+    <td><span class="badge ${diffColors[c.difficulty] || 'badge-gray'}">${_esc(c.difficulty || '-')}</span></td>
+    <td style="color:var(--lila);font-weight:500">${_esc(c.xp_reward || 0)} XP</td>
     <td><span class="badge ${c.is_active ? 'badge-green' : 'badge-gray'}">${c.is_active ? 'Activo' : 'Inactivo'}</span></td>
-    <td style="font-size:12px;color:var(--suave)">${c.category || '-'}</td>
+    <td style="font-size:12px;color:var(--suave)">${_esc(c.category || '-')}</td>
     <td onclick="event.stopPropagation()">
-      <button class="action-btn edit" onclick="editChallenge('${c.id}')">Editar</button>
-      <button class="action-btn ${c.is_active ? 'ban' : 'unban'}" onclick="toggleChallengeActive('${c.id}',${!c.is_active})">${c.is_active ? 'Desactivar' : 'Activar'}</button>
+      <button class="action-btn edit" onclick="editChallenge('${_safeId(c.id)}')">Editar</button>
+      <button class="action-btn ${c.is_active ? 'ban' : 'unban'}" onclick="toggleChallengeActive('${_safeId(c.id)}',${!c.is_active})">${c.is_active ? 'Desactivar' : 'Activar'}</button>
     </td>
   </tr>`).join('');
   area.innerHTML = `
@@ -1103,8 +1117,8 @@ function viewCourse(id) {
       : `<table style="width:100%;border-collapse:collapse">${lessons.map((l, i) => `
         <tr style="border-bottom:0.5px solid var(--borde)">
           <td style="padding:10px;font-size:12px;color:var(--suave);width:30px">${i+1}</td>
-          <td style="padding:10px;font-weight:500">${l.title}</td>
-          <td style="padding:10px;font-size:12px;color:var(--suave)">${l.duration_minutes || 0} min</td>
+          <td style="padding:10px;font-weight:500">${_esc(l.title)}</td>
+          <td style="padding:10px;font-size:12px;color:var(--suave)">${_esc(l.duration_minutes || 0)} min</td>
         </tr>`).join('')}</table>`;
     document.getElementById('modalFooter').innerHTML = '<button class="action-btn secondary" onclick="closeModal()">Cerrar</button>';
     document.getElementById('userModal').classList.add('active');
@@ -1155,15 +1169,15 @@ function editCourse(id) {
   sbQuery('yayika_products', '*', `id=eq.${id}`).then(([p]) => {
     if (!p) return;
     document.getElementById('editModalBody').innerHTML = `
-      <div class="form-group"><label>Nombre</label><input type="text" id="editCourseName" value="${p.name || ''}"></div>
-      <div class="form-group"><label>Descripción</label><input type="text" id="editCourseDesc" value="${p.description || ''}"></div>
-      <div class="form-group"><label>Categoría</label><input type="text" id="editCourseCat" value="${p.category || ''}"></div>
-      <div class="form-group"><label>Precio ($)</label><input type="number" id="editCoursePrice" value="${p.price || 0}"></div>
-      <div class="form-group"><label>Icono</label><input type="text" id="editCourseIcon" value="${p.icon || '📚'}" maxlength="4"></div>`;
+      <div class="form-group"><label>Nombre</label><input type="text" id="editCourseName" value="${_esc(p.name || '')}"></div>
+      <div class="form-group"><label>Descripción</label><input type="text" id="editCourseDesc" value="${_esc(p.description || '')}"></div>
+      <div class="form-group"><label>Categoría</label><input type="text" id="editCourseCat" value="${_esc(p.category || '')}"></div>
+      <div class="form-group"><label>Precio ($)</label><input type="number" id="editCoursePrice" value="${_esc(p.price || 0)}"></div>
+      <div class="form-group"><label>Icono</label><input type="text" id="editCourseIcon" value="${_esc(p.icon || '📚')}" maxlength="4"></div>`;
     document.getElementById('editModalFooter').innerHTML = `
       <button class="action-btn secondary" onclick="closeEditModal()">Cancelar</button>
-      <button class="action-btn danger" onclick="deleteCourse('${p.id}')">Eliminar</button>
-      <button class="action-btn primary" onclick="saveEditCourse('${p.id}')">Guardar</button>`;
+      <button class="action-btn danger" onclick="deleteCourse('${_safeId(p.id)}')">Eliminar</button>
+      <button class="action-btn primary" onclick="saveEditCourse('${_safeId(p.id)}')">Guardar</button>`;
     document.getElementById('editModal').classList.add('active');
   });
 }
@@ -1222,17 +1236,17 @@ function editChallenge(id) {
   sbQuery('yayika_weekly_challenges', '*', `id=eq.${id}`).then(([c]) => {
     if (!c) return;
     document.getElementById('editModalBody').innerHTML = `
-      <div class="form-group"><label>Título</label><input type="text" id="editChalTitle" value="${c.title || ''}"></div>
-      <div class="form-group"><label>Descripción</label><input type="text" id="editChalDesc" value="${c.description || ''}"></div>
-      <div class="form-group"><label>Categoría</label><input type="text" id="editChalCat" value="${c.category || ''}"></div>
+      <div class="form-group"><label>Título</label><input type="text" id="editChalTitle" value="${_esc(c.title || '')}"></div>
+      <div class="form-group"><label>Descripción</label><input type="text" id="editChalDesc" value="${_esc(c.description || '')}"></div>
+      <div class="form-group"><label>Categoría</label><input type="text" id="editChalCat" value="${_esc(c.category || '')}"></div>
       <div class="form-group"><label>Dificultad</label>
         <select id="editChalDiff"><option value="easy" ${c.difficulty==='easy'?'selected':''}>Fácil</option><option value="medium" ${c.difficulty==='medium'?'selected':''}>Media</option><option value="hard" ${c.difficulty==='hard'?'selected':''}>Difícil</option></select>
       </div>
-      <div class="form-group"><label>XP</label><input type="number" id="editChalXP" value="${c.xp_reward || 50}"></div>`;
+      <div class="form-group"><label>XP</label><input type="number" id="editChalXP" value="${_esc(c.xp_reward || 50)}"></div>`;
     document.getElementById('editModalFooter').innerHTML = `
       <button class="action-btn secondary" onclick="closeEditModal()">Cancelar</button>
-      <button class="action-btn danger" onclick="deleteChallenge('${c.id}')">Eliminar</button>
-      <button class="action-btn primary" onclick="saveEditChallenge('${c.id}')">Guardar</button>`;
+      <button class="action-btn danger" onclick="deleteChallenge('${_safeId(c.id)}')">Eliminar</button>
+      <button class="action-btn primary" onclick="saveEditChallenge('${_safeId(c.id)}')">Guardar</button>`;
     document.getElementById('editModal').classList.add('active');
   });
 }
@@ -1300,11 +1314,11 @@ async function renderPush() {
           history.sort((a,b) => new Date(b.sent_at) - new Date(a.sent_at)).slice(0, 20).map(n => `
             <div class="push-item">
               <div>
-                <div style="font-weight:500;font-size:13px">${n.title}</div>
-                <div style="font-size:12px;color:var(--suave)">${n.body}</div>
+                <div style="font-weight:500;font-size:13px">${_esc(n.title)}</div>
+                <div style="font-size:12px;color:var(--suave)">${_esc(n.body)}</div>
               </div>
               <div style="text-align:right">
-                <div style="font-size:11px;color:var(--suave)">${n.target || 'all'}</div>
+                <div style="font-size:11px;color:var(--suave)">${_esc(n.target || 'all')}</div>
                 <div style="font-size:11px;color:var(--suave)">${n.sent_at ? new Date(n.sent_at).toLocaleString('es-MX') : '-'}</div>
               </div>
             </div>
@@ -1481,7 +1495,9 @@ function exportRevenue() {
 }
 
 function downloadCSV(rows, filename) {
-  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  // Neutralize spreadsheet formula injection (=, +, -, @, tab, CR at cell start)
+  const cell = c => { let v = String(c ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
+  const csv = rows.map(r => r.map(cell).join(',')).join('\n');
   const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1509,15 +1525,15 @@ async function renderFlags() {
         <td style="padding:12px">
           <div style="display:flex;align-items:center;gap:12px">
             <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer">
-              <input type="checkbox" ${f.is_enabled ? 'checked' : ''} onchange="toggleFlag('${f.id}', this.checked)" style="opacity:0;width:0;height:0">
+              <input type="checkbox" ${f.is_enabled ? 'checked' : ''} onchange="toggleFlag('${_safeId(f.id)}', this.checked)" style="opacity:0;width:0;height:0">
               <span style="position:absolute;inset:0;background:${f.is_enabled ? 'var(--verde)' : '#ccc'};border-radius:12px;transition:.3s">
                 <span style="position:absolute;left:${f.is_enabled ? '22px' : '2px'};top:2px;width:20px;height:20px;background:white;border-radius:50%;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,0.2)"></span>
               </span>
             </label>
             <div>
-              <div style="font-weight:500;font-size:14px">${f.label || f.flag_key}</div>
-              <div style="font-size:12px;color:var(--suave)">${f.description || ''}</div>
-              <div style="font-size:10px;color:var(--suave);margin-top:2px;font-family:monospace">${f.flag_key}</div>
+              <div style="font-weight:500;font-size:14px">${_esc(f.label || f.flag_key)}</div>
+              <div style="font-size:12px;color:var(--suave)">${_esc(f.description || '')}</div>
+              <div style="font-size:10px;color:var(--suave);margin-top:2px;font-family:monospace">${_esc(f.flag_key)}</div>
             </div>
           </div>
         </td>
@@ -1542,7 +1558,7 @@ async function renderFlags() {
       </div>
     `;
   } catch (e) {
-    container.innerHTML = `<div class="empty-msg">Error: ${e.message}</div>`;
+    container.innerHTML = `<div class="empty-msg">Error: ${_esc(e.message)}</div>`;
   }
 }
 
@@ -1583,10 +1599,10 @@ async function renderLogs() {
       return `<tr style="border-bottom:0.5px solid var(--borde)">
         <td style="padding:10px 12px;font-size:16px">${icon}</td>
         <td style="padding:10px 12px">
-          <div style="font-weight:500;font-size:13px;color:${color}">${l.action}</div>
-          <div style="font-size:12px;color:var(--suave)">${l.detail || ''}</div>
+          <div style="font-weight:500;font-size:13px;color:${color}">${_esc(l.action)}</div>
+          <div style="font-size:12px;color:var(--suave)">${_esc(l.detail || '')}</div>
         </td>
-        <td style="padding:10px 12px;font-size:12px;color:var(--suave)">${l.admin_email || 'system'}</td>
+        <td style="padding:10px 12px;font-size:12px;color:var(--suave)">${_esc(l.admin_email || 'system')}</td>
         <td style="padding:10px 12px;font-size:12px;color:var(--suave);white-space:nowrap">${date}</td>
       </tr>`;
     }).join('');
@@ -1606,7 +1622,7 @@ async function renderLogs() {
       </table>
     `;
   } catch (e) {
-    container.innerHTML = `<div class="empty-msg">Error: ${e.message}</div>`;
+    container.innerHTML = `<div class="empty-msg">Error: ${_esc(e.message)}</div>`;
   }
 }
 
