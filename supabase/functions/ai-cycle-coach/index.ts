@@ -206,9 +206,31 @@ IMPORTANTE: Redacta toda tu respuesta únicamente en ${targetLang}. Aunque estas
 
     if (!response.ok) {
       const err = await response.text();
-      console.error(`LLM error:`, err);
-      return new Response(JSON.stringify({ error: "LLM request failed", details: err }), {
-        status: 502,
+      // Antes esto devolvia 502, asi que un fallo del LLM dejaba a la usuaria
+      // SIN coaching, aunque no tener clave si caia al respaldo por reglas de
+      // mas arriba. El 23-dic-2026 la clave de Groq dejo de servir y esta era
+      // la unica function que rompia a la vista: ai-affirmations,
+      // ai-financial-coach y ai-wellness-planner devolvian 200 tapando el
+      // fallo con su cache y sus respaldos, sin decirlo en ninguna parte.
+      //
+      // Ahora cae al mismo respaldo, pero lo deja VISIBLE: `degraded: true` en
+      // la respuesta y un console.error con el motivo, para que una clave
+      // caducada no vuelva a pasar semanas sin que nadie se entere.
+      //
+      // A proposito NO se guarda en yayika_cycle_coaching: a diferencia del
+      // texto del modelo, este es generico, y meterlo en el historial lo
+      // ensuciaria haciendolo pasar por coaching real.
+      console.error(`LLM error (se sirve el respaldo por reglas):`, err);
+      const coaching = generateFallbackCoaching(cycle_phase, energy_level, mood, symptoms, requestedLang);
+      return new Response(JSON.stringify({
+        coaching,
+        phase: cycle_phase,
+        day: cycle_day,
+        lang: requestedLang,
+        source: "fallback",
+        degraded: true,
+      }), {
+        status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
