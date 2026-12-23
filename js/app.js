@@ -453,12 +453,50 @@ async function createCheckoutSession(planKey) {
   window.location.href = yayikaWithClientReference(plan.link);
 }
 
+// ============================================================
+// BILLING PORTAL — card, invoices and self-service cancellation (Stripe)
+// ============================================================
+async function openBillingPortal(btn) {
+  const lang = (typeof currentLang !== 'undefined' && currentLang) || 'es';
+  const msg = {
+    opening: { es: 'Abriendo…', en: 'Opening…', pt: 'Abrindo…', fr: 'Ouverture…', de: 'Wird geöffnet…' },
+    login: { es: 'Inicia sesión para gestionar tu membresía.', en: 'Log in to manage your membership.', pt: 'Entre na sua conta para gerenciar sua assinatura.', fr: 'Connecte-toi pour gérer ton abonnement.', de: 'Melde dich an, um deine Mitgliedschaft zu verwalten.' },
+    noCustomer: { es: 'No encontramos un pago con Stripe en tu cuenta. Escríbenos a hola@yayika.com y lo resolvemos.', en: 'We could not find a Stripe payment on your account. Write to hola@yayika.com and we will fix it.', pt: 'Não encontramos um pagamento Stripe na sua conta. Escreva para hola@yayika.com e resolvemos.', fr: 'Nous n\'avons trouvé aucun paiement Stripe sur ton compte. Écris à hola@yayika.com et on s\'en occupe.', de: 'Wir haben keine Stripe-Zahlung in deinem Konto gefunden. Schreib an hola@yayika.com und wir kümmern uns darum.' },
+    error: { es: 'No pudimos abrir la gestión de tu membresía. Escríbenos a hola@yayika.com para cancelar o cambiar tu plan.', en: 'We could not open your membership settings. Write to hola@yayika.com to cancel or change your plan.', pt: 'Não conseguimos abrir o gerenciamento da sua assinatura. Escreva para hola@yayika.com para cancelar ou mudar seu plano.', fr: 'Impossible d\'ouvrir la gestion de ton abonnement. Écris à hola@yayika.com pour annuler ou changer de formule.', de: 'Die Mitgliedschaftsverwaltung konnte nicht geöffnet werden. Schreib an hola@yayika.com, um zu kündigen oder den Plan zu ändern.' }
+  };
+  const pick = (k) => msg[k][lang] || msg[k].es;
+  const original = btn ? btn.textContent : '';
+  try {
+    if (!supabase) throw new Error('no client');
+    const { data } = await supabase.auth.getSession();
+    const token = data && data.session && data.session.access_token;
+    if (!token) { alert(pick('login')); return; }
+    if (btn) { btn.disabled = true; btn.textContent = pick('opening'); }
+    const res = await fetch(SUPABASE_URL + '/functions/v1/billing-portal', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ return_url: window.location.href })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && body && typeof body.url === 'string' && body.url.indexOf('https://billing.stripe.com/') === 0) {
+      window.location.href = body.url;
+      return;
+    }
+    alert(body && body.code === 'no_customer' ? pick('noCustomer') : pick('error'));
+  } catch (e) {
+    alert(pick('error'));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = original; }
+  }
+}
+window.openBillingPortal = openBillingPortal;
+
 async function getSubscription() {
   const { data, error } = await supabase
     .from('yayika_subscriptions')
     .select('*')
     .eq('user_id', currentUser.id)
-    .eq('status', 'active')
+    .in('status', ['active', 'trialing'])
     .order('created_at', { ascending: false })
     .limit(1)
     .single();
@@ -489,8 +527,8 @@ async function getSubscriptionStatus() {
 
   const plan = sub.plan || sub.plan_id;
 
-  // Active subscription — require the paid period to still be valid.
-  if (sub.status === 'active') {
+  // Active (or in a Stripe trial) — require the paid period to still be valid.
+  if (sub.status === 'active' || sub.status === 'trialing') {
     if (sub.current_period_end) {
       const periodEnd = new Date(sub.current_period_end).getTime();
       if (Number.isFinite(periodEnd) && periodEnd <= Date.now()) {

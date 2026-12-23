@@ -1597,7 +1597,7 @@ async function loadDashboard() {
       document.getElementById('rcPromo').textContent = ri.auto;
       document.getElementById('rcDate').style.fontSize = '15px';
       document.querySelector('.rc-btn').textContent = ri.manage;
-      document.querySelector('.rc-btn').onclick = function() { alert({ es: 'Gestión de membresía disponible próximamente.', en: 'Membership management coming soon.', pt: 'Gerenciamento de assinatura disponível em breve.', fr: 'Gestion de l\'abonnement bientôt disponible.', de: 'Mitgliedschaftsverwaltung demnächst verfügbar.' }[currentLang || 'es']); };
+      document.querySelector('.rc-btn').onclick = function() { openBillingPortal(this); };
     }
   } catch (e) {}
 }
