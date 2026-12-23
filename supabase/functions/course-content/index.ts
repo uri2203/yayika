@@ -42,15 +42,52 @@ serve(async (req: Request) => {
       (sub.status === "past_due" && graceValid)
     );
 
-    const { data: purchase } = await supabase
-      .from("yayika_user_purchases")
-      .select("id")
-      .eq("user_id", user.id)
-      .in("status", ["active", "completed"])
-      .limit(1)
-      .maybeSingle();
+    // Membership = access to every course ("Acceso ilimitado a todo").
+    // A one-time purchase = access to the course it bought. Paths per product:
+    //   ciclo-productiva  -> courses/module1*, videos/modulo1/*
+    //   dinero-sin-pena   -> courses/module2*, videos/modulo2/*
+    //   mujer-que-negocia -> courses/module3*, videos/modulo3/*
+    // Modules 4 and 5 are only sold inside the membership.
+    let purchased = false;
+    if (!subscribed) {
+      const moduleMatch = path.match(/^(?:courses\/module|videos\/modulo)(\d+)/);
+      const moduleNumber = moduleMatch ? Number(moduleMatch[1]) : null;
+      const PRODUCT_BY_MODULE: Record<number, string> = {
+        1: "ciclo-productiva",
+        2: "dinero-sin-pena",
+        3: "mujer-que-negocia",
+      };
+      const wantedKey = moduleNumber !== null ? PRODUCT_BY_MODULE[moduleNumber] ?? null : null;
 
-    if (!subscribed && !purchase) {
+      // Purchases written by stripe-webhook carry the product key.
+      const { data: rows } = await supabase
+        .from("yayika_purchases")
+        .select("product, status")
+        .eq("user_id", user.id)
+        .limit(50);
+      const live = (rows ?? []).filter((r: { status?: string | null }) => !r.status || r.status === "completed" || r.status === "active");
+      if (wantedKey && live.some((r: { product?: string | null }) => r.product === wantedKey)) purchased = true;
+
+      // Purchases from before the product was recorded ("unknown"/legacy rows,
+      // or the catalog access table) keep the access they had: any course.
+      if (!purchased) {
+        const knownKeys = new Set(Object.values(PRODUCT_BY_MODULE));
+        const legacy = live.some((r: { product?: string | null }) => !r.product || !knownKeys.has(r.product));
+        if (legacy) purchased = true;
+      }
+      if (!purchased) {
+        const { data: catalogPurchase } = await supabase
+          .from("yayika_user_purchases")
+          .select("id")
+          .eq("user_id", user.id)
+          .in("status", ["active", "completed"])
+          .limit(1)
+          .maybeSingle();
+        if (catalogPurchase && !(rows ?? []).length) purchased = true;
+      }
+    }
+
+    if (!subscribed && !purchased) {
       return new Response(JSON.stringify({ error: "No access to this content" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 

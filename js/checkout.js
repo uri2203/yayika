@@ -34,7 +34,18 @@ function yayikaWithClientReference(link) {
   }
 }
 
+// The inline onclick and the backup listener below both fire on the same
+// click: run each checkout once, so analytics count one start per click.
+var yayikaCheckoutLock = 0;
+function yayikaCheckoutOnce() {
+  var now = Date.now();
+  if (now - yayikaCheckoutLock < 1500) return false;
+  yayikaCheckoutLock = now;
+  return true;
+}
+
 function buyProduct(key) {
+  if (!yayikaCheckoutOnce()) return;
   console.log('[Yayika] buyProduct called:', key);
   try {
     if (typeof plausible !== 'undefined') {
@@ -50,6 +61,7 @@ function buyProduct(key) {
 }
 
 function startCheckout(plan) {
+  if (!yayikaCheckoutOnce()) return;
   console.log('[Yayika] startCheckout called:', plan);
   try {
     if (typeof plausible !== 'undefined') {
