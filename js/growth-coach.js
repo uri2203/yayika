@@ -81,6 +81,12 @@ const GrowthCoach = {
     }
   },
 
+  // Escape DB values (other users' names) before innerHTML
+  _esc(str) {
+    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  },
+
   _getFallbackData() {
     return {
       is_affiliate: true,
@@ -204,10 +210,10 @@ const GrowthCoach = {
             <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.04);border-radius:10px;margin-bottom:4px">
               <div style="width:22px;height:22px;border-radius:50%;background:${i === 0 ? 'linear-gradient(135deg,#FFD700,#FFA500)' : i === 1 ? 'linear-gradient(135deg,#C0C0C0,#A0A0A0)' : 'linear-gradient(135deg,#CD7F32,#8B4513)'};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;flex-shrink:0">${i + 1}</div>
               <div style="flex:1;min-width:0">
-                <div style="font-size:12px;font-weight:500;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.name}</div>
+                <div style="font-size:12px;font-weight:500;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${GrowthCoach._esc(item.name)}</div>
               </div>
               <div style="text-align:right;flex-shrink:0">
-                <div style="font-size:12px;font-weight:600;color:#5ED4C5">$${(item.earnings || 0).toFixed(0)}</div>
+                <div style="font-size:12px;font-weight:600;color:#5ED4C5">$${(Number(item.earnings) || 0).toFixed(0)}</div>
                 <div style="font-size:10px;color:rgba(255,255,255,0.35)">${item.referrals || 0} ref</div>
               </div>
             </div>
@@ -240,7 +246,7 @@ const GrowthCoach = {
             ${t.share_code}
           </button>
           <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:8px">
-            ${t.your_code}: <strong style="color:#5ED4C5;letter-spacing:1px">${this._data?.ref_code || this._affiliate?.referral_code || '—'}</strong>
+            ${t.your_code}: <strong style="color:#5ED4C5;letter-spacing:1px">${GrowthCoach._esc(this._data?.ref_code || this._affiliate?.referral_code || '—')}</strong>
           </div>
         </div>
         <div style="font-size:10px;color:rgba(255,255,255,0.3);text-align:center;margin-top:8px;position:relative;z-index:1">

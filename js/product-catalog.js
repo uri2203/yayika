@@ -71,10 +71,13 @@
 
   function t(k) { return (L[currentLang]||L.es)[k] || L.es[k] || k; }
 
+  // text AND attribute contexts (quotes included)
   function escHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str || '';
-    return div.innerHTML;
+    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeId(v) {
+    return String(v ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
   }
 
   const CATEGORY_ICONS = { course: '📖', guide: '📘', template: '📋', membership: '👑', bundle: '📦' };
@@ -109,7 +112,7 @@
       <div class="product-card" style="background:rgba(255,255,255,0.04);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);transition:transform 0.2s,border-color 0.2s;cursor:pointer"
            onmouseenter="this.style.transform='translateY(-2px)';this.style.borderColor='${catColor}44'"
            onmouseleave="this.style.transform='';this.style.borderColor='rgba(255,255,255,0.08)'"
-           onclick="ProductCatalog.showDetail('${p.id}')">
+           onclick="ProductCatalog.showDetail('${safeId(p.id)}')">
         <div style="height:120px;background:linear-gradient(135deg,${catColor}22,${catColor}08);display:flex;align-items:center;justify-content:center;position:relative">
           <span style="font-size:48px">${catIcon}</span>
           ${p.is_featured ? `<span style="position:absolute;top:8px;right:8px;background:${catColor};color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600">⭐ ${t('featured')}</span>` : ''}
@@ -136,12 +139,12 @@
 
     return `
       <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.08);cursor:pointer"
-           onclick="ProductCatalog.showDetail('${p.product_id}')">
+           onclick="ProductCatalog.showDetail('${safeId(p.product_id)}')">
         <div style="display:flex;align-items:center;gap:12px">
           <span style="font-size:28px">${CATEGORY_ICONS[p.category] || '📦'}</span>
           <div style="flex:1">
             <div style="font-weight:600;font-size:13px;color:var(--texto,#E8E8E8)">${escHtml(p.name)}</div>
-            <div style="font-size:11px;color:var(--texto,#E8E8E8);opacity:0.5">${p.category}</div>
+            <div style="font-size:11px;color:var(--texto,#E8E8E8);opacity:0.5">${escHtml(p.category)}</div>
           </div>
           <span style="font-size:14px;font-weight:700;color:${catColor}">${pct}%</span>
         </div>
@@ -310,7 +313,7 @@
                   <div style="font-size:12px;color:var(--texto,#E8E8E8);font-weight:${hasAccess||isFree?'600':'400'}">${i+1}. ${escHtml(l.title)}</div>
                   ${l.duration_minutes > 0 ? `<div style="font-size:10px;color:var(--texto,#E8E8E8);opacity:0.5">⏱️ ${l.duration_minutes}min</div>` : ''}
                 </div>
-                <span style="font-size:10px;color:var(--texto,#E8E8E8);opacity:0.4">${l.content_type}</span>
+                <span style="font-size:10px;color:var(--texto,#E8E8E8);opacity:0.4">${escHtml(l.content_type)}</span>
               </div>`;
           });
           html += `</div></div>`;

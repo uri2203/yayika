@@ -9,6 +9,12 @@ const RETENTION_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhY
 let retentionSb = null;
 let retentionUser = null;
 
+// Escape DB values (other users' names, etc.) before innerHTML
+function retEsc(str) {
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function rt(key) {
   // Use global i18n system if available
   if (typeof t === 'function') {
@@ -320,7 +326,7 @@ function renderSocialProof(socialProof) {
           ${socialProof.top_active.slice(0, 3).map((u, i) => `
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
               <span style="font-size: 14px;">${i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉'}</span>
-              <span style="font-size: 13px; color: #333;">${u.name}</span>
+              <span style="font-size: 13px; color: #333;">${retEsc(u.name)}</span>
             </div>
           `).join('')}
         </div>

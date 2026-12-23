@@ -341,13 +341,13 @@ const Community = {
 
         <!-- Actions -->
         <div style="display:flex;align-items:center;gap:16px;padding-top:8px;border-top:1px solid var(--borde)">
-          <button onclick="Community.toggleReaction('${post.post_id}')" style="display:flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-size:12px;color:${hasLike ? '#C96B7A' : 'var(--suave)'};font-family:inherit;padding:4px 0">
-            ${hasLike ? '❤️' : '🤍'} ${post.reactions_count || 0}
+          <button onclick="Community.toggleReaction('${this._safeSlug(post.post_id)}')" style="display:flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-size:12px;color:${hasLike ? '#C96B7A' : 'var(--suave)'};font-family:inherit;padding:4px 0">
+            ${hasLike ? '❤️' : '🤍'} ${parseInt(post.reactions_count, 10) || 0}
           </button>
-          <button onclick="Community.toggleComments('${post.post_id}')" style="display:flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-size:12px;color:var(--suave);font-family:inherit;padding:4px 0">
-            💬 ${post.comments_count || 0}
+          <button onclick="Community.toggleComments('${this._safeSlug(post.post_id)}')" style="display:flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-size:12px;color:var(--suave);font-family:inherit;padding:4px 0">
+            💬 ${parseInt(post.comments_count, 10) || 0}
           </button>
-          <button onclick="Community.sharePost('${post.post_id}')" style="display:flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-size:12px;color:var(--suave);font-family:inherit;padding:4px 0">
+          <button onclick="Community.sharePost('${this._safeSlug(post.post_id)}')" style="display:flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-size:12px;color:var(--suave);font-family:inherit;padding:4px 0">
             🔄 ${t.share}
           </button>
         </div>
@@ -379,10 +379,10 @@ const Community = {
 
         <!-- Add comment -->
         <div style="display:flex;gap:6px;align-items:flex-start">
-          <input id="commentInput_${post.post_id}" placeholder="${t.commentPlaceholder}" maxlength="500"
+          <input id="commentInput_${this._safeSlug(post.post_id)}" placeholder="${t.commentPlaceholder}" maxlength="500"
             style="flex:1;padding:8px 12px;border-radius:100px;border:1px solid var(--borde);background:var(--blanco);color:var(--texto);font-size:12px;font-family:inherit;outline:none"
-            onkeydown="if(event.key==='Enter')Community.addComment('${post.post_id}')">
-          <button onclick="Community.addComment('${post.post_id}')" style="padding:8px 14px;border-radius:100px;background:var(--turquesa);color:white;border:none;font-size:11px;cursor:pointer;font-family:inherit">→</button>
+            onkeydown="if(event.key==='Enter')Community.addComment('${this._safeSlug(post.post_id)}')">
+          <button onclick="Community.addComment('${this._safeSlug(post.post_id)}')" style="padding:8px 14px;border-radius:100px;background:var(--turquesa);color:white;border:none;font-size:11px;cursor:pointer;font-family:inherit">→</button>
         </div>
       </div>
     `;
@@ -407,9 +407,9 @@ const Community = {
   },
 
   _escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+    // text AND attribute contexts (quotes included); null/undefined -> ''
+    return String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   },
 
   _hex(c, fallback = '#7B5EA7') {
