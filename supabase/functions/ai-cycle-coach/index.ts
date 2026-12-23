@@ -161,7 +161,7 @@ serve(async (req: Request) => {
 Tu trabajo es dar coaching personalizado, cálido y accionable basándote en los datos reales de la usuaria.
 
 REGLAS:
-1. Res SIEMPRE en ${targetLang}
+1. Responde SIEMPRE en ${targetLang}
 2. Sé cálida pero directa — como una amiga experta
 3. Máximo 3-4 oraciones por respuesta
 4. Incluye SIEMPRE 1-2 acciones concretas que pueda hacer HOY
