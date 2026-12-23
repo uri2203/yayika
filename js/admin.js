@@ -66,7 +66,7 @@ async function getAdminStats() {
   const [usersResult, subsResult, affiliatesResult, revenueResult] = await Promise.all([
     supabase.from('yayika_profiles').select('id, user_id, full_name, email, created_at, avatar_color, is_banned').order('created_at', { ascending: false }),
     supabase.from('yayika_subscriptions').select('*').neq('status', 'cancelled'),
-    supabase.from('yayika_affiliates').select('id, user_id, ref_code, total_earned, pending_payout, active_referrals, status'),
+    supabase.from('yayika_affiliates').select('id, user_id, referral_code, total_earnings, pending_payout, active_referrals, status'),
     supabase.from('yayika_subscriptions').select('plan, status, created_at, current_period_end').order('created_at', { ascending: false })
   ]);
   const profiles = usersResult.data || [];
@@ -83,7 +83,7 @@ async function getAdminStats() {
     totalUsers: profiles.length, totalSubscriptions: subscriptions.length,
     monthlyRevenue: monthlyRevenue.toFixed(2), totalRevenue: totalRevenue.toFixed(2),
     planCounts, activeAffiliates: affiliates.filter(a => a.status === 'active').length,
-    totalAffiliatePayout: affiliates.reduce((s, a) => s + (parseFloat(a.total_earned) || 0), 0).toFixed(2),
+    totalAffiliatePayout: affiliates.reduce((s, a) => s + (parseFloat(a.total_earnings) || 0), 0).toFixed(2),
     profiles, subscriptions, affiliates, allSubs
   };
   return _adminStats;
@@ -161,7 +161,7 @@ function adminRenderUsers(c) {
       <td style="padding:10px 8px"><div style="width:30px;height:30px;border-radius:50%;background:${_avatarC(p.avatar_color)};color:white;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center">${_esc(name.substring(0,2).toUpperCase())}</div></td>
       <td style="padding:10px 8px;font-size:13px">${_esc(name)}</td>
       <td style="padding:10px 8px;font-size:12px;color:var(--suave)">${_esc(email)}</td>
-      <td style="padding:10px 8px"><span style="font-size:10px;padding:3px 8px;border-radius:100px;${planBadge}">${plan}</span></td>
+      <td style="padding:10px 8px"><span style="font-size:10px;padding:3px 8px;border-radius:100px;${planBadge}">${_esc(plan)}</span></td>
       <td style="padding:10px 8px;font-size:12px;color:var(--suave)">${new Date(p.created_at).toLocaleDateString('es-MX')}</td>
       <td style="padding:10px 8px">${p.is_banned?'<span style="font-size:10px;padding:3px 8px;border-radius:100px;background:#FDE8EA;color:#E74C3C">Baneado</span>':'<span style="font-size:10px;padding:3px 8px;border-radius:100px;background:var(--verde-l);color:var(--verde)">Activo</span>'}</td>
       <td style="padding:10px 8px" onclick="event.stopPropagation()">
@@ -187,7 +187,7 @@ async function adminEditUser(id) {
     <div style="margin-bottom:16px"><label style="font-size:12px;color:var(--suave);display:block;margin-bottom:6px">Plan</label><select id="_adminEditPlan" style="width:100%;padding:10px;border:1.5px solid var(--borde);border-radius:12px;font-size:13px">
       <option value="free" ${plan==='free'?'selected':''}>Free</option><option value="semilla" ${plan==='semilla'?'selected':''}>Semilla ($5)</option><option value="guerrera" ${plan==='guerrera'?'selected':''}>Guerrera ($10)</option><option value="diamante" ${plan==='diamante'?'selected':''}>Diamante ($18)</option></select></div>`;
   const btns = `<button onclick="document.getElementById('_adminModal').style.display='none'" style="padding:8px 16px;border-radius:10px;border:1px solid var(--borde);background:var(--bg);color:var(--suave);font-size:12px;cursor:pointer">${adminT('cancel')}</button>
-    <button onclick="adminSaveUser('${id}')" style="padding:8px 16px;border-radius:10px;border:none;background:var(--lila);color:white;font-size:12px;cursor:pointer">${adminT('save')}</button>`;
+    <button onclick="adminSaveUser('${_safeId(id)}')" style="padding:8px 16px;border-radius:10px;border:none;background:var(--lila);color:white;font-size:12px;cursor:pointer">${adminT('save')}</button>`;
   _showAdminModal('Editar Usuario', html, btns);
 }
 
@@ -224,7 +224,7 @@ function adminRenderSubs(c) {
 
 function adminRenderAff(c) {
   const { affiliates, activeAffiliates, totalAffiliatePayout } = _adminStats;
-  const rows = affiliates.map(a => `<tr style="border-bottom:0.5px solid var(--borde)"><td style="padding:10px 8px;font-family:monospace;color:var(--lila)">${_esc(a.ref_code)}</td><td style="padding:10px 8px">${a.active_referrals||0}</td><td style="padding:10px 8px;color:var(--verde)">$${(parseFloat(a.total_earned)||0).toFixed(2)}</td><td style="padding:10px 8px;color:var(--oro)">$${(parseFloat(a.pending_payout)||0).toFixed(2)}</td><td style="padding:10px 8px"><span style="font-size:10px;padding:3px 8px;border-radius:100px;background:${a.status==='active'?'var(--verde-l)':'#FDE8EA'};color:${a.status==='active'?'var(--verde)':'#E74C3C'}">${_esc(a.status)}</span></td></tr>`).join('');
+  const rows = affiliates.map(a => `<tr style="border-bottom:0.5px solid var(--borde)"><td style="padding:10px 8px;font-family:monospace;color:var(--lila)">${_esc(a.referral_code)}</td><td style="padding:10px 8px">${a.active_referrals||0}</td><td style="padding:10px 8px;color:var(--verde)">$${(parseFloat(a.total_earnings)||0).toFixed(2)}</td><td style="padding:10px 8px;color:var(--oro)">$${(parseFloat(a.pending_payout)||0).toFixed(2)}</td><td style="padding:10px 8px"><span style="font-size:10px;padding:3px 8px;border-radius:100px;background:${a.status==='active'?'var(--verde-l)':'#FDE8EA'};color:${a.status==='active'?'var(--verde)':'#E74C3C'}">${_esc(a.status)}</span></td></tr>`).join('');
   c.innerHTML = `<div style="margin-bottom:12px;font-size:14px;font-weight:500">🤝 ${activeAffiliates} activas · Pago total: $${totalAffiliatePayout}</div><table style="width:100%;border-collapse:collapse"><thead><tr style="border-bottom:1px solid var(--borde);text-align:left"><th style="padding:8px;font-size:11px;color:var(--suave)">Código</th><th style="padding:8px;font-size:11px;color:var(--suave)">Referidos</th><th style="padding:8px;font-size:11px;color:var(--suave)">Ganado</th><th style="padding:8px;font-size:11px;color:var(--suave)">Pendiente</th><th style="padding:8px;font-size:11px;color:var(--suave)">Estado</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
@@ -375,7 +375,9 @@ function adminExportCSV() {
   const { profiles, subscriptions } = _adminStats;
   const rows = [['Nombre','Email','Plan','Registro','Estado']];
   profiles.forEach(p => { const sub = subscriptions.find(s=>s.user_id===p.id); rows.push([p.full_name||'',p.email||'',sub?.plan||'free',p.created_at||'',p.is_banned?'Baneado':'Activo']); });
-  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  // Neutralize spreadsheet formula injection (=, +, -, @, tab, CR at cell start)
+  const cell = c => { let v = String(c ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g,'""')}"`; };
+  const csv = rows.map(r=>r.map(cell).join(',')).join('\n');
   const blob = new Blob(['\ufeff'+csv],{type:'text/csv'});
   const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='usuarios.csv'; a.click();
 }

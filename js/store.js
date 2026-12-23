@@ -275,28 +275,28 @@ function renderProducts(products) {
     const stars = p.rating_avg ? '★'.repeat(Math.round(p.rating_avg)) : '';
 
     return `
-      <div class="product-card" data-id="${p.id}">
+      <div class="product-card" data-id="${storeSafeId(p.id)}">
         <div class="product-img">
           <span class="emoji">${emoji}</span>
           ${p.is_featured ? `<span class="product-badge badge-featured">${st('featured_badge')}</span>` : ''}
           ${isFree ? `<span class="product-badge badge-free">${st('price_free')}</span>` : ''}
         </div>
         <div class="product-body">
-          <div class="product-category">${catLabel}</div>
+          <div class="product-category">${escHtml(catLabel)}</div>
           <div class="product-name">${escHtml(name)}</div>
           <div class="product-desc">${escHtml(truncate(desc, 120))}</div>
           ${tags.length > 0 ? `<div class="product-features">${tags.slice(0,3).map(t => `<span class="product-tag">${escHtml(t)}</span>`).join('')}</div>` : ''}
           <div class="product-meta">
             <div class="product-price ${isFree ? 'free' : ''}">${formatPrice(p.price_cents, p.currency)}</div>
-            ${p.rating_avg ? `<div class="product-rating">★ ${p.rating_avg} (${p.rating_count})</div>` : ''}
+            ${p.rating_avg ? `<div class="product-rating">★ ${escHtml(Number(p.rating_avg) || 0)} (${escHtml(parseInt(p.rating_count, 10) || 0)})</div>` : ''}
           </div>
           <div class="product-actions">
             ${isFree ? `
-              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('${p.id}')" ${inCart ? 'disabled' : ''}>${inCart ? st('btn_owned') : st('btn_add_cart')}</button>
-              <button class="btn-buy-now" onclick="event.stopPropagation(); buyNow('${p.id}')">${st('btn_buy')}</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('${storeSafeId(p.id)}')" ${inCart ? 'disabled' : ''}>${inCart ? st('btn_owned') : st('btn_add_cart')}</button>
+              <button class="btn-buy-now" onclick="event.stopPropagation(); buyNow('${storeSafeId(p.id)}')">${st('btn_buy')}</button>
             ` : `
-              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('${p.id}')" ${inCart ? 'disabled' : ''}>${inCart ? st('btn_owned') : st('btn_add_cart')}</button>
-              <button class="btn-buy-now" onclick="event.stopPropagation(); buyNow('${p.id}')">${st('btn_buy')}</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('${storeSafeId(p.id)}')" ${inCart ? 'disabled' : ''}>${inCart ? st('btn_owned') : st('btn_add_cart')}</button>
+              <button class="btn-buy-now" onclick="event.stopPropagation(); buyNow('${storeSafeId(p.id)}')">${st('btn_buy')}</button>
             `}
           </div>
         </div>
@@ -365,7 +365,7 @@ function updateCartUI() {
         <div class="cart-item-info">
           <div class="cart-item-name">${escHtml(name)}</div>
           <div class="cart-item-price">${formatPrice(c.price_cents, c.currency)}</div>
-          <button class="cart-item-remove" onclick="removeFromCart('${c.id}')">${st('cart_remove')}</button>
+          <button class="cart-item-remove" onclick="removeFromCart('${storeSafeId(c.id)}')">${st('cart_remove')}</button>
         </div>
       </div>
     `;
@@ -649,7 +649,7 @@ async function showSellerContactModal(product) {
         .eq('user_id', product.seller_id)
         .maybeSingle();
       if (prof) {
-        paymentLink = prof.payment_link || null;
+        paymentLink = storeSafeHttpsUrl(prof.payment_link);
         storeName = prof.store_name || '';
       }
     }
@@ -700,10 +700,23 @@ function parseJsonField(field) {
   try { return JSON.parse(field); } catch(e) { return []; }
 }
 
+// Escapes text AND attribute contexts (quotes included); null/undefined -> ''
 function escHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// IDs that end up inside onclick handlers / data attributes: UUID-safe charset only
+function storeSafeId(v) {
+  return String(v ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+}
+
+// Seller-provided links: only absolute https URLs (blocks javascript:, data:, etc.)
+function storeSafeHttpsUrl(v) {
+  try {
+    const u = new URL(String(v || '').trim());
+    return u.protocol === 'https:' ? u.href : null;
+  } catch (e) { return null; }
 }
 
 function truncate(str, max) {

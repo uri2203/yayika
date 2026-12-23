@@ -142,7 +142,13 @@ async function getAffiliateDashboard() {
 
 function getAffiliateLink(refCode) {
   const baseUrl = window.location.origin;
-  return `${baseUrl}/Portales/?ref=${refCode}`;
+  return `${baseUrl}/Portales/?ref=${encodeURIComponent(refCode || '')}`;
+}
+
+// Escape DB values before they go into innerHTML (text and attribute contexts)
+function affEsc(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 async function trackClick(refCode) {
@@ -361,10 +367,10 @@ function renderAffiliateDashboard(data) {
       
       <!-- Referral Code & Link -->
       <div style="padding:16px;background:var(--turquesa-l);border-radius:12px;margin-bottom:16px">
-        <div style="font-size:12px;font-weight:500;color:var(--turquesa-d);margin-bottom:8px">${t('your_code')}: <span style="font-family:monospace;font-size:16px;font-weight:600">${affiliate.ref_code}</span></div>
+        <div style="font-size:12px;font-weight:500;color:var(--turquesa-d);margin-bottom:8px">${t('your_code')}: <span style="font-family:monospace;font-size:16px;font-weight:600">${affEsc(affiliate.referral_code)}</span></div>
         <div style="font-size:12px;color:var(--suave);margin-bottom:8px">${t('share')}</div>
         <div style="display:flex;gap:8px">
-          <input type="text" value="${link}" readonly id="affiliateLink" style="flex:1;padding:8px 12px;border:1px solid var(--borde);border-radius:8px;font-size:12px;font-family:monospace;background:white;color:var(--texto)">
+          <input type="text" value="${affEsc(link)}" readonly id="affiliateLink" style="flex:1;padding:8px 12px;border:1px solid var(--borde);border-radius:8px;font-size:12px;font-family:monospace;background:white;color:var(--texto)">
           <button onclick="copyAffiliateLink()" id="copyBtn" style="padding:8px 16px;border-radius:8px;background:var(--turquesa);color:white;border:none;font-size:12px;font-weight:500;cursor:pointer">${t('copy')}</button>
         </div>
         <div style="display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--suave)">
@@ -403,10 +409,10 @@ function renderAffiliateDashboard(data) {
             const sColor = statusColors[c.status] || '#95A5A6';
             return `<tr style="border-bottom:0.5px solid var(--borde)">
               <td style="padding:8px;font-size:11px;color:var(--suave)">${new Date(c.created_at).toLocaleDateString({es:'es-MX',en:'en-US',pt:'pt-BR',fr:'fr-FR',de:'de-DE'}[currentLang||'es']||'es-MX')}</td>
-              <td style="padding:8px;font-size:11px;color:var(--texto)">${c.product_name || c.product_type}</td>
-              <td style="padding:8px;font-size:11px;color:var(--suave);text-align:right">$${parseFloat(c.sale_amount).toFixed(2)}</td>
-              <td style="padding:8px;font-size:12px;font-weight:500;color:var(--verde);text-align:right">$${parseFloat(c.commission_amount).toFixed(2)}</td>
-              <td style="padding:8px;text-align:right"><span style="font-size:9px;padding:2px 6px;border-radius:100px;background:${sColor}22;color:${sColor}">${c.status}</span></td>
+              <td style="padding:8px;font-size:11px;color:var(--texto)">${affEsc(c.product_name || c.product_type)}</td>
+              <td style="padding:8px;font-size:11px;color:var(--suave);text-align:right">$${(parseFloat(c.sale_amount) || 0).toFixed(2)}</td>
+              <td style="padding:8px;font-size:12px;font-weight:500;color:var(--verde);text-align:right">$${(parseFloat(c.commission_amount) || 0).toFixed(2)}</td>
+              <td style="padding:8px;text-align:right"><span style="font-size:9px;padding:2px 6px;border-radius:100px;background:${sColor}22;color:${sColor}">${affEsc(c.status)}</span></td>
             </tr>`;
           }).join('')}
         </tbody>

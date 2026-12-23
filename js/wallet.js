@@ -150,7 +150,7 @@ async function loadCommissions(affiliateId) {
           <div class="tx-icon ${statusClass}">${icon}</div>
           <div class="tx-info">
             <div class="tx-title">${escHtmlW(title)}</div>
-            <div class="tx-desc">${c.commission_pct}% de $${(c.sale_amount / 100).toFixed(0)} MXN</div>
+            <div class="tx-desc">${escHtmlW(Number(c.commission_pct) || 0)}% de $${((Number(c.sale_amount) || 0) / 100).toFixed(0)} MXN</div>
           </div>
           <div style="text-align:right">
             <div class="tx-amount ${amountClass}">+${formatWalletCurrency(parseFloat(c.commission_amount))}</div>
@@ -188,7 +188,8 @@ async function loadPayouts(affiliateId) {
 
     list.innerHTML = payouts.map(p => {
       const lang = (typeof currentLang !== 'undefined' ? currentLang : 'es') || 'es';
-      const statusKey = `payout_${p.status}`;
+      const safeStatus = String(p.status || '').replace(/[^a-z0-9_-]/gi, '');
+      const statusKey = `payout_${safeStatus}`;
       const date = new Date(p.created_at).toLocaleDateString({ es: 'es-MX', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' }[lang] || 'es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
 
       return `
@@ -198,7 +199,7 @@ async function loadPayouts(affiliateId) {
             <div class="tx-title">${formatWalletCurrency(parseFloat(p.amount))}</div>
             <div class="tx-desc">${date} — ${p.payout_method === 'paypal' ? 'PayPal' : wt('wallet_method_bank')}</div>
           </div>
-          <span class="payout-status ${p.status}">${wt(statusKey)}</span>
+          <span class="payout-status ${safeStatus}">${escHtmlW(wt(statusKey))}</span>
         </div>
       `;
     }).join('');
@@ -452,10 +453,10 @@ function showNotAffiliate() {
   document.getElementById('walletContent').style.display = 'none';
 }
 
-function escHtmlW(str) { if (str == null) return "";
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+function escHtmlW(str) {
+  // text AND attribute contexts (quotes included); null/undefined -> ''
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 // --- Theme & Language ---

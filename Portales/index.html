@@ -16,7 +16,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<script data-plausible defer data-domain="yayika.com" src="https://plausible.io/js/script.js"></script>
+
 <meta name="theme-color" content="#4E3470">
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,8 +386,8 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mi Portal | Yayika">
 <meta name="twitter:description" content="Accede a tu portal Yayika: curso Ciclo Productiva, planeador de ciclo, tracker financiero, badges y más. Herramientas digitales para mujeres que quieren más.">
-<script src="https://js.sentry-cdn.com/b329962098172a12b93f022823327d3a.min.js" crossorigin="anonymous"></script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io https://js.stripe.com https://*.stripe.com https://cdnjs.cloudflare.com https://js.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io https://*.ingest.us.sentry.io https://us.sentry.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io https://api.qrserver.com; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io https://js.stripe.com https://*.stripe.com https://cdnjs.cloudflare.com https://js.sentry-cdn.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io https://*.ingest.us.sentry.io https://us.sentry.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io https://api.qrserver.com; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">
 <script defer src="/js/analytics.js"></script>
 </head>
 <body>
@@ -466,6 +466,10 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
           <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; cursor: pointer;">
             <input type="checkbox" id="acceptPrivacy" style="margin-top: 3px; min-width: 16px;">
             <span data-i18n="auth_accept_privacy">Acepto el <a href="../aviso-privacidad.html" target="_blank" style="color: #9333ea;">Aviso de Privacidad</a></span>
+          </label>
+          <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; cursor: pointer;">
+            <input type="checkbox" id="acceptHealth" style="margin-top: 3px; min-width: 16px;">
+            <span data-i18n="auth_accept_health">(Opcional) Acepto que Yayika trate mis datos de salud (ciclo, síntomas y ánimo) para darme seguimiento y recomendaciones. Puedo retirar este permiso cuando quiera.</span>
           </label>
           <div id="legalError" style="color: #dc2626; font-size: 12px; display: none; margin-top: 4px;"></div>
         </div>
@@ -1262,7 +1266,7 @@ async function doRegister() {
   // Password strength validation
   const passStrength = YayikaSecurity.password.validate(pass);
   if (!passStrength.valid) {
-    document.getElementById('loginError').textContent = 'Contraseña débil: ' + passStrength.issues.join(', ');
+    document.getElementById('loginError').textContent = (getI18nText('auth_weak_password') || 'Contraseña débil:') + ' ' + passStrength.issues.join(', ');
     document.getElementById('loginError').style.display = 'block';
     return;
   }
@@ -1290,8 +1294,21 @@ async function doRegister() {
     const { data, error } = await supabase.auth.signUp({
       email,
       password: pass,
-      options: { 
-        data: { full_name: name },
+      options: {
+        // Record of what she accepted (LFPDPPP/GDPR): document versions shown
+        // on terminos.html / aviso-privacidad.html, when, in which language,
+        // and the separate, optional consent for sensitive health data.
+        data: {
+          full_name: name,
+          terms_version: '2026-08-01',
+          privacy_version: '2026-07-30',
+          legal_accepted_at: new Date().toISOString(),
+          legal_lang: currentLang || 'es',
+          age_confirmed_18: true,
+          health_data_consent: !!document.getElementById('acceptHealth')?.checked,
+          health_data_consent_at: document.getElementById('acceptHealth')?.checked ? new Date().toISOString() : null
+        },
+        emailRedirectTo: 'https://yayika.com/Portales/',
         captchaToken: window.captchaToken
       }
     });

@@ -52,6 +52,8 @@ function trackPageView() {
 
 // --- Track custom event ---
 async function trackEvent(eventName, properties = {}) {
+  // Only with analytics consent from the cookie banner.
+  if (!(window.YayikaCookieConsent && window.YayikaCookieConsent.hasConsent('analytics'))) return;
   // Plausible custom events
   if (typeof plausible !== 'undefined') {
     plausible(eventName, { props: properties });

@@ -428,10 +428,13 @@
 
   function t(key){const lang=document.documentElement.lang||'es';return(T[lang]&&T[lang][key])||T.es[key]||key;}
 
+  // Escapes text AND attribute contexts (value="..."), quotes included
   function escHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str || '';
-    return div.innerHTML;
+    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeId(v) {
+    return String(v ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
   }
 
   function getLocalizedPlans(){return{
@@ -749,13 +752,13 @@
               ${products.map(p=>`
                 <tr>
                   <td style="padding:12px;border-bottom:1px solid ${C.border};font-weight:500">${escHtml(p.name)}</td>
-                  <td style="padding:12px;border-bottom:1px solid ${C.border}">$${(p.price_cents/100).toFixed(2)} MXN</td>
+                  <td style="padding:12px;border-bottom:1px solid ${C.border}">$${((Number(p.price_cents)||0)/100).toFixed(2)} MXN</td>
                   <td style="padding:12px;border-bottom:1px solid ${C.border}">
                     <span class="sd-badge ${p.status==='active'?'success':'warning'}">${p.status==='active'?t('active'):t('inactive')}</span>
                   </td>
                   <td style="padding:12px;border-bottom:1px solid ${C.border}">
-                    <button onclick="sellerDash.editProduct('${p.id}')" style="font-size:12px;color:${C.turq};background:none;border:none;cursor:pointer">${t('edit')}</button>
-                    <button onclick="sellerDash.deleteProduct('${p.id}')" style="font-size:12px;color:${C.red};background:none;border:none;cursor:pointer;margin-left:8px">${t('delete')}</button>
+                    <button onclick="sellerDash.editProduct('${safeId(p.id)}')" style="font-size:12px;color:${C.turq};background:none;border:none;cursor:pointer">${t('edit')}</button>
+                    <button onclick="sellerDash.deleteProduct('${safeId(p.id)}')" style="font-size:12px;color:${C.red};background:none;border:none;cursor:pointer;margin-left:8px">${t('delete')}</button>
                   </td>
                 </tr>
               `).join('')}
@@ -968,7 +971,7 @@
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
                 <div>
                   <label style="font-size:12px;font-weight:600;color:#888;display:block;margin-bottom:4px">${t('product_price')} (MXN cents)</label>
-                  <input name="price_cents" type="number" min="0" value="${product.price_cents || 0}" required style="width:100%;padding:10px 12px;border:1px solid rgba(0,0,0,0.1);border-radius:8px;font-size:14px;box-sizing:border-box">
+                  <input name="price_cents" type="number" min="0" value="${escHtml(product.price_cents || 0)}" required style="width:100%;padding:10px 12px;border:1px solid rgba(0,0,0,0.1);border-radius:8px;font-size:14px;box-sizing:border-box">
                 </div>
                 <div>
                   <label style="font-size:12px;font-weight:600;color:#888;display:block;margin-bottom:4px">${t('product_status')}</label>
