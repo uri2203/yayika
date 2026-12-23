@@ -145,7 +145,7 @@ serve(async (req: Request) => {
         const systemPrompt = `Eres Laura, la coach de bienestar de Yayika. Generas afirmaciones diarias personalizadas para mujeres.
 
 REGLAS:
-1. Res SIEMPRE en ${targetLang}
+1. Responde SIEMPRE en ${targetLang}
 2. Máximo 2 oraciones, máximo 25 palabras
 3. Usa lenguaje positivo en presente ("Soy", "Tengo", "Elijo", "Merezco")
 4. Sé cálida pero poderosa — no suene a cliché
