@@ -142,6 +142,16 @@
         script.dataset.domain = 'yayika.com';
         document.head.appendChild(script);
       }
+      // Error monitoring (Sentry) only after consent, and only on pages that
+      // use it (they include js/sentry-init.js).
+      if (document.querySelector('script[src*="sentry-init.js"]') && !document.querySelector('script[data-sentry-loader]')) {
+        const sentry = document.createElement('script');
+        sentry.src = 'https://js.sentry-cdn.com/b329962098172a12b93f022823327d3a.min.js';
+        sentry.crossOrigin = 'anonymous';
+        sentry.dataset.sentryLoader = '';
+        sentry.onload = function() { if (typeof window.yayikaInitSentry === 'function') window.yayikaInitSentry(); };
+        document.head.appendChild(sentry);
+      }
     } else {
       // Remove Plausible script if it exists
       const plausible = document.querySelector('script[data-plausible]');
@@ -188,7 +198,7 @@
             <span><strong>${ct('cookie_necessary')}</strong></span>
           </label>
           <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer;">
-            <input type="checkbox" id="yayika-analytics-consent" ${isGPC ? '' : 'checked'} style="accent-color: #7c3aed;">
+            <input type="checkbox" id="yayika-analytics-consent" style="accent-color: #7c3aed;">
             <span><strong>${ct('cookie_analytics')}</strong></span>
           </label>
         </div>

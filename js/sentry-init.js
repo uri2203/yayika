@@ -3,8 +3,13 @@
    Captures all JS errors and sends to Sentry dashboard
    ============================================================ */
 
-// Initialize Sentry with DSN
-if (typeof Sentry !== 'undefined' && Sentry.onLoad) {
+// Initialize Sentry with DSN. The loader is injected by js/cookie-banner.js
+// only after analytics consent; it calls window.yayikaInitSentry() on load.
+var yayikaSentryStarted = false;
+function yayikaInitSentry() {
+if (yayikaSentryStarted) return;
+if (typeof Sentry === 'undefined' || !Sentry.onLoad) return;
+yayikaSentryStarted = true;
 Sentry.onLoad(function() {
   Sentry.init({
     dsn: 'https://b329962098172a12b93f022823327d3a@o4509809189986304.ingest.us.sentry.io/4509809192609792',
@@ -39,10 +44,8 @@ Sentry.onLoad(function() {
       if (user) {
         try {
           const userData = JSON.parse(user);
-          event.user = {
-            email: userData.email,
-            id: userData.id
-          };
+          // Only the opaque id: the email is personal data we don't send to Sentry.
+          event.user = { id: userData.id };
         } catch(e) {}
       }
       
@@ -55,7 +58,9 @@ Sentry.onLoad(function() {
     }
   });
 });
-} // end Sentry check
+} // end yayikaInitSentry
+window.yayikaInitSentry = yayikaInitSentry;
+if (window.YayikaCookieConsent && window.YayikaCookieConsent.hasConsent('analytics')) yayikaInitSentry();
 
 // Manual error reporting function
 function reportError(error, context) {
