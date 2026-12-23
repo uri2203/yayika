@@ -56,7 +56,7 @@ function initRankings() {
 
 async function loadRankings() {
   // Use community rankings from Supabase
-  if (!rankSb) { renderDemoRankings(); return; }
+  if (!rankSb) { renderSinDatos(); return; }
 
   try {
     // Try to get rankings from profiles
@@ -65,7 +65,7 @@ async function loadRankings() {
       .select('id, full_name, avatar_url')
       .limit(50);
 
-    if (!profiles || profiles.length === 0) { renderDemoRankings(); return; }
+    if (!profiles || profiles.length === 0) { renderSinDatos(); return; }
 
     // Try to get XP data (public leaderboard read: yayika_progress)
     const { data: onboarding } = await rankSb
@@ -94,31 +94,29 @@ async function loadRankings() {
       };
     }).filter(p => p.xp > 0 || p.badges > 0);
 
-    if (rankingsData.length === 0) { renderDemoRankings(); return; }
+    if (rankingsData.length === 0) { renderSinDatos(); return; }
 
     renderRankings();
   } catch (e) {
-    console.warn('[Rankings] Load failed, using demo data', e);
-    renderDemoRankings();
+    console.warn('[Rankings] no se pudieron cargar; se muestra el estado vacio', e);
+    renderSinDatos();
   }
 }
 
-function renderDemoRankings() {
-  rankingsData = [
-    { id:'1', name:'Sofía Luna', xp:2450, badges:12, streak:14 },
-    { id:'2', name:'Valentina R.', xp:2180, badges:10, streak:21 },
-    { id:'3', name:'Camila Torres', xp:1920, badges:8, streak:7 },
-    { id:'4', name:'Isabella M.', xp:1650, badges:9, streak:10 },
-    { id:'5', name:'Mariana Costa', xp:1480, badges:7, streak:5 },
-    { id:'6', name:'Ana García', xp:1320, badges:6, streak:12 },
-    { id:'7', name:'Lucía Herrera', xp:1150, badges:5, streak:3 },
-    { id:'8', name:'Elena Ruiz', xp:980, badges:4, streak:8 },
-    { id:'9', name:'Paula Díaz', xp:850, badges:3, streak:2 },
-    { id:'10', name:'Andrea López', xp:720, badges:3, streak:6 }
-  ];
+// Antes esto pintaba diez mujeres INVENTADAS con nombre y apellido (Sofia
+// Luna, Camila Torres...) bajo el titulo "Las miembros mas activas de la
+// comunidad Yayika": prueba social fabricada en una pagina publica, y sin
+// nada que la distinguiera de la real. Desde la migracion 020 los perfiles
+// no se leen sin sesion, asi que esta rama se tomaba SIEMPRE y la web
+// enseñaba un ranking falso a todo el que entraba.
+//
+// Ahora no se inventa nada: se muestra el estado vacio que ya existia en la
+// propia pagina (#rankEmpty con la clave i18n rankings_empty, traducida a
+// los 5 idiomas), que invita a unirse sin afirmar que hay datos.
+function renderSinDatos() {
+  rankingsData = [];
   renderRankings();
 }
-
 function renderRankings() {
   const list = document.getElementById('rankList');
   const empty = document.getElementById('rankEmpty');
