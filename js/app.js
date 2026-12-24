@@ -377,14 +377,76 @@ async function logActivity(type, detail, xp) {
   } catch (e) {}
 }
 
+// Las dos consultas de abajo pedian el perfil anidado:
+//
+//     .select('*, yayika_profiles(full_name, initials, avatar_color)')
+//
+// y SIEMPRE devolvian 400, por dos motivos distintos, los dos medidos contra
+// produccion el 23-dic-2026:
+//
+//   1. No hay relacion (foreign key) entre yayika_activity_log / yayika_progress
+//      y yayika_profiles, asi que PostgREST contesta
+//      "PGRST200 Could not find a relationship". El anidado no puede funcionar
+//      aunque se quite la columna que falta.
+//   2. La columna 'initials' NO existe en yayika_profiles
+//      ("42703 column yayika_profiles.initials does not exist").
+//
+// Como las dos hacian 'throw error', cualquiera que las cablease se encontraba
+// la pantalla rota. Nadie las llamaba todavia, asi que no habia sintoma visible.
+//
+// Se resuelve trayendo los perfiles en una segunda consulta y uniendolos aqui.
+// Se conserva la clave 'yayika_profiles' en el resultado para que quien las use
+// reciba la forma que esperaba.
+
+// Saca las iniciales del nombre, ya que la columna 'initials' no existe.
+function inicialesDe(nombre) {
+  const partes = String(nombre || '').trim().split(/s+/).filter(Boolean);
+  if (!partes.length) return '··';
+  const letras = partes.length === 1
+    ? partes[0].slice(0, 2)
+    : partes[0][0] + partes[partes.length - 1][0];
+  return letras.toUpperCase();
+}
+
+// Trae los perfiles de una lista de user_id, indexados por user_id.
+// Si falla (por ejemplo sin sesion, porque desde la migracion 020 los perfiles
+// solo se leen con sesion iniciada) NO se tira la consulta entera: se devuelven
+// las filas sin perfil, que es mejor que una pantalla en blanco.
+async function perfilesPorUsuario(userIds) {
+  const ids = [...new Set((userIds || []).filter(Boolean))];
+  if (!ids.length) return {};
+  const { data, error } = await supabase
+    .from('yayika_profiles')
+    .select('user_id, full_name, avatar_color')
+    .in('user_id', ids);
+  if (error) {
+    console.warn('[yayika] no se pudieron cargar los perfiles:', error.message);
+    return {};
+  }
+  const indice = {};
+  for (const perfil of data || []) {
+    indice[perfil.user_id] = {
+      full_name: perfil.full_name,
+      avatar_color: perfil.avatar_color,
+      initials: inicialesDe(perfil.full_name),
+    };
+  }
+  return indice;
+}
+
+async function unirPerfiles(filas) {
+  const indice = await perfilesPorUsuario((filas || []).map(f => f.user_id));
+  return (filas || []).map(f => ({ ...f, yayika_profiles: indice[f.user_id] || null }));
+}
+
 async function getRecentActivity(limit = 20) {
   const { data, error } = await supabase
     .from('yayika_activity_log')
-    .select('*, yayika_profiles(full_name, initials, avatar_color)')
+    .select('*')
     .order('created_at', { ascending: false })
     .limit(limit);
   if (error) throw error;
-  return data;
+  return unirPerfiles(data);
 }
 
 // ============================================================
@@ -394,11 +456,11 @@ async function getRecentActivity(limit = 20) {
 async function getRanking() {
   const { data, error } = await supabase
     .from('yayika_progress')
-    .select('xp_total, user_id, yayika_profiles(full_name, initials, avatar_color)')
+    .select('xp_total, user_id')
     .order('xp_total', { ascending: false })
     .limit(20);
   if (error) throw error;
-  return data;
+  return unirPerfiles(data);
 }
 
 // ============================================================
@@ -1172,11 +1234,13 @@ async function getMyCircles() {
 async function getCircleMembers(circleId) {
   const { data, error } = await supabase
     .from('yayika_circle_members')
-    .select('user_id, role, yayika_profiles(full_name, initials, avatar_color)')
+    .select('user_id, role')
     .eq('circle_id', circleId);
 
   if (error) throw error;
-  return data;
+  // Mismo caso que getRanking: no hay relacion con yayika_profiles, el perfil
+  // se trae aparte. Medido 23-dic-2026: el anidado daba 400 PGRST200.
+  return unirPerfiles(data);
 }
 
 async function sendCircleMessage(circleId, message) {
@@ -1194,13 +1258,15 @@ async function sendCircleMessage(circleId, message) {
 async function getCircleMessages(circleId, limit = 20) {
   const { data, error } = await supabase
     .from('yayika_circle_messages')
-    .select('*, yayika_profiles(full_name, initials, avatar_color)')
+    .select('*')
     .eq('circle_id', circleId)
     .order('created_at', { ascending: false })
     .limit(limit);
 
   if (error) throw error;
-  return data ? data.reverse() : [];
+  // Mismo caso que getRanking: el perfil se trae aparte (400 PGRST200 si se anida).
+  const conPerfil = await unirPerfiles(data);
+  return conPerfil.reverse();
 }
 
 async function getAvailableCircles() {
