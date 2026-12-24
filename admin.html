@@ -208,6 +208,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io https://js.stripe.com https://*.stripe.com https://cdnjs.cloudflare.com https://js.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io https://*.ingest.us.sentry.io https://us.sentry.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io https://api.qrserver.com; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">
+<style id="yayika-no-marco">html{display:none !important}</style>
+<script>
+/* Proteccion real contra clickjacking.
+   El <meta http-equiv="X-Frame-Options"> que lleva esta pagina NO lo aplica
+   ningun navegador: esa cabecera solo cuenta enviada por HTTP, y GitHub Pages
+   no deja enviar cabeceras propias. Y frame-ancestors en el CSP por <meta> se
+   ignora tambien. Por eso hace falta esto.
+   La pagina se oculta de entrada y solo se muestra si NO esta dentro de un
+   marco; si lo esta, intenta salirse. Si el marco impide salir, se queda en
+   blanco, que es el comportamiento seguro.
+   Solo va en las paginas con sesion iniciada, que sin JavaScript no funcionan
+   de todos modos; las publicas se dejan intactas para no romperlas. */
+(function () {
+  function mostrar() {
+    var e = document.getElementById('yayika-no-marco');
+    if (e && e.parentNode) e.parentNode.removeChild(e);
+  }
+  var enMarco = true;
+  try { enMarco = (window.self !== window.top); } catch (err) { enMarco = true; }
+  if (!enMarco) { mostrar(); return; }
+  try { window.top.location = window.self.location; } catch (err) {}
+})();
+</script>
 </head>
 <body>
 
