@@ -23,6 +23,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rankings | Yayika — Mujeres que brillan">
 <meta name="twitter:description" content="Descubre a las mujeres más activas de la comunidad Yayika. Rankings de XP, badges y rachas.">
+<style id="yayika-no-marco">html{display:none !important}</style>
+<script>
+/* Proteccion real contra clickjacking.
+   El <meta http-equiv="X-Frame-Options"> que lleva esta pagina NO lo aplica
+   ningun navegador: esa cabecera solo cuenta enviada por HTTP, y GitHub Pages
+   no deja enviar cabeceras propias. Y frame-ancestors en el CSP por <meta> se
+   ignora tambien. Por eso hace falta esto.
+   La pagina se oculta de entrada y solo se muestra si NO esta dentro de un
+   marco; si lo esta, intenta salirse. Si el marco impide salir, se queda en
+   blanco, que es el comportamiento seguro.
+   Solo va en las paginas con sesion iniciada, que sin JavaScript no funcionan
+   de todos modos; las publicas se dejan intactas para no romperlas. */
+(function () {
+  function mostrar() {
+    var e = document.getElementById('yayika-no-marco');
+    if (e && e.parentNode) e.parentNode.removeChild(e);
+  }
+  var enMarco = true;
+  try { enMarco = (window.self !== window.top); } catch (err) { enMarco = true; }
+  if (!enMarco) { mostrar(); return; }
+  try { window.top.location = window.self.location; } catch (err) {}
+})();
+</script>
 </head><body><div class="rankings-wrap">  <div class="rankings-header">    <h1 data-i18n="rankings_title">Mujeres que Brillan</h1>    <p data-i18n="rankings_sub">Las miembros más activas de la comunidad Yayika</p>  </div>  <!-- Podium -->  <div class="podium" id="podium"></div>  <!-- Tabs -->  <div class="rank-tabs">    <button class="rank-tab active" onclick="switchRankTab('xp')" data-i18n="rank_tab_xp">Top XP</button>    <button class="rank-tab" onclick="switchRankTab('badges')" data-i18n="rank_tab_badges">Top Badges</button>    <button class="rank-tab" onclick="switchRankTab('streaks')" data-i18n="rank_tab_streaks">Rachas</button>  </div>  <!-- List -->  <div class="rank-list" id="rankList">    <div class="rank-empty" id="rankEmpty">      <p data-i18n="rankings_empty">Los rankings se actualizarán cuando empieces a usar Yayika. ¡Únete!</p>    </div>  </div></div><script src="js/i18n.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const RANK_SB_URL = 'https://odbhxiymteppgaqqdsoy.supabase.co';
 const RANK_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kYmh4aXltdGVwcGdhcXFkc295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTc1NjUsImV4cCI6MjA5NTY3MzU2NX0.-AMG1zoszc05NJjAkXmm7kCZJuN3RA2OIzZRs221gkc';
