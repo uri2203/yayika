@@ -340,7 +340,12 @@
     },
 
     async share(code) {
-      const url = `https://yayika.com/?ref=${code}`;
+      // La portada NO carga affiliate.js ni lee el ?ref=, asi que este enlace
+      // se abria bien (200) pero la referida no se registraba nunca. Quien lee
+      // el parametro y lo guarda es Portales/index.html. Los otros tres sitios
+      // que arman este enlace (affiliate.js, growth-coach.js, Portales) ya
+      // apuntaban aqui: este era el unico torcido.
+      const url = `https://yayika.com/Portales/?ref=${encodeURIComponent(code)}`;
       const text = currentLang === 'es'
         ? `${t('shareTextEs')} ${code}`
         : `${t('shareTextEn')} ${code}`;
