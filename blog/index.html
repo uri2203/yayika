@@ -169,5 +169,23 @@ footer{background:#2C2240;color:rgba(255,255,255,.5);text-align:center;padding:2
   <span data-i18n="blog_footer">© 2026 Yayika · <a href="/" style="color:rgba(255,255,255,.7)">yayika.com</a></span>
 </footer>
   <script src="../js/cookie-banner.js"></script>
+<!--yk-lang--><script>
+// Lleva cada articulo a su version en el idioma de la visitante (blog/x-en.html, -pt, -fr, -de)
+(function(){
+  function lang(){ try { var q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase(); return q || localStorage.getItem('yayika_lang') || 'es'; } catch(e){ return 'es'; } }
+  function apply(){
+    var l = lang(), ok = ['en','pt','fr','de'].indexOf(l) >= 0;
+    document.querySelectorAll('a[href^="/blog/"]').forEach(function(a){
+      var base = a.getAttribute('data-es-href') || a.getAttribute('href');
+      if (!/^\/blog\/[a-z0-9-]+\.html$/.test(base) || /-(en|pt|fr|de)\.html$/.test(base)) return;
+      a.setAttribute('data-es-href', base);
+      a.setAttribute('href', ok ? base.replace(/\.html$/, '-' + l + '.html') : base);
+    });
+  }
+  apply();
+  document.addEventListener('click', function(){ setTimeout(apply, 0); }, true);
+  window.addEventListener('storage', apply);
+})();
+</script><!--/yk-lang-->
 </body>
 </html>
