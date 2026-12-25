@@ -831,6 +831,16 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
         <button class="rc-btn" onclick="window.location.href='../index.html#membresia'" data-i18n="membership_ver_planes">Ver planes de membresía</button>
       </div>
 
+      <!-- MIS DATOS: derecho de acceso y de cancelacion (ARCO / RGPD) -->
+      <div class="dash-card" id="myDataCard" style="margin-top:16px">
+        <div class="dc-title">🔒 <span data-i18n="mydata_title">Mis datos</span></div>
+        <p style="font-size:13px;color:var(--suave);line-height:1.6;margin:6px 0 12px" data-i18n="mydata_desc">Descarga una copia de todo lo que Yayika guarda de ti, o elimina tu cuenta y tus datos.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" onclick="exportMyData(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid var(--lila);background:transparent;color:var(--lila);font-size:13px;cursor:pointer" data-i18n="mydata_export_btn">Descargar mis datos</button>
+          <button type="button" onclick="deleteMyAccount(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid #C96B7A;background:transparent;color:#C96B7A;font-size:13px;cursor:pointer" data-i18n="mydata_delete_btn">Eliminar mi cuenta</button>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -1838,6 +1848,51 @@ function closeCycleModal() {
 
 function openCycleDiary() {
   document.getElementById('cycleModal').style.display = 'flex';
+}
+
+// ===== MIS DATOS =====
+async function _myDataCall(fn) {
+  const { data } = await supabase.auth.getSession();
+  const token = data?.session?.access_token;
+  if (!token) throw new Error('no_session');
+  return fetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
+    body: '{}'
+  });
+}
+
+async function exportMyData(btn) {
+  btn.disabled = true;
+  try {
+    const res = await _myDataCall('data-export');
+    if (!res.ok && res.status !== 207) throw new Error('export_failed');
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'yayika-mis-datos-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } catch (e) {
+    showToast(t('mydata_error'));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteMyAccount(btn) {
+  if (!confirm(t('mydata_delete_confirm'))) return;
+  btn.disabled = true;
+  try {
+    const res = await _myDataCall('account-deletion');
+    if (!res.ok) throw new Error('delete_failed');
+    alert(t('mydata_delete_done'));
+    await supabase.auth.signOut();
+    window.location.href = '../index.html';
+  } catch (e) {
+    showToast(t('mydata_error'));
+    btn.disabled = false;
+  }
 }
 
 // ===== WEEKLY CHALLENGES UI =====
