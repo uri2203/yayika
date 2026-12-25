@@ -49,7 +49,7 @@ serve(async (req) => {
       case "claimCycleReward":
         return await claimCycleReward(supabase, user.id, body.rewardId, body.cycleId);
       case "getLossWarning":
-        return await getLossWarning(supabase, user.id);
+        return await getLossWarning(supabase, user.id, body.lang);
       default:
         return new Response(JSON.stringify({ error: "Invalid action" }), {
           status: 400,
@@ -607,7 +607,20 @@ async function getCircleActivity(supabase: any, userId: string) {
 // LOSS WARNING: The Pain Seed
 // ============================================================================
 
-async function getLossWarning(supabase: any, userId: string) {
+const LOSS_MSG: Record<string, { high: string; low: string }> = {
+  es: { high: "Llevas {d} días sin actividad. Tu racha de {s} días está en peligro.", low: "Llevas {d} días sin actividad. Tus {s} días de racha podrían perderse." },
+  en: { high: "You've been inactive for {d} days. Your {s}-day streak is at risk.", low: "You've been inactive for {d} days. Your {s}-day streak could be lost." },
+  pt: { high: "Você está há {d} dias sem atividade. Sua sequência de {s} dias está em perigo.", low: "Você está há {d} dias sem atividade. Seus {s} dias de sequência podem se perder." },
+  fr: { high: "Tu es inactive depuis {d} jours. Ta série de {s} jours est en danger.", low: "Tu es inactive depuis {d} jours. Tes {s} jours de série pourraient être perdus." },
+  de: { high: "Du warst {d} Tage nicht aktiv. Deine {s}-Tage-Serie ist in Gefahr.", low: "Du warst {d} Tage nicht aktiv. Deine {s} Tage Serie könnten verloren gehen." },
+};
+
+async function getLossWarning(supabase: any, userId: string, langIn?: string) {
+  let lang = ["es", "en", "pt", "fr", "de"].includes(String(langIn || "").slice(0, 2)) ? String(langIn).slice(0, 2) : "";
+  if (!lang) {
+    const { data: prof } = await supabase.from("yayika_profiles").select("lang").eq("id", userId).maybeSingle();
+    lang = ["es", "en", "pt", "fr", "de"].includes(prof?.lang) ? prof.lang : "es";
+  }
   const { data: activity } = await supabase
     .from("yayika_circle_activity")
     .select("last_active_at")
@@ -647,9 +660,9 @@ async function getLossWarning(supabase: any, userId: string) {
     streak_at_risk: progress?.streak_days || 0,
     xp_at_risk: daysInactive * 10, // Potential XP lost
     badges_at_risk: badges?.count || 0,
-    message: daysInactive >= 7
-      ? `Llevas ${daysInactive} días sin actividad. Tu racha de ${progress?.streak_days || 0} días está en peligro.`
-      : `Llevas ${daysInactive} días sin actividad. Tus ${progress?.streak_days || 0} días de racha podrían perderse.`,
+    message: LOSS_MSG[lang][daysInactive >= 7 ? "high" : "low"]
+      .replace("{d}", String(daysInactive))
+      .replace("{s}", String(progress?.streak_days || 0)),
     severity: daysInactive >= 7 ? "high" : daysInactive >= 3 ? "medium" : "low",
   };
 
