@@ -607,7 +607,8 @@ async function handleEvent(
           name: sub.email.split("@")[0],
           plan: sub.plan || "unknown",
           grace_period_days: "7",
-          next_retry: nextRetryAt ? new Date(nextRetryAt).toLocaleDateString("es-MX") : "en los próximos días",
+          // La fecha se formatea en el idioma de la usuaria dentro de send-email.
+          next_retry_at: nextRetryAt ? new Date(nextRetryAt).toISOString() : undefined,
         });
       }
       console.log(`Payment failed for ${customerId}: attempt ${attemptCount}`);

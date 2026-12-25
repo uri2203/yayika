@@ -169,6 +169,7 @@ async function signUp(email, password, fullName) {
         to: email,
         user_id: data.user.id,
         name: fullName || email.split('@')[0],
+        lang: (typeof currentLang !== 'undefined' && currentLang) || 'es',
       }),
     }).catch(() => {});
   }
