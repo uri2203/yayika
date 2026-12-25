@@ -101,16 +101,13 @@ serve(async (req: Request) => {
         const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
         if (supabaseUrl && supabaseKey && user_id) {
           const supabase = createClient(supabaseUrl, supabaseKey);
-          await supabase.from("yayika_cycle_coaching").upsert({
+          // Columnas reales de yayika_cycle_coaching: message, phase, cycle_day.
+          await supabase.from("yayika_cycle_coaching").insert({
             user_id,
-            coaching_text: coaching,
-            cycle_phase,
+            message: coaching,
+            phase: cycle_phase,
             cycle_day,
-            energy_level,
-            mood,
-            symptoms: symptoms || [],
-            generated_date: new Date().toISOString().split("T")[0],
-          }, { onConflict: "user_id,generated_date" });
+          });
         }
       } catch (e) {
         console.warn("Failed to store coaching:", e);
@@ -244,16 +241,13 @@ IMPORTANTE: Redacta toda tu respuesta únicamente en ${targetLang}. Aunque estas
       const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
       if (supabaseUrl && supabaseKey && user_id) {
         const supabase = createClient(supabaseUrl, supabaseKey);
-        await supabase.from("yayika_cycle_coaching").upsert({
+        // Columnas reales de yayika_cycle_coaching: message, phase, cycle_day.
+        await supabase.from("yayika_cycle_coaching").insert({
           user_id,
-          coaching_text: coaching,
-          cycle_phase,
+          message: coaching,
+          phase: cycle_phase,
           cycle_day,
-          energy_level,
-          mood,
-          symptoms: symptoms || [],
-          generated_date: new Date().toISOString().split("T")[0],
-        }, { onConflict: "user_id,generated_date" });
+        });
       }
     } catch (e) {
       console.warn("Failed to store coaching:", e);

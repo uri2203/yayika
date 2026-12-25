@@ -72,7 +72,9 @@ serve(async (req: Request) => {
       // Streak
       let streak = 0;
       try {
-        const { data: streakData } = await supabase.from("yayika_checkins").select("checkin_date").eq("user_id", user_id).order("checkin_date", { ascending: false }).limit(30);
+        // yayika_checkins no tiene checkin_date: el dia sale de created_at.
+        const { data: streakRows } = await supabase.from("yayika_checkins").select("created_at").eq("user_id", user_id).order("created_at", { ascending: false }).limit(60);
+        const streakData = [...new Set((streakRows || []).map((r: any) => String(r.created_at).slice(0, 10)))].map((d) => ({ checkin_date: d }));
         if (streakData) {
           const today = new Date().toISOString().split("T")[0];
           let checkDate = new Date(today);
@@ -204,10 +206,9 @@ serve(async (req: Request) => {
           const emailData = await emailRes.json();
           if (emailData.id) {
             // Log digest
+            // Columnas reales de yayika_digest_history: user_id, digest_type, sent_at.
             await supabase.from("yayika_digest_history").insert({
-              user_id, week_start: weekStart.toISOString().split("T")[0],
-              subject: t.subject, body_preview: t.phase, sections: ["cycle", "streak", "xp"],
-              status: "sent"
+              user_id, digest_type: "weekly_email", sent_at: new Date().toISOString(),
             });
           }
           return new Response(JSON.stringify({ success: true, emailId: emailData.id }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -216,10 +217,9 @@ serve(async (req: Request) => {
         }
       } else {
         // No Resend key — log but don't fail
+        // Columnas reales de yayika_digest_history: user_id, digest_type, sent_at.
         await supabase.from("yayika_digest_history").insert({
-          user_id, week_start: weekStart.toISOString().split("T")[0],
-          subject: t.subject, body_preview: t.phase, sections: ["cycle", "streak", "xp"],
-          status: "skipped"
+          user_id, digest_type: "weekly_email_skipped", sent_at: new Date().toISOString(),
         });
         return new Response(JSON.stringify({ success: true, skipped: true, reason: "No RESEND_API_KEY" }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }

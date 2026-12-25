@@ -197,7 +197,7 @@ async function adminSaveUser(id) {
   await supabase.from('yayika_profiles').update({ full_name: name }).eq('id', id);
   const sub = _adminStats.subscriptions.find(s => s.user_id === id);
   if (plan === 'free' && sub) { await supabase.from('yayika_subscriptions').delete().eq('id', sub.id); }
-  else if (plan !== 'free') { const prices = { semilla: 5, guerrera: 10, diamante: 18 }; if (sub) await supabase.from('yayika_subscriptions').update({ plan, price: prices[plan] }).eq('id', sub.id); else await supabase.from('yayika_subscriptions').insert({ user_id: id, plan, price: prices[plan], status: 'active' }); }
+  else if (plan !== 'free') { /* yayika_subscriptions no tiene columna price: el precio sale del plan */ if (sub) await supabase.from('yayika_subscriptions').update({ plan }).eq('id', sub.id); else await supabase.from('yayika_subscriptions').insert({ user_id: id, plan, status: 'active' }); }
   _adminLog('edit_user', `Editó usuario ${name}`);
   document.getElementById('_adminModal').style.display = 'none';
   await getAdminStats(); showAdminTab('users');

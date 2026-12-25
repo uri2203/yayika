@@ -85,19 +85,21 @@ async function updateBudget(monthKey, updates) {
 async function addTransaction(txData) {
   if (!currentUser || !supabase) return;
   
-  const monthKey = new Date(txData.date || Date.now()).toISOString().substring(0, 7);
+  // Columnas reales de yayika_transactions en produccion (medido el 25-dic):
+  // type, amount, category, description, date, metadata. La misma forma que
+  // usa la app, para que una usuaria vea lo mismo en los dos lados.
+  const txDate = txData.date || new Date().toISOString().split('T')[0];
   
   const { error } = await supabase
     .from('yayika_transactions')
     .insert({
       user_id: currentUser.id,
-      tx_type: txData.type,
+      type: txData.type,
       category: txData.category,
       amount: txData.amount,
       description: txData.description || '',
-      tx_date: txData.date || new Date().toISOString().split('T')[0],
-      month_key: monthKey,
-      is_recurring: txData.isRecurring || false
+      date: txDate,
+      metadata: { is_recurring: !!txData.isRecurring }
     });
   
   if (error) throw error;
@@ -110,19 +112,39 @@ async function addTransaction(txData) {
   return true;
 }
 
+// Rango [inicio, fin) del mes 'YYYY-MM'.
+function monthRange(monthKey) {
+  const [y, m] = String(monthKey).split('-').map(Number);
+  const next = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+  return { start: `${monthKey}-01`, end: `${next}-01` };
+}
+
+// Deja cada fila con los nombres que usa el resto de esta pagina.
+function normalizeTx(row) {
+  const meta = row.metadata || {};
+  return {
+    ...row,
+    tx_type: row.type,
+    tx_date: row.date || (row.created_at || '').slice(0, 10),
+    is_recurring: !!meta.is_recurring
+  };
+}
+
 async function getTransactions(monthKey, limit = 100) {
   if (!currentUser || !supabase) return [];
   
+  const { start, end } = monthRange(monthKey);
   const { data, error } = await supabase
     .from('yayika_transactions')
     .select('*')
     .eq('user_id', currentUser.id)
-    .eq('month_key', monthKey)
-    .order('tx_date', { ascending: false })
+    .gte('date', start)
+    .lt('date', end)
+    .order('date', { ascending: false })
     .limit(limit);
   
   if (error) throw error;
-  return data || [];
+  return (data || []).map(normalizeTx);
 }
 
 async function deleteTransaction(txId) {

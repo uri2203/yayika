@@ -103,11 +103,16 @@ serve(async (req: Request) => {
         const supabase = createClient(supabaseUrl, supabaseKey);
         const { data } = await supabase
           .from("yayika_daily_affirmations")
-          .select("affirmation_text, affirmation_type, lang")
+          .select("affirmation, affirmation_type, lang")
           .eq("user_id", user_id)
-          .eq("affirmation_date", today)
+          .eq("lang", requestedLang)
+          .gte("created_at", `${today}T00:00:00Z`)
+          .order("created_at", { ascending: false })
+          .limit(1)
           .maybeSingle();
-        cachedAffirmation = data;
+        // Columnas reales: affirmation, phase, created_at (+ lang y
+        // affirmation_type de la migracion 023 de yayika-app).
+        cachedAffirmation = data ? { ...data, affirmation_text: data.affirmation } : null;
       }
     } catch (e) {
       console.warn("Cache read error:", e);
@@ -216,16 +221,13 @@ ${avoidList || "Ninguna"}`;
       const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
       if (supabaseUrl && supabaseKey && user_id) {
         const supabase = createClient(supabaseUrl, supabaseKey);
-        await supabase.from("yayika_daily_affirmations").upsert({
+        await supabase.from("yayika_daily_affirmations").insert({
           user_id,
-          affirmation_text: affirmation,
+          affirmation,
           affirmation_type: affirmationType,
-          cycle_phase: cycle_phase || null,
-          energy_level: energy_level || null,
-          mood: mood || null,
-          affirmation_date: today,
+          phase: cycle_phase || null,
           lang: requestedLang,
-        }, { onConflict: "user_id,affirmation_date" });
+        });
       }
     } catch (e) {
       console.warn("Failed to store affirmation:", e);

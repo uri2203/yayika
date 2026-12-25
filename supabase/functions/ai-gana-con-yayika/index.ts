@@ -215,7 +215,7 @@ serve(async (req: Request) => {
 
     if (action === "getRegion") {
       const { data } = await supabase.from("yayika_profiles").select("country_code, city, currency_code, price_tier, timezone").eq("id", user.id).single();
-      const { data: regions } = await supabase.from("yayika_regions").select("*").eq("is_active", true).order("country_name");
+      const { data: regions } = await supabase.from("yayika_regions").select("*, country_name:name").eq("is_active", true).order("name"); // la columna real es name
 
       return new Response(JSON.stringify({
         success: true,

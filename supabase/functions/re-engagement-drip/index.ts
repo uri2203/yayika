@@ -102,7 +102,7 @@ serve(async (req) => {
         // Get user's push token and language
         const { data: tokenData } = await supabase
           .from("yayika_push_tokens")
-          .select("token, platform")
+          .select("token:expo_push_token, platform") // la columna real es expo_push_token
           .eq("user_id", user_id)
           .limit(1)
           .single();
