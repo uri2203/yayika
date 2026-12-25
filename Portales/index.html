@@ -725,28 +725,28 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
               <div class="pl-icon lila"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7B5EA7" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7B5EA7"/></svg></div>
               <div class="pl-info">
                 <div class="pl-name">Ciclo Productiva</div>
-                <div class="pl-prog">Módulo 3 de 5 · En progreso</div>
+                <div class="pl-prog" id="cpProgText">—</div>
               </div>
               <div class="pl-bar-wrap">
-                <div class="pl-bar-track"><div class="pl-bar-fill" style="width:60%"></div></div>
-                <div class="pl-pct">60%</div>
+                <div class="pl-bar-track"><div class="pl-bar-fill" id="cpProgBar" style="width:0%"></div></div>
+                <div class="pl-pct" id="cpProgPct">0%</div>
               </div>
             </a>
             <div class="pl-item" style="opacity:0.6;cursor:default">
               <div class="pl-icon rosa"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="14" height="12" rx="2" stroke="#C96B7A" stroke-width="2"/><path d="M9 11h6M9 14h4" stroke="#C96B7A" stroke-width="2" stroke-linecap="round"/></svg></div>
               <div class="pl-info">
                 <div class="pl-name">Dinero Sin Pena</div>
-                <div class="pl-prog">Próximamente disponible</div>
+                <div class="pl-prog" data-i18n="product_coming_soon">Próximamente disponible</div>
               </div>
-              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0">Pronto</div>
+              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0" data-i18n="product_soon_badge">Pronto</div>
             </div>
             <div class="pl-item" style="opacity:0.6;cursor:default">
               <div class="pl-icon oro"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 4.8 5.6.8-4 3.9.9 5.5L12 14.5l-4.9 2.5.9-5.5-4-3.9 5.6-.8z" stroke="#B8943A" stroke-width="2"/></svg></div>
               <div class="pl-info">
                 <div class="pl-name">La Mujer Que Negocia</div>
-                <div class="pl-prog">Próximamente disponible</div>
+                <div class="pl-prog" data-i18n="product_coming_soon">Próximamente disponible</div>
               </div>
-              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0">Pronto</div>
+              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0" data-i18n="product_soon_badge">Pronto</div>
             </div>
           </div>
         </div>
@@ -1448,6 +1448,28 @@ async function loadDashboard() {
     }
   } catch (e) {
     console.warn('Activity feed load error:', e);
+  }
+
+  // Progreso real de Ciclo Productiva: modulos terminados de 5
+  // (antes el portal mostraba "Modulo 3 de 5 · 60%" fijo a todas).
+  try {
+    const { count } = await supabase
+      .from('yayika_module_completions')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', currentUser.id);
+    const done = Math.min(count || 0, 5);
+    const pct = Math.round(done / 5 * 100);
+    const L = currentLang || 'es';
+    const txt = done === 0
+      ? { es: 'Empieza el módulo 1', en: 'Start module 1', pt: 'Comece o módulo 1', fr: 'Commence le module 1', de: 'Starte Modul 1' }[L]
+      : done >= 5
+        ? { es: '5 de 5 · Completado', en: '5 of 5 · Completed', pt: '5 de 5 · Concluído', fr: '5 sur 5 · Terminé', de: '5 von 5 · Abgeschlossen' }[L]
+        : { es: `Módulo ${done + 1} de 5 · En progreso`, en: `Module ${done + 1} of 5 · In progress`, pt: `Módulo ${done + 1} de 5 · Em andamento`, fr: `Module ${done + 1} sur 5 · En cours`, de: `Modul ${done + 1} von 5 · In Arbeit` }[L];
+    document.getElementById('cpProgText').textContent = txt;
+    document.getElementById('cpProgBar').style.width = pct + '%';
+    document.getElementById('cpProgPct').textContent = pct + '%';
+  } catch (e) {
+    console.warn('Progress load error:', e);
   }
 
   // Load weekly challenges

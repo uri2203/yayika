@@ -151,6 +151,8 @@ const I18N = {
     retention_already_checked_in: 'Ya hiciste check-in hoy. ¡Vuelve mañana!',
     retention_transform_need_month: 'Necesitas al menos 1 mes de uso para ver tu transformación.',
     common_error_retry: 'Error. Intenta de nuevo.',
+    product_coming_soon: 'Próximamente disponible',
+    product_soon_badge: 'Pronto',
     footer_rights: '© 2026 Yayika · Todos los derechos reservados',
     footer_payments: 'Pagos por Stripe · yayika.com',
     // Install banner
@@ -1471,6 +1473,8 @@ const I18N = {
     retention_already_checked_in: 'You already checked in today. Come back tomorrow!',
     retention_transform_need_month: 'You need at least 1 month of use to see your transformation.',
     common_error_retry: 'Error. Try again.',
+    product_coming_soon: 'Coming soon',
+    product_soon_badge: 'Soon',
     footer_rights: '© 2026 Yayika · All rights reserved',
     footer_payments: 'Payments by Stripe · yayika.com',
     install_title: 'Install Yayika on your phone',
@@ -3953,6 +3957,8 @@ const I18N = {
     retention_already_checked_in: 'Você já fez check-in hoje. Volte amanhã!',
     retention_transform_need_month: 'Você precisa de pelo menos 1 mês de uso para ver sua transformação.',
     common_error_retry: 'Erro. Tente novamente.',
+    product_coming_soon: 'Em breve',
+    product_soon_badge: 'Em breve',
   },
   fr: {
     nav_products: 'Produits',
@@ -5261,6 +5267,8 @@ const I18N = {
     retention_already_checked_in: 'Vous avez déjà fait votre check-in aujourd’hui. Revenez demain !',
     retention_transform_need_month: 'Vous avez besoin d’au moins 1 mois d’utilisation pour voir votre transformation.',
     common_error_retry: 'Erreur. Réessayez.',
+    product_coming_soon: 'Bientôt disponible',
+    product_soon_badge: 'Bientôt',
   },
   de: {
     nav_products: 'Produkte',
@@ -6569,6 +6577,8 @@ const I18N = {
     retention_already_checked_in: 'Du hast heute schon eingecheckt. Komm morgen wieder!',
     retention_transform_need_month: 'Du brauchst mindestens 1 Monat Nutzung, um deine Transformation zu sehen.',
     common_error_retry: 'Fehler. Versuche es erneut.',
+    product_coming_soon: 'Bald verfügbar',
+    product_soon_badge: 'Bald',
   }
 };
 
@@ -6704,3 +6714,4 @@ function updatePrices() {
   if (supported.indexOf(saved) === -1) saved = 'es';
   setLanguage(saved);
 })();
+
