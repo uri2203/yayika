@@ -6692,18 +6692,15 @@ function updatePrices() {
     } catch(e) {}
   });
 }
-// Initialize language on page load
+// Initialize language on page load.
+// Orden: ?lang= en la URL (lo que enlazan los buscadores con hreflang y los
+// correos), luego lo que eligio antes, luego el idioma del navegador.
 (function() {
-  var saved = localStorage.getItem('yayika_lang') || navigator.language?.split('-')[0] || 'es';
   var supported = ['es','en','pt','fr','de'];
+  var fromUrl = null;
+  try { fromUrl = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase(); } catch (e) {}
+  var saved = (fromUrl && supported.indexOf(fromUrl) !== -1) ? fromUrl
+    : (localStorage.getItem('yayika_lang') || (navigator.language || '').split('-')[0] || 'es');
   if (supported.indexOf(saved) === -1) saved = 'es';
   setLanguage(saved);
 })();
-
-// Initialize language on page load
-(function() {
-  var saved = localStorage.getItem('yayika_lang') || navigator.language?.split('-')[0] || 'es';
-  var supported = ['es','en','pt','fr','de'];
-  if (supported.indexOf(saved) === -1) saved = 'es';
-  setLanguage(saved);
-})();

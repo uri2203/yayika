@@ -434,7 +434,7 @@ async function handleRetentionCheckin() {
     }
 
     // Show success
-    showRetentionToast(`¡Check-in completado! +${result.xp_earned} XP`);
+    showRetentionToast(`${({ es: '¡Check-in completado!', en: 'Check-in done!', pt: 'Check-in concluído!', fr: 'Check-in terminé !', de: 'Check-in erledigt!' })[(typeof currentLang !== 'undefined' && currentLang) || 'es'] || '¡Check-in completado!'} +${result.xp_earned} XP`);
 
     // Spin wheel
     if (!result.spin_result?.already_spun) {
