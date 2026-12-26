@@ -471,7 +471,7 @@ const I18N = {
     blog_article_5_title: 'Invertir no es para ricos: tu primer paso hoy',
     blog_article_5_desc: 'Mitos sobre la inversión y cómo empezar con poco dinero. Por qué esperar "tener más" es el mayor error financiero.',
     blog_article_5_meta: '5 min de lectura · Jul 2026',
-    blog_article_6_title: 'Cómo ahorrar dinero siendo mama trabajadora: 7 estrategias reales',
+    blog_article_6_title: 'Cómo ahorrar dinero siendo mamá trabajadora: 7 estrategias reales',
     blog_article_6_desc: 'Guía práctica de ahorro para mamás trabajadoras. 7 estrategias reales para organizar tu dinero sin sacrificar tiempo con tu familia.',
     blog_article_6_meta: '6 min de lectura · Jul 2026',
     blog_article_7_title: '5 señales de que estás en burnout (y qué hacer hoy mismo)',
@@ -6750,4 +6750,4 @@ function updatePrices() {
   setLanguage(saved);
 })();
 
-
+
