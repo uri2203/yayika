@@ -367,10 +367,10 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
 }
 </style>
 <link rel="alternate" hreflang="es" href="https://yayika.com/Portales/">
-<link rel="alternate" hreflang="en" href="https://yayika.com/aviso-legal-en.html">
-<link rel="alternate" hreflang="pt" href="https://yayika.com/aviso-legal-pt.html">
-<link rel="alternate" hreflang="fr" href="https://yayika.com/aviso-legal-fr.html">
-<link rel="alternate" hreflang="de" href="https://yayika.com/aviso-legal-de.html">
+<link rel="alternate" hreflang="en" href="https://yayika.com/Portales/?lang=en">
+<link rel="alternate" hreflang="pt" href="https://yayika.com/Portales/?lang=pt">
+<link rel="alternate" hreflang="fr" href="https://yayika.com/Portales/?lang=fr">
+<link rel="alternate" hreflang="de" href="https://yayika.com/Portales/?lang=de">
 <link rel="alternate" hreflang="x-default" href="https://yayika.com/Portales/">
 <script type="application/ld+json">
 {
@@ -725,28 +725,28 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
               <div class="pl-icon lila"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#7B5EA7" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#7B5EA7"/></svg></div>
               <div class="pl-info">
                 <div class="pl-name">Ciclo Productiva</div>
-                <div class="pl-prog">Módulo 3 de 5 · En progreso</div>
+                <div class="pl-prog" id="cpProgText">—</div>
               </div>
               <div class="pl-bar-wrap">
-                <div class="pl-bar-track"><div class="pl-bar-fill" style="width:60%"></div></div>
-                <div class="pl-pct">60%</div>
+                <div class="pl-bar-track"><div class="pl-bar-fill" id="cpProgBar" style="width:0%"></div></div>
+                <div class="pl-pct" id="cpProgPct">0%</div>
               </div>
             </a>
             <div class="pl-item" style="opacity:0.6;cursor:default">
               <div class="pl-icon rosa"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="14" height="12" rx="2" stroke="#C96B7A" stroke-width="2"/><path d="M9 11h6M9 14h4" stroke="#C96B7A" stroke-width="2" stroke-linecap="round"/></svg></div>
               <div class="pl-info">
                 <div class="pl-name">Dinero Sin Pena</div>
-                <div class="pl-prog">Próximamente disponible</div>
+                <div class="pl-prog" data-i18n="product_coming_soon">Próximamente disponible</div>
               </div>
-              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0">Pronto</div>
+              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0" data-i18n="product_soon_badge">Pronto</div>
             </div>
             <div class="pl-item" style="opacity:0.6;cursor:default">
               <div class="pl-icon oro"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 4.8 5.6.8-4 3.9.9 5.5L12 14.5l-4.9 2.5.9-5.5-4-3.9 5.6-.8z" stroke="#B8943A" stroke-width="2"/></svg></div>
               <div class="pl-info">
                 <div class="pl-name">La Mujer Que Negocia</div>
-                <div class="pl-prog">Próximamente disponible</div>
+                <div class="pl-prog" data-i18n="product_coming_soon">Próximamente disponible</div>
               </div>
-              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0">Pronto</div>
+              <div style="font-size:10px;color:var(--suave);background:var(--bg);padding:3px 8px;border-radius:100px;flex-shrink:0" data-i18n="product_soon_badge">Pronto</div>
             </div>
           </div>
         </div>
@@ -829,6 +829,16 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
         <div class="rc-date" id="rcDate" data-i18n="membership_desbloquea">Desbloquea todo el contenido de Yayika</div>
         <div class="rc-promo" id="rcPromo" data-i18n="membership_access_desc">Con una membresía tienes acceso ilimitado a todos los productos, el portal interactivo, los círculos de mujeres y los nuevos lanzamientos.</div>
         <button class="rc-btn" onclick="window.location.href='../index.html#membresia'" data-i18n="membership_ver_planes">Ver planes de membresía</button>
+      </div>
+
+      <!-- MIS DATOS: derecho de acceso y de cancelacion (ARCO / RGPD) -->
+      <div class="dash-card" id="myDataCard" style="margin-top:16px">
+        <div class="dc-title">🔒 <span data-i18n="mydata_title">Mis datos</span></div>
+        <p style="font-size:13px;color:var(--suave);line-height:1.6;margin:6px 0 12px" data-i18n="mydata_desc">Descarga una copia de todo lo que Yayika guarda de ti, o elimina tu cuenta y tus datos.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" onclick="exportMyData(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid var(--lila);background:transparent;color:var(--lila);font-size:13px;cursor:pointer" data-i18n="mydata_export_btn">Descargar mis datos</button>
+          <button type="button" onclick="deleteMyAccount(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid #C96B7A;background:transparent;color:#C96B7A;font-size:13px;cursor:pointer" data-i18n="mydata_delete_btn">Eliminar mi cuenta</button>
+        </div>
       </div>
 
     </div>
@@ -1159,7 +1169,7 @@ async function doLogin() {
     // Start session timeout
     YayikaSecurity.session.start(() => {
       signOut();
-      alert('Sesión expirada por inactividad.');
+      alert(({ es: 'Sesión expirada por inactividad.', en: 'Session expired due to inactivity.', pt: 'Sessão expirada por inatividade.', fr: 'Session expirée pour inactivité.', de: 'Sitzung wegen Inaktivität abgelaufen.' })[(typeof currentLang !== 'undefined' && currentLang) || 'es']);
     });
     
     // Load profile
@@ -1450,6 +1460,28 @@ async function loadDashboard() {
     console.warn('Activity feed load error:', e);
   }
 
+  // Progreso real de Ciclo Productiva: modulos terminados de 5
+  // (antes el portal mostraba "Modulo 3 de 5 · 60%" fijo a todas).
+  try {
+    const { count } = await supabase
+      .from('yayika_module_completions')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', currentUser.id);
+    const done = Math.min(count || 0, 5);
+    const pct = Math.round(done / 5 * 100);
+    const L = currentLang || 'es';
+    const txt = done === 0
+      ? { es: 'Empieza el módulo 1', en: 'Start module 1', pt: 'Comece o módulo 1', fr: 'Commence le module 1', de: 'Starte Modul 1' }[L]
+      : done >= 5
+        ? { es: '5 de 5 · Completado', en: '5 of 5 · Completed', pt: '5 de 5 · Concluído', fr: '5 sur 5 · Terminé', de: '5 von 5 · Abgeschlossen' }[L]
+        : { es: `Módulo ${done + 1} de 5 · En progreso`, en: `Module ${done + 1} of 5 · In progress`, pt: `Módulo ${done + 1} de 5 · Em andamento`, fr: `Module ${done + 1} sur 5 · En cours`, de: `Modul ${done + 1} von 5 · In Arbeit` }[L];
+    document.getElementById('cpProgText').textContent = txt;
+    document.getElementById('cpProgBar').style.width = pct + '%';
+    document.getElementById('cpProgPct').textContent = pct + '%';
+  } catch (e) {
+    console.warn('Progress load error:', e);
+  }
+
   // Load weekly challenges
   try {
     const challenges = await getWeeklyChallenges();
@@ -1633,7 +1665,7 @@ function toggleReto(el) {
     document.getElementById('xpFill').style.width = (xp / 10) + '%';
     document.getElementById('xpVal').textContent = xp + ' / 1000 XP';
     document.getElementById('totalXP').textContent = xp;
-    showToast('✅ +20 XP — Reto completado');
+    showToast('✅ +20 XP — ' + ({ es: 'Reto completado', en: 'Challenge completed', pt: 'Desafio concluído', fr: 'Défi terminé', de: 'Challenge geschafft' })[currentLang || 'es']);
     addXP(20).catch(() => {});
   }
 }
@@ -1818,6 +1850,51 @@ function openCycleDiary() {
   document.getElementById('cycleModal').style.display = 'flex';
 }
 
+// ===== MIS DATOS =====
+async function _myDataCall(fn) {
+  const { data } = await supabase.auth.getSession();
+  const token = data?.session?.access_token;
+  if (!token) throw new Error('no_session');
+  return fetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
+    body: '{}'
+  });
+}
+
+async function exportMyData(btn) {
+  btn.disabled = true;
+  try {
+    const res = await _myDataCall('data-export');
+    if (!res.ok && res.status !== 207) throw new Error('export_failed');
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'yayika-mis-datos-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } catch (e) {
+    showToast(t('mydata_error'));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteMyAccount(btn) {
+  if (!confirm(t('mydata_delete_confirm'))) return;
+  btn.disabled = true;
+  try {
+    const res = await _myDataCall('account-deletion');
+    if (!res.ok) throw new Error('delete_failed');
+    alert(t('mydata_delete_done'));
+    await supabase.auth.signOut();
+    window.location.href = '../index.html';
+  } catch (e) {
+    showToast(t('mydata_error'));
+    btn.disabled = false;
+  }
+}
+
 // ===== WEEKLY CHALLENGES UI =====
 async function loadWeeklyChallenges() {
   try {
@@ -1856,7 +1933,7 @@ async function completeWeeklyChallenge(index, el) {
       el.classList.add('done');
       el.textContent = '✓';
       el.nextElementSibling?.classList.add('done-text');
-      showToast('✅ +' + result.xp + ' XP — Reto completado');
+      showToast('✅ +' + result.xp + ' XP — ' + ({ es: 'Reto completado', en: 'Challenge completed', pt: 'Desafio concluído', fr: 'Défi terminé', de: 'Challenge geschafft' })[currentLang || 'es']);
       // Refresh XP
       const progress = await getProgress();
       if (progress) {

@@ -44,7 +44,7 @@ const WellnessPlanner = {
         .from('yayika_cycle_log')
         .select('symptoms')
         .eq('user_id', currentUser.id)
-        .order('log_date', { ascending: false })
+        .order('logged_at', { ascending: false })
         .limit(1)
         .maybeSingle();
       
@@ -59,9 +59,10 @@ const WellnessPlanner = {
       const today = new Date().toISOString().split('T')[0];
       const { data } = await supabase
         .from('yayika_daily_mood')
-        .select('energy_level, mood')
+        .select('*, energy_level:energy, intention:notes, check_date:logged_date')
         .eq('user_id', currentUser.id)
-        .eq('check_date', today)
+        .eq('logged_date', today)
+        .limit(1)
         .maybeSingle();
       return data;
     } catch (e) {

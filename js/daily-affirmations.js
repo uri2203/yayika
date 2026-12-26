@@ -64,9 +64,10 @@ const DailyAffirmations = {
       const today = new Date().toISOString().split('T')[0];
       const { data } = await supabase
         .from('yayika_daily_mood')
-        .select('energy_level, mood, intention')
+        .select('*, energy_level:energy, intention:notes, check_date:logged_date')
         .eq('user_id', currentUser.id)
-        .eq('check_date', today)
+        .eq('logged_date', today)
+        .limit(1)
         .maybeSingle();
       return data;
     } catch (e) {
@@ -78,11 +79,11 @@ const DailyAffirmations = {
     try {
       const { data } = await supabase
         .from('yayika_daily_affirmations')
-        .select('affirmation_text')
+        .select('affirmation')
         .eq('user_id', currentUser.id)
-        .order('affirmation_date', { ascending: false })
+        .order('created_at', { ascending: false })
         .limit(5);
-      return data?.map(d => d.affirmation_text) || [];
+      return data?.map(d => d.affirmation) || [];
     } catch (e) {
       return [];
     }

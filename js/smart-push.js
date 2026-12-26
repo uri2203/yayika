@@ -172,9 +172,10 @@ const SmartPush = {
       const today = new Date().toISOString().split('T')[0];
       const { data } = await supabase
         .from('yayika_daily_mood')
-        .select('energy_level, mood, check_date')
+        .select('*, energy_level:energy, intention:notes, check_date:logged_date')
         .eq('user_id', currentUser.id)
-        .eq('check_date', today)
+        .eq('logged_date', today)
+        .limit(1)
         .maybeSingle();
       return data;
     } catch (e) {

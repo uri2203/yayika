@@ -73,7 +73,7 @@ async function awardBadge(badgeKey) {
   const lang = currentLang || 'es';
   
   try {
-    await supabase.rpc('yayika_award_badge', {
+    const { data: isNew, error: awardErr } = await supabase.rpc('yayika_award_badge', {
       p_user_id: currentUser.id,
       p_badge_key: badgeKey,
       p_badge_name: badge.name[lang] || badge.name['es'],
@@ -81,6 +81,9 @@ async function awardBadge(badgeKey) {
       p_badge_icon: badge.icon,
       p_badge_tier: badge.tier
     });
+    // Sin error y sin logro nuevo = ya lo tenia: no se celebra dos veces.
+    if (awardErr) throw awardErr;
+    if (isNew === false) return false;
     
     // Show celebration
     const tierEmoji = { bronze: '🥉', silver: '🥈', gold: '🥇', diamond: '💎' };
@@ -163,21 +166,21 @@ async function checkAndAwardBadges() {
     
     // Check challenges completed
     try {
-      const { data: allChallenges } = await supabase
-        .from('yayika_weekly_challenges')
-        .select('completed')
-        .eq('user_id', currentUser.id);
+      // Cada reto cumplido es un evento 'weekly_challenge' (ver app.js).
+      const { data: events } = await supabase
+        .from('yayika_xp_events')
+        .select('metadata')
+        .eq('user_id', currentUser.id)
+        .eq('event_type', 'weekly_challenge');
       
-      let totalChallengesCompleted = 0;
-      let perfectWeekFound = false;
-      if (allChallenges) {
-        allChallenges.forEach(week => {
-          const completed = week.completed || [];
-          const completedCount = completed.filter(Boolean).length;
-          totalChallengesCompleted += completedCount;
-          if (completedCount >= 4) perfectWeekFound = true;
-        });
-      }
+      const perWeek = {};
+      (events || []).forEach(e => {
+        const ws = e.metadata && e.metadata.week_start;
+        if (!ws) return;
+        (perWeek[ws] = perWeek[ws] || new Set()).add(e.metadata.index);
+      });
+      const totalChallengesCompleted = Object.values(perWeek).reduce((n, set) => n + set.size, 0);
+      const perfectWeekFound = Object.values(perWeek).some(set => set.size >= 4);
       
       if (totalChallengesCompleted > 0) await awardBadge('first_challenge');
       if (totalChallengesCompleted >= 10) await awardBadge('challenges_10');
@@ -254,14 +257,17 @@ async function useFreezeToken() {
 async function getFreezeTokens() {
   if (!currentUser || !supabase) return 0;
   
+  // Los dias de congelar racha viven en yayika_user_items (los compra y gasta
+  // la funcion streak-insurance), no en yayika_progress.
   const { data, error } = await supabase
-    .from('yayika_progress')
-    .select('freeze_tokens')
+    .from('yayika_user_items')
+    .select('quantity')
     .eq('user_id', currentUser.id)
-    .single();
+    .eq('item_type', 'streak_freeze')
+    .maybeSingle();
   
   if (error) return 0;
-  return data?.freeze_tokens || 0;
+  return data?.quantity || 0;
 }
 
 // ============================================================

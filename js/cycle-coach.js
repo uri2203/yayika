@@ -65,7 +65,7 @@ const CycleCoach = {
         .from('yayika_cycle_log')
         .select('*')
         .eq('user_id', currentUser.id)
-        .order('log_date', { ascending: false })
+        .order('logged_at', { ascending: false })
         .limit(1);
       
       const day = cycleDay || 15;
@@ -88,9 +88,10 @@ const CycleCoach = {
       const today = new Date().toISOString().split('T')[0];
       const { data } = await supabase
         .from('yayika_daily_mood')
-        .select('*')
+        .select('*, energy_level:energy, intention:notes, check_date:logged_date')
         .eq('user_id', currentUser.id)
-        .eq('check_date', today)
+        .eq('logged_date', today)
+        .limit(1)
         .maybeSingle();
       return data;
     } catch (e) {
@@ -102,9 +103,9 @@ const CycleCoach = {
     try {
       const { data } = await supabase
         .from('yayika_cycle_log')
-        .select('log_date, energy, mood, symptoms')
+        .select('log_date:logged_at, energy, mood, symptoms')
         .eq('user_id', currentUser.id)
-        .order('log_date', { ascending: false })
+        .order('logged_at', { ascending: false })
         .limit(5);
       return data;
     } catch (e) {
@@ -350,9 +351,9 @@ const CycleCoach = {
     try {
       const { data } = await supabase
         .from('yayika_cycle_coaching')
-        .select('*')
+        .select('*, generated_date:created_at, coaching_text:message, cycle_phase:phase')
         .eq('user_id', currentUser.id)
-        .order('generated_date', { ascending: false })
+        .order('created_at', { ascending: false })
         .limit(7);
       
       let historyHTML = '';
@@ -362,7 +363,7 @@ const CycleCoach = {
           historyHTML += `
             <div style="padding:10px;background:var(--bg);border-radius:10px;margin-bottom:8px">
               <div style="font-size:11px;font-weight:600;color:var(--turquesa);margin-bottom:4px">📅 ${date} · ${this.COACHING_ICONS[c.cycle_phase]||''} ${this.PHASE_NAMES[lang]?.[c.cycle_phase]||''}</div>
-              <div style="font-size:12px;color:var(--texto);line-height:1.5">${c.coaching_text?.substring(0, 200)}${c.coaching_text?.length > 200 ? '...' : ''}</div>
+              <div style="font-size:12px;color:var(--texto);line-height:1.5">${String(c.coaching_text || '').substring(0, 200).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}${(c.coaching_text || '').length > 200 ? '...' : ''}</div>
             </div>
           `;
         });

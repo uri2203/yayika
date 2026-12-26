@@ -37,6 +37,8 @@ interface EmailPayload {
   user_id?: string;
   customSubject?: string;
   customHtml?: string;
+  lang?: string;
+  next_retry_at?: string;
 }
 
 function escapeHtml(value: string): string {
@@ -63,266 +65,415 @@ function allowRequest(key: string, max: number, windowMs: number): boolean {
   return true;
 }
 
-// --- Email Templates ---
+// --- Email Templates (5 idiomas) ---
+//
+// Cada correo sale en el idioma de la usuaria: el que manda quien llama
+// (payload.lang) o, si no viene, el que guardo al registrarse
+// (user_metadata.legal_lang / lang). Por defecto, espanol.
 
-function welcomeTemplate(name: string): string {
-  name = escapeHtml(name);
+type Lang = "es" | "en" | "pt" | "fr" | "de";
+const LANGS: Lang[] = ["es", "en", "pt", "fr", "de"];
+const LOCALES: Record<Lang, string> = { es: "es-MX", en: "en-US", pt: "pt-BR", fr: "fr-FR", de: "de-DE" };
+
+function normLang(v: unknown): Lang | null {
+  const s = String(v || "").toLowerCase().slice(0, 2);
+  return (LANGS as string[]).includes(s) ? (s as Lang) : null;
+}
+
+// Precios de los planes en un solo lugar (MXN). Si cambian, solo aqui.
+const PLAN_PRICES: Record<string, number> = { semilla: 179, guerrera: 349, diamante: 549 };
+
+const E: Record<Lang, Record<string, string>> = {
+  es: {
+    team: "— El equipo de Yayika 💜",
+    welcome_subject: "¡Bienvenida a Yayika! 🎉 Tu primer producto gratis te espera",
+    welcome_title: "¡Bienvenida, {name}! 🎉",
+    welcome_p1: "Estamos encantadas de tenerte aquí. Yayika fue creado para darte las herramientas que necesitas para organizar tu vida, mejorar tus finanzas y negociar con confianza.",
+    welcome_p2: "<strong>Tu primer producto gratis ya está esperándote</strong> en el portal. Solo necesitas iniciar sesión:",
+    welcome_cta: "Entrar al portal →",
+    welcome_foot: "Si tienes alguna pregunta, responde a este correo. Estamos para ayudarte.",
+    purchase_subject: "✅ Confirmación de compra — {product}",
+    purchase_title: "¡Pago confirmado!",
+    purchase_p: "Hola {name}, tu compra ha sido procesada exitosamente.",
+    product: "Producto", amount: "Monto", status: "Estado", paid: "Pagado ✓",
+    purchase_cta: "Acceder a mi producto →",
+    purchase_foot: "Recibiste este correo porque completaste una compra en yayika.com.<br>¿Preguntas? Responde a este correo.",
+    sub_subject: "👑 ¡Tu membresía {plan} está activa!",
+    sub_title: "¡Bienvenida a tu membresía!",
+    sub_p: "Hola {name}, tu membresía <strong>{plan}</strong> está activa.",
+    sub_includes: "Tu plan incluye", per_month: "/mes",
+    feat_semilla: "3 productos, portal interactivo, sistema XP, círculo de amigas",
+    feat_guerrera: "Todos los productos, dashboard, Ciclo Productiva, círculos ilimitados",
+    feat_diamante: "Todo lo de Guerrera + sesión grupal, comisión 20%, soporte prioritario",
+    sub_cta: "Explorar mi portal →",
+    sub_foot: "Puedes cancelar tu membresía en cualquier momento desde tu portal.",
+    com_subject: "💰 ¡Nueva comisión ganada — {commission}!",
+    com_title: "¡Nueva comisión ganada!",
+    com_p: "Hola {name}, ¡buenas noticias! Una persona que refeririste acaba de comprar.",
+    referral: "Referida", your_commission: "Tu comisión",
+    wallet_cta: "Ver mi billetera →",
+    com_foot: "Recibiste este correo porque ganaste una comisión como afiliada Yayika.",
+    wd_subject: "💸 Solicitud de retiro — {amount} MXN",
+    wd_title: "Solicitud de retiro",
+    wd_p: "Hola {name}, recibimos tu solicitud de retiro.",
+    method: "Método", st_pending: "Pendiente", st_completed: "Completado", st_failed: "Fallido",
+    wd_foot: "Los retiros se procesan dentro de 3-5 días hábiles.",
+    pf_subject: "⚠️ Pago fallido — {plan} está en período de gracia",
+    pf_title: "Tu pago no se pudo procesar",
+    pf_p: "Hola {name}, el pago de tu membresía <strong>{plan}</strong> fue rechazado. No te preocupes: tienes un período de gracia de <strong>{days} días</strong> para actualizar tu método de pago.",
+    pf_next: "Próximo intento de cobro",
+    pf_soon: "en los próximos días",
+    pf_note: "Si el pago falla de nuevo después del período de gracia, tu membresía se pausará hasta que se resuelva.",
+    pf_cta: "Actualizar mi método de pago →",
+    auto_foot: "Este es un correo automático de tu membresía Yayika.",
+    pr_subject: "✅ Pago recuperado — tu membresía sigue activa",
+    pr_title: "¡Pago recuperado!",
+    pr_p: "Hola {name}, recibimos tu pago y tu membresía sigue <strong>activa</strong>. Todo está en orden.",
+    pr_cta: "Volver a mi portal →",
+    your_membership: "tu membresía", default_name: "Guerrera", default_product: "Producto Yayika",
+  },
+  en: {
+    team: "— The Yayika team 💜",
+    welcome_subject: "Welcome to Yayika! 🎉 Your first free product is waiting",
+    welcome_title: "Welcome, {name}! 🎉",
+    welcome_p1: "We're so glad you're here. Yayika was created to give you the tools you need to organize your life, improve your finances and negotiate with confidence.",
+    welcome_p2: "<strong>Your first free product is waiting for you</strong> in the portal. Just sign in:",
+    welcome_cta: "Go to the portal →",
+    welcome_foot: "If you have any questions, reply to this email. We're here to help.",
+    purchase_subject: "✅ Purchase confirmation — {product}",
+    purchase_title: "Payment confirmed!",
+    purchase_p: "Hi {name}, your purchase was processed successfully.",
+    product: "Product", amount: "Amount", status: "Status", paid: "Paid ✓",
+    purchase_cta: "Access my product →",
+    purchase_foot: "You received this email because you completed a purchase on yayika.com.<br>Questions? Reply to this email.",
+    sub_subject: "👑 Your {plan} membership is active!",
+    sub_title: "Welcome to your membership!",
+    sub_p: "Hi {name}, your <strong>{plan}</strong> membership is active.",
+    sub_includes: "Your plan includes", per_month: "/month",
+    feat_semilla: "3 products, interactive portal, XP system, friends circle",
+    feat_guerrera: "All products, dashboard, Ciclo Productiva, unlimited circles",
+    feat_diamante: "Everything in Guerrera + group session, 20% commission, priority support",
+    sub_cta: "Explore my portal →",
+    sub_foot: "You can cancel your membership at any time from your portal.",
+    com_subject: "💰 New commission earned — {commission}!",
+    com_title: "New commission earned!",
+    com_p: "Hi {name}, good news! Someone you referred just made a purchase.",
+    referral: "Referral", your_commission: "Your commission",
+    wallet_cta: "View my wallet →",
+    com_foot: "You received this email because you earned a commission as a Yayika affiliate.",
+    wd_subject: "💸 Withdrawal request — {amount} MXN",
+    wd_title: "Withdrawal request",
+    wd_p: "Hi {name}, we received your withdrawal request.",
+    method: "Method", st_pending: "Pending", st_completed: "Completed", st_failed: "Failed",
+    wd_foot: "Withdrawals are processed within 3-5 business days.",
+    pf_subject: "⚠️ Payment failed — {plan} is in a grace period",
+    pf_title: "Your payment could not be processed",
+    pf_p: "Hi {name}, the payment for your <strong>{plan}</strong> membership was declined. Don't worry: you have a <strong>{days}-day</strong> grace period to update your payment method.",
+    pf_next: "Next charge attempt",
+    pf_soon: "in the next few days",
+    pf_note: "If the payment fails again after the grace period, your membership will be paused until it's resolved.",
+    pf_cta: "Update my payment method →",
+    auto_foot: "This is an automatic email about your Yayika membership.",
+    pr_subject: "✅ Payment recovered — your membership is still active",
+    pr_title: "Payment recovered!",
+    pr_p: "Hi {name}, we received your payment and your membership is still <strong>active</strong>. Everything is in order.",
+    pr_cta: "Back to my portal →",
+    your_membership: "your membership", default_name: "Warrior", default_product: "Yayika product",
+  },
+  pt: {
+    team: "— A equipe Yayika 💜",
+    welcome_subject: "Boas-vindas à Yayika! 🎉 Seu primeiro produto grátis está te esperando",
+    welcome_title: "Boas-vindas, {name}! 🎉",
+    welcome_p1: "Estamos muito felizes em ter você aqui. A Yayika foi criada para te dar as ferramentas de que você precisa para organizar sua vida, melhorar suas finanças e negociar com confiança.",
+    welcome_p2: "<strong>Seu primeiro produto grátis já está te esperando</strong> no portal. Basta entrar:",
+    welcome_cta: "Entrar no portal →",
+    welcome_foot: "Se tiver alguma dúvida, responda a este e-mail. Estamos aqui para ajudar.",
+    purchase_subject: "✅ Confirmação de compra — {product}",
+    purchase_title: "Pagamento confirmado!",
+    purchase_p: "Olá {name}, sua compra foi processada com sucesso.",
+    product: "Produto", amount: "Valor", status: "Status", paid: "Pago ✓",
+    purchase_cta: "Acessar meu produto →",
+    purchase_foot: "Você recebeu este e-mail porque concluiu uma compra em yayika.com.<br>Dúvidas? Responda a este e-mail.",
+    sub_subject: "👑 Sua assinatura {plan} está ativa!",
+    sub_title: "Boas-vindas à sua assinatura!",
+    sub_p: "Olá {name}, sua assinatura <strong>{plan}</strong> está ativa.",
+    sub_includes: "Seu plano inclui", per_month: "/mês",
+    feat_semilla: "3 produtos, portal interativo, sistema de XP, círculo de amigas",
+    feat_guerrera: "Todos os produtos, painel, Ciclo Productiva, círculos ilimitados",
+    feat_diamante: "Tudo do Guerrera + sessão em grupo, comissão de 20%, suporte prioritário",
+    sub_cta: "Explorar meu portal →",
+    sub_foot: "Você pode cancelar sua assinatura a qualquer momento pelo seu portal.",
+    com_subject: "💰 Nova comissão ganha — {commission}!",
+    com_title: "Nova comissão ganha!",
+    com_p: "Olá {name}, boas notícias! Uma pessoa que você indicou acabou de comprar.",
+    referral: "Indicada", your_commission: "Sua comissão",
+    wallet_cta: "Ver minha carteira →",
+    com_foot: "Você recebeu este e-mail porque ganhou uma comissão como afiliada Yayika.",
+    wd_subject: "💸 Solicitação de saque — {amount} MXN",
+    wd_title: "Solicitação de saque",
+    wd_p: "Olá {name}, recebemos sua solicitação de saque.",
+    method: "Método", st_pending: "Pendente", st_completed: "Concluído", st_failed: "Falhou",
+    wd_foot: "Os saques são processados em 3 a 5 dias úteis.",
+    pf_subject: "⚠️ Pagamento recusado — {plan} está em período de carência",
+    pf_title: "Não foi possível processar seu pagamento",
+    pf_p: "Olá {name}, o pagamento da sua assinatura <strong>{plan}</strong> foi recusado. Não se preocupe: você tem um período de carência de <strong>{days} dias</strong> para atualizar sua forma de pagamento.",
+    pf_next: "Próxima tentativa de cobrança",
+    pf_soon: "nos próximos dias",
+    pf_note: "Se o pagamento falhar de novo após o período de carência, sua assinatura será pausada até que seja resolvido.",
+    pf_cta: "Atualizar minha forma de pagamento →",
+    auto_foot: "Este é um e-mail automático da sua assinatura Yayika.",
+    pr_subject: "✅ Pagamento recuperado — sua assinatura continua ativa",
+    pr_title: "Pagamento recuperado!",
+    pr_p: "Olá {name}, recebemos seu pagamento e sua assinatura continua <strong>ativa</strong>. Está tudo certo.",
+    pr_cta: "Voltar ao meu portal →",
+    your_membership: "sua assinatura", default_name: "Guerreira", default_product: "Produto Yayika",
+  },
+  fr: {
+    team: "— L'équipe Yayika 💜",
+    welcome_subject: "Bienvenue sur Yayika ! 🎉 Ton premier produit gratuit t'attend",
+    welcome_title: "Bienvenue, {name} ! 🎉",
+    welcome_p1: "Nous sommes ravies de t'accueillir. Yayika a été créé pour te donner les outils dont tu as besoin pour organiser ta vie, améliorer tes finances et négocier en toute confiance.",
+    welcome_p2: "<strong>Ton premier produit gratuit t'attend déjà</strong> sur le portail. Il te suffit de te connecter :",
+    welcome_cta: "Accéder au portail →",
+    welcome_foot: "Si tu as des questions, réponds à cet e-mail. Nous sommes là pour t'aider.",
+    purchase_subject: "✅ Confirmation d'achat — {product}",
+    purchase_title: "Paiement confirmé !",
+    purchase_p: "Bonjour {name}, ton achat a bien été traité.",
+    product: "Produit", amount: "Montant", status: "Statut", paid: "Payé ✓",
+    purchase_cta: "Accéder à mon produit →",
+    purchase_foot: "Tu as reçu cet e-mail parce que tu as effectué un achat sur yayika.com.<br>Des questions ? Réponds à cet e-mail.",
+    sub_subject: "👑 Ton abonnement {plan} est actif !",
+    sub_title: "Bienvenue dans ton abonnement !",
+    sub_p: "Bonjour {name}, ton abonnement <strong>{plan}</strong> est actif.",
+    sub_includes: "Ton forfait comprend", per_month: "/mois",
+    feat_semilla: "3 produits, portail interactif, système d'XP, cercle d'amies",
+    feat_guerrera: "Tous les produits, tableau de bord, Ciclo Productiva, cercles illimités",
+    feat_diamante: "Tout Guerrera + session de groupe, commission de 20 %, support prioritaire",
+    sub_cta: "Explorer mon portail →",
+    sub_foot: "Tu peux annuler ton abonnement à tout moment depuis ton portail.",
+    com_subject: "💰 Nouvelle commission gagnée — {commission} !",
+    com_title: "Nouvelle commission gagnée !",
+    com_p: "Bonjour {name}, bonne nouvelle ! Une personne que tu as parrainée vient d'acheter.",
+    referral: "Filleule", your_commission: "Ta commission",
+    wallet_cta: "Voir mon portefeuille →",
+    com_foot: "Tu as reçu cet e-mail parce que tu as gagné une commission en tant qu'affiliée Yayika.",
+    wd_subject: "💸 Demande de retrait — {amount} MXN",
+    wd_title: "Demande de retrait",
+    wd_p: "Bonjour {name}, nous avons bien reçu ta demande de retrait.",
+    method: "Méthode", st_pending: "En attente", st_completed: "Effectué", st_failed: "Échoué",
+    wd_foot: "Les retraits sont traités sous 3 à 5 jours ouvrés.",
+    pf_subject: "⚠️ Paiement échoué — {plan} est en période de grâce",
+    pf_title: "Ton paiement n'a pas pu être traité",
+    pf_p: "Bonjour {name}, le paiement de ton abonnement <strong>{plan}</strong> a été refusé. Pas d'inquiétude : tu as une période de grâce de <strong>{days} jours</strong> pour mettre à jour ton moyen de paiement.",
+    pf_next: "Prochaine tentative de prélèvement",
+    pf_soon: "dans les prochains jours",
+    pf_note: "Si le paiement échoue à nouveau après la période de grâce, ton abonnement sera suspendu jusqu'à ce que ce soit réglé.",
+    pf_cta: "Mettre à jour mon moyen de paiement →",
+    auto_foot: "Ceci est un e-mail automatique concernant ton abonnement Yayika.",
+    pr_subject: "✅ Paiement récupéré — ton abonnement reste actif",
+    pr_title: "Paiement récupéré !",
+    pr_p: "Bonjour {name}, nous avons reçu ton paiement et ton abonnement reste <strong>actif</strong>. Tout est en ordre.",
+    pr_cta: "Retour à mon portail →",
+    your_membership: "ton abonnement", default_name: "Guerrière", default_product: "Produit Yayika",
+  },
+  de: {
+    team: "— Dein Yayika-Team 💜",
+    welcome_subject: "Willkommen bei Yayika! 🎉 Dein erstes kostenloses Produkt wartet",
+    welcome_title: "Willkommen, {name}! 🎉",
+    welcome_p1: "Wir freuen uns sehr, dass du da bist. Yayika wurde geschaffen, um dir die Werkzeuge zu geben, mit denen du dein Leben organisierst, deine Finanzen verbesserst und selbstbewusst verhandelst.",
+    welcome_p2: "<strong>Dein erstes kostenloses Produkt wartet schon</strong> im Portal auf dich. Melde dich einfach an:",
+    welcome_cta: "Zum Portal →",
+    welcome_foot: "Wenn du Fragen hast, antworte einfach auf diese E-Mail. Wir helfen dir gern.",
+    purchase_subject: "✅ Kaufbestätigung — {product}",
+    purchase_title: "Zahlung bestätigt!",
+    purchase_p: "Hallo {name}, dein Kauf wurde erfolgreich verarbeitet.",
+    product: "Produkt", amount: "Betrag", status: "Status", paid: "Bezahlt ✓",
+    purchase_cta: "Zu meinem Produkt →",
+    purchase_foot: "Du erhältst diese E-Mail, weil du auf yayika.com einen Kauf abgeschlossen hast.<br>Fragen? Antworte auf diese E-Mail.",
+    sub_subject: "👑 Deine {plan}-Mitgliedschaft ist aktiv!",
+    sub_title: "Willkommen in deiner Mitgliedschaft!",
+    sub_p: "Hallo {name}, deine <strong>{plan}</strong>-Mitgliedschaft ist aktiv.",
+    sub_includes: "Dein Plan enthält", per_month: "/Monat",
+    feat_semilla: "3 Produkte, interaktives Portal, XP-System, Freundinnenkreis",
+    feat_guerrera: "Alle Produkte, Dashboard, Ciclo Productiva, unbegrenzte Kreise",
+    feat_diamante: "Alles aus Guerrera + Gruppensitzung, 20 % Provision, bevorzugter Support",
+    sub_cta: "Mein Portal entdecken →",
+    sub_foot: "Du kannst deine Mitgliedschaft jederzeit in deinem Portal kündigen.",
+    com_subject: "💰 Neue Provision verdient — {commission}!",
+    com_title: "Neue Provision verdient!",
+    com_p: "Hallo {name}, gute Nachrichten! Eine Person, die du empfohlen hast, hat gerade gekauft.",
+    referral: "Empfohlene", your_commission: "Deine Provision",
+    wallet_cta: "Meine Brieftasche ansehen →",
+    com_foot: "Du erhältst diese E-Mail, weil du als Yayika-Affiliate eine Provision verdient hast.",
+    wd_subject: "💸 Auszahlungsanfrage — {amount} MXN",
+    wd_title: "Auszahlungsanfrage",
+    wd_p: "Hallo {name}, wir haben deine Auszahlungsanfrage erhalten.",
+    method: "Methode", st_pending: "Ausstehend", st_completed: "Abgeschlossen", st_failed: "Fehlgeschlagen",
+    wd_foot: "Auszahlungen werden innerhalb von 3-5 Werktagen bearbeitet.",
+    pf_subject: "⚠️ Zahlung fehlgeschlagen — {plan} ist in der Kulanzfrist",
+    pf_title: "Deine Zahlung konnte nicht verarbeitet werden",
+    pf_p: "Hallo {name}, die Zahlung für deine <strong>{plan}</strong>-Mitgliedschaft wurde abgelehnt. Keine Sorge: Du hast eine Kulanzfrist von <strong>{days} Tagen</strong>, um deine Zahlungsmethode zu aktualisieren.",
+    pf_next: "Nächster Abbuchungsversuch",
+    pf_soon: "in den nächsten Tagen",
+    pf_note: "Wenn die Zahlung nach der Kulanzfrist erneut fehlschlägt, wird deine Mitgliedschaft pausiert, bis das geklärt ist.",
+    pf_cta: "Meine Zahlungsmethode aktualisieren →",
+    auto_foot: "Dies ist eine automatische E-Mail zu deiner Yayika-Mitgliedschaft.",
+    pr_subject: "✅ Zahlung erhalten — deine Mitgliedschaft bleibt aktiv",
+    pr_title: "Zahlung erhalten!",
+    pr_p: "Hallo {name}, wir haben deine Zahlung erhalten und deine Mitgliedschaft bleibt <strong>aktiv</strong>. Alles ist in Ordnung.",
+    pr_cta: "Zurück zu meinem Portal →",
+    your_membership: "deine Mitgliedschaft", default_name: "Kriegerin", default_product: "Yayika-Produkt",
+  },
+};
+
+// Texto traducido con {variables}. Las variables se escapan; el texto fijo
+// puede traer <strong>/<br> propios.
+function tr(lang: Lang, key: string, vars: Record<string, string> = {}): string {
+  const raw = E[lang][key] ?? E.es[key] ?? key;
+  return raw.replace(/\{(\w+)\}/g, (_, k) => escapeHtml(vars[k] ?? ""));
+}
+// Para el asunto: sin HTML, las variables tal cual.
+function trPlain(lang: Lang, key: string, vars: Record<string, string> = {}): string {
+  const raw = E[lang][key] ?? E.es[key] ?? key;
+  return raw.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? "").replace(/[\r\n]/g, " "));
+}
+
+function layout(lang: Lang, body: string): string {
   return `
 <!DOCTYPE html>
-<html>
+<html lang="${lang}">
 <head><meta charset="utf-8"></head>
 <body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#FAF7F2;padding:40px 20px;color:#2C2240">
   <div style="max-width:520px;margin:0 auto;background:white;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
     <div style="text-align:center;margin-bottom:24px">
       <h1 style="font-family:Georgia,serif;font-size:32px;color:#4E3470;margin:0">Yay<span style="color:#C96B7A">ika</span></h1>
     </div>
-    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px">¡Bienvenida, ${name}! 🎉</h2>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px">
-      Estamos encantadas de tenerte aquí. Yayika fue creado para darte las herramientas que necesitas para organizar tu vida, mejorar tus finanzas y negociar con confianza.
-    </p>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:24px">
-      <strong>Tu primer producto gratis ya está esperándote</strong> en el portal. Solo necesitas iniciar sesión:
-    </p>
-    <div style="text-align:center;margin-bottom:28px">
-      <a href="${DOMAIN}/Portales/" style="display:inline-block;background:#1A9E8F;color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">
-        Entrar al portal →
-      </a>
-    </div>
-    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
-      Si tienes alguna pregunta, responde a este correo. Estamos para ayudarte.<br>
-      — El equipo de Yayika 💜
-    </p>
+${body}
   </div>
 </body>
 </html>`;
 }
-
-function purchaseTemplate(name: string, product: string, amount: string): string {
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#FAF7F2;padding:40px 20px;color:#2C2240">
-  <div style="max-width:520px;margin:0 auto;background:white;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
-    <div style="text-align:center;margin-bottom:24px">
-      <h1 style="font-family:Georgia,serif;font-size:32px;color:#4E3470;margin:0">Yay<span style="color:#C96B7A">ika</span></h1>
-    </div>
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="width:60px;height:60px;background:#E8F8F5;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px">✅</div>
-    </div>
-    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px;text-align:center">¡Pago confirmado!</h2>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px;text-align:center">
-      Hola ${name}, tu compra ha sido procesada exitosamente.
-    </p>
-    <div style="background:#F8F5FF;border-radius:12px;padding:20px;margin-bottom:24px">
+const icon = (bg: string, emoji: string) => `    <div style="text-align:center;margin-bottom:20px">
+      <div style="width:60px;height:60px;background:${bg};border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px">${emoji}</div>
+    </div>`;
+const h2 = (text: string, center = true) => `    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px${center ? ";text-align:center" : ""}">${text}</h2>`;
+const para = (text: string, center = true) => `    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px${center ? ";text-align:center" : ""}">${text}</p>`;
+const cta = (href: string, color: string, text: string) => `    <div style="text-align:center;margin-bottom:28px">
+      <a href="${href}" style="display:inline-block;background:${color};color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">${text}</a>
+    </div>`;
+const foot = (lang: Lang, text: string) => `    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
+      ${text}<br>
+      ${E[lang].team}
+    </p>`;
+const rows = (bg: string, items: [string, string, string?][]) => `    <div style="background:${bg};border-radius:12px;padding:20px;margin-bottom:24px">
       <table style="width:100%;font-size:14px">
-        <tr><td style="color:#6B7280;padding:4px 0">Producto:</td><td style="font-weight:600;text-align:right">${product}</td></tr>
-        <tr><td style="color:#6B7280;padding:4px 0">Monto:</td><td style="font-weight:600;text-align:right;color:#1A9E8F">${amount}</td></tr>
-        <tr><td style="color:#6B7280;padding:4px 0">Estado:</td><td style="font-weight:600;text-align:right;color:#3BAF7A">Pagado ✓</td></tr>
+${items.map(([k, v, style]) => `        <tr><td style="color:#6B7280;padding:4px 0">${k}:</td><td style="font-weight:600;text-align:right${style ? ";" + style : ""}">${v}</td></tr>`).join("\n")}
       </table>
-    </div>
-    <div style="text-align:center;margin-bottom:28px">
-      <a href="${DOMAIN}/Portales/" style="display:inline-block;background:#4E3470;color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">
-        Acceder a mi producto →
-      </a>
-    </div>
-    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
-      Recibiste este correo porque completaste una compra en yayika.com.<br>
-      ¿Preguntas? Responde a este correo.<br>
-      — El equipo de Yayika 💜
-    </p>
-  </div>
-</body>
-</html>`;
+    </div>`;
+const planName = (plan: string) => plan ? plan.charAt(0).toUpperCase() + plan.slice(1) : "";
+
+function formatDate(lang: Lang, iso: string): string {
+  const d = new Date(iso);
+  return Number.isFinite(d.getTime()) ? d.toLocaleDateString(LOCALES[lang], { day: "numeric", month: "long", year: "numeric" }) : "";
 }
 
-function subscriptionTemplate(name: string, plan: string): string {
-  const planDetails: Record<string, { price: string; features: string }> = {
-    semilla: { price: "$179 MXN/mes", features: "3 productos, portal interactivo, sistema XP, circulo de amigas" },
-    guerrera: { price: "$349 MXN/mes", features: "Todos los productos, dashboard, Ciclo Productiva, circulos ilimitados" },
-    diamante: { price: "$549 MXN/mes", features: "Todo lo de Guerrera + sesion grupal, comision 20%, soporte prioritario" },
-  };
-  const details = planDetails[plan] || planDetails.guerrera;
-
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#FAF7F2;padding:40px 20px;color:#2C2240">
-  <div style="max-width:520px;margin:0 auto;background:white;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
-    <div style="text-align:center;margin-bottom:24px">
-      <h1 style="font-family:Georgia,serif;font-size:32px;color:#4E3470;margin:0">Yay<span style="color:#C96B7A">ika</span></h1>
-    </div>
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="width:60px;height:60px;background:#F0EBF8;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px">👑</div>
-    </div>
-    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px;text-align:center">¡Bienvenida a tu membresía!</h2>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px;text-align:center">
-      Hola ${name}, tu membresía <strong>${plan.charAt(0).toUpperCase() + plan.slice(1)}</strong> está activa.
-    </p>
-    <div style="background:#F0EBF8;border-radius:12px;padding:20px;margin-bottom:24px">
-      <div style="font-size:11px;font-weight:600;color:#7B5EA7;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Tu plan incluye</div>
-      <p style="font-size:14px;color:#2C2240;margin:0 0 8px"><strong>${details.price}</strong></p>
-      <p style="font-size:13px;color:#6B7280;margin:0">${details.features}</p>
-    </div>
-    <div style="text-align:center;margin-bottom:28px">
-      <a href="${DOMAIN}/Portales/" style="display:inline-block;background:#1A9E8F;color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">
-        Explorar mi portal →
-      </a>
-    </div>
-    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
-      Puedes cancelar tu membresía en cualquier momento desde tu portal.<br>
-      — El equipo de Yayika 💜
-    </p>
-  </div>
-</body>
-</html>`;
+function welcomeTemplate(lang: Lang, name: string): string {
+  return layout(lang, [
+    h2(tr(lang, "welcome_title", { name }), false),
+    para(tr(lang, "welcome_p1"), false),
+    para(tr(lang, "welcome_p2"), false),
+    cta(`${DOMAIN}/Portales/`, "#1A9E8F", tr(lang, "welcome_cta")),
+    foot(lang, tr(lang, "welcome_foot")),
+  ].join("\n"));
 }
 
-function commissionTemplate(name: string, product: string, commission: string, referralName: string): string {
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#FAF7F2;padding:40px 20px;color:#2C2240">
-  <div style="max-width:520px;margin:0 auto;background:white;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
-    <div style="text-align:center;margin-bottom:24px">
-      <h1 style="font-family:Georgia,serif;font-size:32px;color:#4E3470;margin:0">Yay<span style="color:#C96B7A">ika</span></h1>
-    </div>
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="width:60px;height:60px;background:#FBF6E8;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px">💰</div>
-    </div>
-    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px;text-align:center">¡Nueva comisión ganada!</h2>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px;text-align:center">
-      Hola ${name}, ¡buenas noticias! Una persona que refiriste acaba de comprar.
-    </p>
-    <div style="background:#FBF6E8;border-radius:12px;padding:20px;margin-bottom:24px">
-      <table style="width:100%;font-size:14px">
-        <tr><td style="color:#6B7280;padding:4px 0">Producto:</td><td style="font-weight:600;text-align:right">${product}</td></tr>
-        <tr><td style="color:#6B7280;padding:4px 0">Referida:</td><td style="font-weight:600;text-align:right">${referralName}</td></tr>
-        <tr><td style="color:#6B7280;padding:4px 0">Tu comisión:</td><td style="font-weight:600;text-align:right;color:#B8943A;font-size:16px">+${commission}</td></tr>
-      </table>
-    </div>
-    <div style="text-align:center;margin-bottom:28px">
-      <a href="${DOMAIN}/billetera.html" style="display:inline-block;background:#B8943A;color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">
-        Ver mi billetera →
-      </a>
-    </div>
-    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
-      Recibiste este correo porque ganaste una comisión como afiliada Yayika.<br>
-      — El equipo de Yayika 💜
-    </p>
-  </div>
-</body>
-</html>`;
+function purchaseTemplate(lang: Lang, name: string, product: string, amount: string): string {
+  return layout(lang, [
+    icon("#E8F8F5", "✅"),
+    h2(tr(lang, "purchase_title")),
+    para(tr(lang, "purchase_p", { name })),
+    rows("#F8F5FF", [
+      [tr(lang, "product"), escapeHtml(product)],
+      [tr(lang, "amount"), escapeHtml(amount), "color:#1A9E8F"],
+      [tr(lang, "status"), tr(lang, "paid"), "color:#3BAF7A"],
+    ]),
+    cta(`${DOMAIN}/Portales/`, "#4E3470", tr(lang, "purchase_cta")),
+    foot(lang, tr(lang, "purchase_foot")),
+  ].join("\n"));
 }
 
-function withdrawalTemplate(name: string, amount: string, method: string, status: string): string {
-  const statusColor = status === 'completed' ? '#3BAF7A' : (status === 'failed' ? '#C96B7A' : '#B8943A');
-  const statusLabel = status === 'completed' ? 'Completado' : (status === 'failed' ? 'Fallido' : 'Pendiente');
-
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#FAF7F2;padding:40px 20px;color:#2C2240">
-  <div style="max-width:520px;margin:0 auto;background:white;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
-    <div style="text-align:center;margin-bottom:24px">
-      <h1 style="font-family:Georgia,serif;font-size:32px;color:#4E3470;margin:0">Yay<span style="color:#C96B7A">ika</span></h1>
-    </div>
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="width:60px;height:60px;background:#E8F8F1;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px">💸</div>
-    </div>
-    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px;text-align:center">Solicitud de retiro</h2>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px;text-align:center">
-      Hola ${name}, recibimos tu solicitud de retiro.
-    </p>
-    <div style="background:#E8F8F1;border-radius:12px;padding:20px;margin-bottom:24px">
-      <table style="width:100%;font-size:14px">
-        <tr><td style="color:#6B7280;padding:4px 0">Monto:</td><td style="font-weight:600;text-align:right;font-size:16px">${amount}</td></tr>
-        <tr><td style="color:#6B7280;padding:4px 0">Método:</td><td style="font-weight:600;text-align:right">${method}</td></tr>
-        <tr><td style="color:#6B7280;padding:4px 0">Estado:</td><td style="font-weight:600;text-align:right;color:${statusColor}">${statusLabel}</td></tr>
-      </table>
-    </div>
-    <div style="text-align:center;margin-bottom:28px">
-      <a href="${DOMAIN}/billetera.html" style="display:inline-block;background:#4E3470;color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">
-        Ver mi billetera →
-      </a>
-    </div>
-    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
-      Los retiros se procesan dentro de 3-5 días hábiles.<br>
-      — El equipo de Yayika 💜
-    </p>
-  </div>
-</body>
-</html>`;
+function subscriptionTemplate(lang: Lang, name: string, plan: string): string {
+  const key = PLAN_PRICES[plan] ? plan : "guerrera";
+  const price = `$${PLAN_PRICES[key]} MXN${tr(lang, "per_month")}`;
+  return layout(lang, [
+    icon("#F0EBF8", "👑"),
+    h2(tr(lang, "sub_title")),
+    para(tr(lang, "sub_p", { name, plan: planName(plan) })),
+    `    <div style="background:#F0EBF8;border-radius:12px;padding:20px;margin-bottom:24px">
+      <div style="font-size:11px;font-weight:600;color:#7B5EA7;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">${tr(lang, "sub_includes")}</div>
+      <p style="font-size:14px;color:#2C2240;margin:0 0 8px"><strong>${price}</strong></p>
+      <p style="font-size:13px;color:#6B7280;margin:0">${tr(lang, "feat_" + key)}</p>
+    </div>`,
+    cta(`${DOMAIN}/Portales/`, "#1A9E8F", tr(lang, "sub_cta")),
+    foot(lang, tr(lang, "sub_foot")),
+  ].join("\n"));
 }
 
-function paymentFailedTemplate(name: string, plan: string, graceDays: string, nextRetry: string): string {
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#FAF7F2;padding:40px 20px;color:#2C2240">
-  <div style="max-width:520px;margin:0 auto;background:white;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
-    <div style="text-align:center;margin-bottom:24px">
-      <h1 style="font-family:Georgia,serif;font-size:32px;color:#4E3470;margin:0">Yay<span style="color:#C96B7A">ika</span></h1>
-    </div>
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="width:60px;height:60px;background:#FDF0E8;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px">⚠️</div>
-    </div>
-    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px;text-align:center">Tu pago no se pudo procesar</h2>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px;text-align:center">
-      Hola ${name}, el pago de tu membresía <strong>${plan}</strong> fue rechazado. No te preocupes: tienes un período de gracia de <strong>${graceDays} días</strong> para actualizar tu método de pago.
-    </p>
-    <div style="background:#FDF0E8;border-radius:12px;padding:20px;margin-bottom:24px">
-      <div style="font-size:11px;font-weight:600;color:#C96B7A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Próximo intento de cobro</div>
-      <p style="font-size:15px;color:#2C2240;margin:0;font-weight:600">${nextRetry}</p>
-      <p style="font-size:13px;color:#6B7280;margin:8px 0 0">Si el pago falla de nuevo después del período de gracia, tu membresía se pausará hasta que se resuelva.</p>
-    </div>
-    <div style="text-align:center;margin-bottom:28px">
-      <a href="${DOMAIN}/Portales/" style="display:inline-block;background:#C96B7A;color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">
-        Actualizar mi método de pago →
-      </a>
-    </div>
-    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
-      Este es un correo automático de tu membresía Yayika.<br>
-      — El equipo de Yayika 💜
-    </p>
-  </div>
-</body>
-</html>`;
+function commissionTemplate(lang: Lang, name: string, product: string, commission: string, referralName: string): string {
+  return layout(lang, [
+    icon("#FBF6E8", "💰"),
+    h2(tr(lang, "com_title")),
+    para(tr(lang, "com_p", { name })),
+    rows("#FBF6E8", [
+      [tr(lang, "product"), escapeHtml(product)],
+      [tr(lang, "referral"), escapeHtml(referralName)],
+      [tr(lang, "your_commission"), "+" + escapeHtml(commission), "color:#B8943A;font-size:16px"],
+    ]),
+    cta(`${DOMAIN}/billetera.html`, "#B8943A", tr(lang, "wallet_cta")),
+    foot(lang, tr(lang, "com_foot")),
+  ].join("\n"));
 }
 
-function paymentRecoveredTemplate(name: string): string {
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#FAF7F2;padding:40px 20px;color:#2C2240">
-  <div style="max-width:520px;margin:0 auto;background:white;border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
-    <div style="text-align:center;margin-bottom:24px">
-      <h1 style="font-family:Georgia,serif;font-size:32px;color:#4E3470;margin:0">Yay<span style="color:#C96B7A">ika</span></h1>
-    </div>
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="width:60px;height:60px;background:#E8F8F1;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px">✅</div>
-    </div>
-    <h2 style="font-size:22px;color:#2C2240;margin-bottom:12px;text-align:center">¡Pago recuperado!</h2>
-    <p style="font-size:15px;color:#6B7280;line-height:1.7;margin-bottom:20px;text-align:center">
-      Hola ${name}, recibimos tu pago y tu membresía sigue <strong>activa</strong>. Todo está en orden.
-    </p>
-    <div style="text-align:center;margin-bottom:28px">
-      <a href="${DOMAIN}/Portales/" style="display:inline-block;background:#1A9E8F;color:white;padding:14px 32px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none">
-        Volver a mi portal →
-      </a>
-    </div>
-    <p style="font-size:13px;color:#999;line-height:1.6;border-top:1px solid #eee;padding-top:16px;margin:0">
-      Este es un correo automático de tu membresía Yayika.<br>
-      — El equipo de Yayika 💜
-    </p>
-  </div>
-</body>
-</html>`;
+function withdrawalTemplate(lang: Lang, name: string, amount: string, method: string, status: string): string {
+  const statusColor = status === "completed" ? "#3BAF7A" : (status === "failed" ? "#C96B7A" : "#B8943A");
+  const statusLabel = tr(lang, status === "completed" ? "st_completed" : (status === "failed" ? "st_failed" : "st_pending"));
+  return layout(lang, [
+    icon("#E8F8F1", "💸"),
+    h2(tr(lang, "wd_title")),
+    para(tr(lang, "wd_p", { name })),
+    rows("#E8F8F1", [
+      [tr(lang, "amount"), escapeHtml(amount), "font-size:16px"],
+      [tr(lang, "method"), escapeHtml(method)],
+      [tr(lang, "status"), statusLabel, `color:${statusColor}`],
+    ]),
+    cta(`${DOMAIN}/billetera.html`, "#4E3470", tr(lang, "wallet_cta")),
+    foot(lang, tr(lang, "wd_foot")),
+  ].join("\n"));
+}
+
+function paymentFailedTemplate(lang: Lang, name: string, plan: string, graceDays: string, nextRetry: string): string {
+  return layout(lang, [
+    icon("#FDF0E8", "⚠️"),
+    h2(tr(lang, "pf_title")),
+    para(tr(lang, "pf_p", { name, plan, days: graceDays })),
+    `    <div style="background:#FDF0E8;border-radius:12px;padding:20px;margin-bottom:24px">
+      <div style="font-size:11px;font-weight:600;color:#C96B7A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">${tr(lang, "pf_next")}</div>
+      <p style="font-size:15px;color:#2C2240;margin:0;font-weight:600">${escapeHtml(nextRetry)}</p>
+      <p style="font-size:13px;color:#6B7280;margin:8px 0 0">${tr(lang, "pf_note")}</p>
+    </div>`,
+    cta(`${DOMAIN}/Portales/`, "#C96B7A", tr(lang, "pf_cta")),
+    foot(lang, tr(lang, "auto_foot")),
+  ].join("\n"));
+}
+
+function paymentRecoveredTemplate(lang: Lang, name: string): string {
+  return layout(lang, [
+    icon("#E8F8F1", "✅"),
+    h2(tr(lang, "pr_title")),
+    para(tr(lang, "pr_p", { name })),
+    cta(`${DOMAIN}/Portales/`, "#1A9E8F", tr(lang, "pr_cta")),
+    foot(lang, tr(lang, "auto_foot")),
+  ].join("\n"));
 }
 
 function supportTemplate(name: string, email: string, subjectText: string, message: string): string {
@@ -373,7 +524,7 @@ serve(async (req) => {
     }
 
     const payload: EmailPayload = await req.json();
-    const { type, to, name = "Guerrera", product, amount, plan, commission, referralName, method = "Banco", grace_period_days, next_retry, subject: supportSubject, message: supportMessage, user_email, user_id, customSubject, customHtml } = payload;
+    const { type, to, name: rawName, product, amount, plan, commission, referralName, method = "Banco", grace_period_days, next_retry, next_retry_at, subject: supportSubject, message: supportMessage, user_email, user_id, customSubject, customHtml, lang: payloadLang } = payload;
 
     const authHeader = req.headers.get("Authorization");
     const bearer = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : "";
@@ -470,50 +621,74 @@ serve(async (req) => {
       throw new Error("Custom email type is not allowed for security reasons");
     }
 
+    // Idioma: el que manda quien llama; si no, el que la usuaria eligio al
+    // registrarse (metadata de Auth); si no, espanol.
+    let lang: Lang = normLang(payloadLang) ?? "es";
+    if (!normLang(payloadLang) && type !== "support") {
+      try {
+        const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+        let uid = user_id || caller?.id || null;
+        if (!uid && recipient) {
+          const { data: prof } = await admin.from("yayika_profiles").select("id").eq("email", recipient).maybeSingle();
+          uid = prof?.id ?? null;
+        }
+        if (uid) {
+          const { data: { user: u } } = await admin.auth.admin.getUserById(uid);
+          lang = normLang(u?.user_metadata?.legal_lang) ?? normLang(u?.user_metadata?.lang) ?? "es";
+        }
+      } catch (_) { /* sin idioma guardado: espanol */ }
+    }
+    const name = rawName || E[lang].default_name;
+
     let subject: string;
     let html: string;
 
     switch (type) {
       case "welcome":
-        subject = "¡Bienvenida a Yayika! 🎉 Tu primer producto gratis te espera";
-        html = welcomeTemplate(name);
+        subject = trPlain(lang, "welcome_subject");
+        html = welcomeTemplate(lang, name);
         break;
 
-      case "purchase":
-        subject = `✅ Confirmación de compra — ${product || "Yayika"}`;
-        html = purchaseTemplate(name, product || "Producto Yayika", amount || "$0.00");
+      case "purchase": {
+        const prod = product || E[lang].default_product;
+        subject = trPlain(lang, "purchase_subject", { product: prod });
+        html = purchaseTemplate(lang, name, prod, amount || "$0.00");
         break;
+      }
 
       case "subscription":
-        subject = `👑 ¡Tu membresía ${plan || "Guerrera"} está activa!`;
-        html = subscriptionTemplate(name, plan || "guerrera");
+        subject = trPlain(lang, "sub_subject", { plan: planName(plan || "guerrera") });
+        html = subscriptionTemplate(lang, name, plan || "guerrera");
         break;
 
       case "commission":
-        subject = `💰 ¡Nueva comisión ganada — ${commission || "$0"}!`;
-        html = commissionTemplate(name, product || "Producto", commission || "$0", referralName || "Una referida");
+        subject = trPlain(lang, "com_subject", { commission: commission || "$0" });
+        html = commissionTemplate(lang, name, product || E[lang].default_product, commission || "$0", referralName || "—");
         break;
 
       case "withdrawal":
-        subject = `💸 Solicitud de retiro — ${amount || "$0"} MXN`;
-        html = withdrawalTemplate(name, amount || "$0", method, "pending");
+        subject = trPlain(lang, "wd_subject", { amount: amount || "$0" });
+        html = withdrawalTemplate(lang, name, amount || "$0", method, "pending");
         break;
 
-      case "payment_failed":
-        subject = `⚠️ Pago fallido — ${plan || "tu membresía"} está en período de gracia`;
-        html = paymentFailedTemplate(name, plan || "tu membresía", grace_period_days || "7", next_retry || "en los próximos días");
+      case "payment_failed": {
+        const planLabel = plan && plan !== "unknown" ? planName(plan) : E[lang].your_membership;
+        const retry = (next_retry_at && formatDate(lang, next_retry_at)) || E[lang].pf_soon;
+        subject = trPlain(lang, "pf_subject", { plan: planLabel });
+        html = paymentFailedTemplate(lang, name, planLabel, grace_period_days || "7", retry);
         break;
+      }
 
       case "payment_recovered":
-        subject = `✅ Pago recuperado — tu membresía sigue activa`;
-        html = paymentRecoveredTemplate(name);
+        subject = trPlain(lang, "pr_subject");
+        html = paymentRecoveredTemplate(lang, name);
         break;
 
       case "support": {
         const esc = (c: string) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c] as string);
         const cleanSubject = (supportSubject || "Mensaje de soporte").replace(/[<>&"]/g, esc);
         const cleanMessage = (supportMessage || "").replace(/[<>&"]/g, esc);
-        const cleanName = name.replace(/[<>&"]/g, esc);
+        const cleanName = (rawName || "").replace(/[<>&"]/g, esc);
         const cleanUserEmail = (user_email || "").replace(/[<>&"]/g, esc);
         subject = `📨 Soporte: ${cleanSubject}`;
         html = supportTemplate(cleanName, cleanUserEmail, cleanSubject, cleanMessage);

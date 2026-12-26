@@ -151,6 +151,15 @@ const I18N = {
     retention_already_checked_in: 'Ya hiciste check-in hoy. ¡Vuelve mañana!',
     retention_transform_need_month: 'Necesitas al menos 1 mes de uso para ver tu transformación.',
     common_error_retry: 'Error. Intenta de nuevo.',
+    mydata_title: 'Mis datos',
+    mydata_desc: 'Descarga una copia de todo lo que Yayika guarda de ti, o elimina tu cuenta y tus datos.',
+    mydata_export_btn: 'Descargar mis datos',
+    mydata_delete_btn: 'Eliminar mi cuenta',
+    mydata_delete_confirm: '¿Eliminar tu cuenta? Se cancela tu membresía y se borran tus registros. Las compras se guardan solo para fines fiscales, sin tus datos personales. No se puede deshacer.',
+    mydata_delete_done: 'Tu cuenta fue eliminada.',
+    mydata_error: 'No se pudo completar. Intenta de nuevo o escribe a hola@yayika.com.',
+    product_coming_soon: 'Próximamente disponible',
+    product_soon_badge: 'Pronto',
     footer_rights: '© 2026 Yayika · Todos los derechos reservados',
     footer_payments: 'Pagos por Stripe · yayika.com',
     // Install banner
@@ -1471,6 +1480,15 @@ const I18N = {
     retention_already_checked_in: 'You already checked in today. Come back tomorrow!',
     retention_transform_need_month: 'You need at least 1 month of use to see your transformation.',
     common_error_retry: 'Error. Try again.',
+    mydata_title: 'My data',
+    mydata_desc: 'Download a copy of everything Yayika stores about you, or delete your account and your data.',
+    mydata_export_btn: 'Download my data',
+    mydata_delete_btn: 'Delete my account',
+    mydata_delete_confirm: 'Delete your account? Your membership is cancelled and your records are erased. Purchases are kept only for tax purposes, without your personal data. This cannot be undone.',
+    mydata_delete_done: 'Your account was deleted.',
+    mydata_error: 'That didn\'t work. Try again or email hola@yayika.com.',
+    product_coming_soon: 'Coming soon',
+    product_soon_badge: 'Soon',
     footer_rights: '© 2026 Yayika · All rights reserved',
     footer_payments: 'Payments by Stripe · yayika.com',
     install_title: 'Install Yayika on your phone',
@@ -3953,6 +3971,15 @@ const I18N = {
     retention_already_checked_in: 'Você já fez check-in hoje. Volte amanhã!',
     retention_transform_need_month: 'Você precisa de pelo menos 1 mês de uso para ver sua transformação.',
     common_error_retry: 'Erro. Tente novamente.',
+    mydata_title: 'Meus dados',
+    mydata_desc: 'Baixe uma cópia de tudo o que a Yayika guarda sobre você, ou exclua sua conta e seus dados.',
+    mydata_export_btn: 'Baixar meus dados',
+    mydata_delete_btn: 'Excluir minha conta',
+    mydata_delete_confirm: 'Excluir sua conta? Sua assinatura é cancelada e seus registros são apagados. As compras ficam guardadas só para fins fiscais, sem seus dados pessoais. Não é possível desfazer.',
+    mydata_delete_done: 'Sua conta foi excluída.',
+    mydata_error: 'Não foi possível concluir. Tente novamente ou escreva para hola@yayika.com.',
+    product_coming_soon: 'Em breve',
+    product_soon_badge: 'Em breve',
   },
   fr: {
     nav_products: 'Produits',
@@ -5261,6 +5288,15 @@ const I18N = {
     retention_already_checked_in: 'Vous avez déjà fait votre check-in aujourd’hui. Revenez demain !',
     retention_transform_need_month: 'Vous avez besoin d’au moins 1 mois d’utilisation pour voir votre transformation.',
     common_error_retry: 'Erreur. Réessayez.',
+    mydata_title: 'Mes données',
+    mydata_desc: 'Télécharge une copie de tout ce que Yayika conserve sur toi, ou supprime ton compte et tes données.',
+    mydata_export_btn: 'Télécharger mes données',
+    mydata_delete_btn: 'Supprimer mon compte',
+    mydata_delete_confirm: 'Supprimer ton compte ? Ton abonnement est annulé et tes données sont effacées. Les achats sont conservés uniquement à des fins fiscales, sans tes données personnelles. C\'est irréversible.',
+    mydata_delete_done: 'Ton compte a été supprimé.',
+    mydata_error: 'Impossible de terminer. Réessaie ou écris à hola@yayika.com.',
+    product_coming_soon: 'Bientôt disponible',
+    product_soon_badge: 'Bientôt',
   },
   de: {
     nav_products: 'Produkte',
@@ -6569,6 +6605,15 @@ const I18N = {
     retention_already_checked_in: 'Du hast heute schon eingecheckt. Komm morgen wieder!',
     retention_transform_need_month: 'Du brauchst mindestens 1 Monat Nutzung, um deine Transformation zu sehen.',
     common_error_retry: 'Fehler. Versuche es erneut.',
+    mydata_title: 'Meine Daten',
+    mydata_desc: 'Lade eine Kopie von allem herunter, was Yayika über dich speichert, oder lösche dein Konto und deine Daten.',
+    mydata_export_btn: 'Meine Daten herunterladen',
+    mydata_delete_btn: 'Mein Konto löschen',
+    mydata_delete_confirm: 'Konto löschen? Deine Mitgliedschaft wird gekündigt und deine Einträge werden gelöscht. Käufe bleiben nur für steuerliche Zwecke ohne deine persönlichen Daten gespeichert. Das kann nicht rückgängig gemacht werden.',
+    mydata_delete_done: 'Dein Konto wurde gelöscht.',
+    mydata_error: 'Das hat nicht geklappt. Versuche es erneut oder schreibe an hola@yayika.com.',
+    product_coming_soon: 'Bald verfügbar',
+    product_soon_badge: 'Bald',
   }
 };
 
@@ -6692,18 +6737,17 @@ function updatePrices() {
     } catch(e) {}
   });
 }
-// Initialize language on page load
+// Initialize language on page load.
+// Orden: ?lang= en la URL (lo que enlazan los buscadores con hreflang y los
+// correos), luego lo que eligio antes, luego el idioma del navegador.
 (function() {
-  var saved = localStorage.getItem('yayika_lang') || navigator.language?.split('-')[0] || 'es';
   var supported = ['es','en','pt','fr','de'];
+  var fromUrl = null;
+  try { fromUrl = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase(); } catch (e) {}
+  var saved = (fromUrl && supported.indexOf(fromUrl) !== -1) ? fromUrl
+    : (localStorage.getItem('yayika_lang') || (navigator.language || '').split('-')[0] || 'es');
   if (supported.indexOf(saved) === -1) saved = 'es';
   setLanguage(saved);
 })();
 
-// Initialize language on page load
-(function() {
-  var saved = localStorage.getItem('yayika_lang') || navigator.language?.split('-')[0] || 'es';
-  var supported = ['es','en','pt','fr','de'];
-  if (supported.indexOf(saved) === -1) saved = 'es';
-  setLanguage(saved);
-})();
+

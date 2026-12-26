@@ -77,13 +77,13 @@ serve(async (req: Request) => {
       const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
       if (supabaseUrl && supabaseKey && user_id) {
         const supabase = createClient(supabaseUrl, supabaseKey);
+        // Columnas reales: title, body, data, is_read, sent_at.
         await supabase.from("yayika_push_notifications").insert({
           user_id,
-          notification_title: notification.title,
-          notification_body: notification.body,
-          notification_type: notification.type,
-          notification_icon: notification.icon,
-          cycle_phase,
+          title: notification.title,
+          body: notification.body,
+          data: { type: notification.type, icon: notification.icon, cycle_phase },
+          sent_at: new Date().toISOString(),
         });
       }
     } catch (e) {

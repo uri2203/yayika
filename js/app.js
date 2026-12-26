@@ -169,6 +169,7 @@ async function signUp(email, password, fullName) {
         to: email,
         user_id: data.user.id,
         name: fullName || email.split('@')[0],
+        lang: (typeof currentLang !== 'undefined' && currentLang) || 'es',
       }),
     }).catch(() => {});
   }
@@ -369,10 +370,10 @@ async function logActivity(type, detail, xp) {
     await supabase
       .from('yayika_activity_log')
       .insert({
+        // Columnas reales: action, details (medido en produccion el 25-dic).
         user_id: currentUser.id,
-        activity_type: type,
-        activity_detail: detail,
-        xp_earned: xp || 0
+        action: type,
+        details: detail
       });
   } catch (e) {}
 }
@@ -446,7 +447,13 @@ async function getRecentActivity(limit = 20) {
     .order('created_at', { ascending: false })
     .limit(limit);
   if (error) throw error;
-  return unirPerfiles(data);
+  // Nombres que usa el portal sobre las columnas reales (action, details).
+  const filas = (data || []).map(f => ({
+    ...f,
+    activity_type: f.action,
+    activity_detail: typeof f.details === 'string' ? f.details : (f.details && f.details.detail) || null
+  }));
+  return unirPerfiles(filas);
 }
 
 // ============================================================
@@ -841,17 +848,22 @@ async function initApp() {
 // ============================================================
 
 async function saveDailyMood(energyLevel, mood, cyclePhase, intention) {
+  // yayika_daily_mood en produccion: logged_date, mood, energy, notes. Un
+  // registro por dia: si ya hay uno hoy se actualiza. La fase no tiene
+  // columna (sale del ciclo) y la XP queda en yayika_xp_events via addXP.
   const xp = rollRandomXP();
-  const { error } = await supabase
+  const today = new Date().toISOString().split('T')[0];
+  const entry = { mood: mood, energy: energyLevel, notes: intention || null, logged_date: today };
+  const { data: existing, error: findErr } = await supabase
     .from('yayika_daily_mood')
-    .upsert({
-      user_id: currentUser.id,
-      energy_level: energyLevel,
-      mood: mood,
-      cycle_phase: cyclePhase,
-      intention: intention,
-      xp_earned: xp
-    }, { onConflict: 'user_id,check_date' });
+    .select('id')
+    .eq('user_id', currentUser.id)
+    .eq('logged_date', today)
+    .limit(1);
+  if (findErr) throw findErr;
+  const { error } = existing && existing.length
+    ? await supabase.from('yayika_daily_mood').update(entry).eq('id', existing[0].id)
+    : await supabase.from('yayika_daily_mood').insert({ user_id: currentUser.id, ...entry });
 
   if (error) throw error;
   await addXP(xp);
@@ -863,9 +875,11 @@ async function getTodayCheckin() {
   const today = new Date().toISOString().split('T')[0];
   const { data, error } = await supabase
     .from('yayika_daily_mood')
-    .select('*')
+    .select('*, energy_level:energy, intention:notes, check_date:logged_date')
     .eq('user_id', currentUser.id)
-    .eq('check_date', today)
+    .eq('logged_date', today)
+    .order('created_at', { ascending: false })
+    .limit(1)
     .maybeSingle();
   if (error) throw error;
   return data;
@@ -874,9 +888,9 @@ async function getTodayCheckin() {
 async function getMoodHistory(days = 7) {
   const { data, error } = await supabase
     .from('yayika_daily_mood')
-    .select('*')
+    .select('*, energy_level:energy, intention:notes, check_date:logged_date')
     .eq('user_id', currentUser.id)
-    .order('check_date', { ascending: false })
+    .order('logged_date', { ascending: false })
     .limit(days);
   if (error) throw error;
   return data;
@@ -912,22 +926,37 @@ async function getWeeklyMoodInsight() {
 // ============================================================
 
 async function logCycleDay(data) {
-  const { error } = await supabase
-    .from('yayika_cycle_log')
-    .upsert({
-      user_id: currentUser.id,
-      cycle_day: data.cycleDay || null,
-      flow_intensity: data.flowIntensity || null,
-      symptoms: data.symptoms || [],
-      mood: data.mood || null,
-      energy: data.energy || null,
-      sleep_hours: data.sleepHours || null,
-      exercise_min: data.exerciseMin || null,
-      water_glasses: data.waterGlasses || null,
-      notes: data.notes || null
-    }, { onConflict: 'user_id,log_date' });
+  // yayika_cycle_log en produccion es por fecha y hora (logged_at), no tiene
+  // log_date ni indice unico para un upsert. Igual que la app: si ya hay un
+  // registro de hoy se actualiza, si no se crea. Asi no se duplican dias.
+  const today = new Date().toISOString().slice(0, 10);
+  const entry = {
+    cycle_day: data.cycleDay || null,
+    symptoms: data.symptoms || [],
+    mood: data.mood || null,
+    energy: data.energy || null,
+    notes: data.notes || null
+  };
+  // Campos extra (migracion 023). Solo se mandan si la usuaria los llena.
+  if (data.flowIntensity != null) entry.flow_intensity = data.flowIntensity;
+  if (data.sleepHours) entry.sleep_hours = data.sleepHours;
+  if (data.exerciseMin) entry.exercise_min = data.exerciseMin;
+  if (data.waterGlasses) entry.water_glasses = data.waterGlasses;
 
-  if (error) throw error;
+  const { data: existing, error: findErr } = await supabase
+    .from('yayika_cycle_log')
+    .select('id')
+    .eq('user_id', currentUser.id)
+    .gte('logged_at', `${today}T00:00:00Z`)
+    .lt('logged_at', `${today}T23:59:59.999Z`)
+    .order('logged_at', { ascending: false })
+    .limit(1);
+  if (findErr) throw findErr;
+
+  const res = existing && existing.length
+    ? await supabase.from('yayika_cycle_log').update(entry).eq('id', existing[0].id)
+    : await supabase.from('yayika_cycle_log').insert({ user_id: currentUser.id, logged_at: new Date().toISOString(), ...entry });
+  if (res.error) throw res.error;
   await addXP(10);
   await logActivity('cycle_log', appT('log_registered_cycle'), 10);
 }
@@ -937,10 +966,10 @@ async function getCycleLog(days = 30) {
     .from('yayika_cycle_log')
     .select('*')
     .eq('user_id', currentUser.id)
-    .order('log_date', { ascending: false })
+    .order('logged_at', { ascending: false })
     .limit(days);
   if (error) throw error;
-  return data;
+  return (data || []).map(r => ({ ...r, log_date: (r.logged_at || '').slice(0, 10) }));
 }
 
 async function getCycleInsights() {
@@ -1100,71 +1129,95 @@ const CHALLENGES_BY_PHASE = {
   ]
 };
 
-function generateWeeklyChallenges(currentPhase) {
-  const phase = currentPhase || 'follicular';
-  const pool = CHALLENGES_BY_PHASE[phase] || CHALLENGES_BY_PHASE.follicular;
-  const shuffled = [...pool].sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, 4).map((c, i) => ({ ...c, id: i, completed: false }));
-}
-
-async function saveWeeklyChallenges(challenges) {
-  const now = new Date();
-  const dayOfWeek = now.getDay();
+// Retos semanales por fase.
+// En produccion yayika_weekly_challenges es el catalogo de retos que maneja el
+// panel de admin (sin user_id), asi que aqui no se guarda el set de cada
+// usuaria: se arma igual en cualquier dispositivo a partir de su id, la semana
+// y su fase, y cada reto cumplido queda como un evento en yayika_xp_events
+// (event_type 'weekly_challenge'), que si es por usuaria.
+function weekStartISO(d) {
+  const now = d ? new Date(d) : new Date();
+  const dow = now.getDay();
   const monday = new Date(now);
-  monday.setDate(now.getDate() - (dayOfWeek === 0 ? 6 : dayOfWeek - 1));
-  const weekStart = monday.toISOString().split('T')[0];
-
-  const { error } = await supabase
-    .from('yayika_weekly_challenges')
-    .upsert({
-      user_id: currentUser.id,
-      week_start: weekStart,
-      challenges: challenges,
-      completed: challenges.filter(c => c.completed).map(c => c.id)
-    }, { onConflict: 'user_id,week_start' });
-
-  if (error) throw error;
+  monday.setDate(now.getDate() - (dow === 0 ? 6 : dow - 1));
+  return monday.toISOString().split('T')[0];
 }
+
+function _seededShuffle(arr, seedStr) {
+  let h = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rnd = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
+
+function _weeklySet(weekStart, phase) {
+  const pool = CHALLENGES_BY_PHASE[phase] || CHALLENGES_BY_PHASE.follicular;
+  const seed = (currentUser && currentUser.id || '') + '|' + weekStart + '|' + phase;
+  return _seededShuffle(pool, seed).slice(0, 4).map((c, i) => ({ ...c, id: i, name: c.text, completed: false }));
+}
+
+function _wcPhaseKey(weekStart) { return 'yayika_wc_phase_' + weekStart; }
+
+function generateWeeklyChallenges(currentPhase) {
+  const phase = CHALLENGES_BY_PHASE[currentPhase] ? currentPhase : 'follicular';
+  const weekStart = weekStartISO();
+  try { localStorage.setItem(_wcPhaseKey(weekStart), phase); } catch (e) {}
+  return _weeklySet(weekStart, phase);
+}
+
+// Se deja por compatibilidad: el set ya no se guarda, se reconstruye.
+async function saveWeeklyChallenges() {}
 
 async function getWeeklyChallenges() {
-  const now = new Date();
-  const dayOfWeek = now.getDay();
-  const monday = new Date(now);
-  monday.setDate(now.getDate() - (dayOfWeek === 0 ? 6 : dayOfWeek - 1));
-  const weekStart = monday.toISOString().split('T')[0];
-
-  const { data, error } = await supabase
-    .from('yayika_weekly_challenges')
-    .select('*')
+  const weekStart = weekStartISO();
+  const { data: events, error } = await supabase
+    .from('yayika_xp_events')
+    .select('xp_amount, metadata')
     .eq('user_id', currentUser.id)
-    .eq('week_start', weekStart)
-    .maybeSingle();
-
+    .eq('event_type', 'weekly_challenge')
+    .gte('created_at', `${weekStart}T00:00:00Z`);
   if (error) throw error;
-  return data;
+
+  const mine = (events || []).filter(e => e.metadata && e.metadata.week_start === weekStart);
+  let phase = null;
+  try { phase = localStorage.getItem(_wcPhaseKey(weekStart)); } catch (e) {}
+  if (!phase && mine.length) phase = mine[0].metadata.phase || null;
+  if (!phase) return null;
+
+  const done = new Set(mine.map(e => e.metadata.index));
+  const challenges = _weeklySet(weekStart, phase).map((c, i) => ({ ...c, completed: done.has(i) }));
+  return {
+    id: weekStart,
+    week_start: weekStart,
+    phase,
+    challenges,
+    completed: challenges.map(c => c.completed),
+    xp_earned: mine.reduce((sum, e) => sum + (e.xp_amount || 0), 0)
+  };
 }
 
 async function completeChallenge(challengeId) {
   const data = await getWeeklyChallenges();
   if (!data) return;
 
-  const challenges = data.challenges;
-  const challenge = challenges.find(c => c.id === challengeId);
+  const challenge = data.challenges[challengeId];
   if (!challenge || challenge.completed) return;
-
-  challenge.completed = true;
-  const completed = challenges.filter(c => c.completed).map(c => c.id);
   const xp = challenge.xp || 15;
 
-  await supabase
-    .from('yayika_weekly_challenges')
-    .update({ challenges, completed, xp_earned: (data.xp_earned || 0) + xp })
-    .eq('id', data.id);
+  const { error } = await supabase.from('yayika_xp_events').insert({
+    user_id: currentUser.id,
+    event_type: 'weekly_challenge',
+    xp_amount: xp,
+    metadata: { week_start: data.week_start, index: challengeId, phase: data.phase }
+  });
+  if (error) throw error;
 
   await addXP(xp);
   await logActivity('challenge_complete', `${appT('log_completed_challenge')}: ${challenge.text}`, xp);
   showCelebration('challenge');
-  return xp;
+  return { xp };
 }
 
 // ============================================================

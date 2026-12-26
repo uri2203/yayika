@@ -84,14 +84,25 @@ serve(async (req) => {
     // 3. Registrar solicitud en tabla refund_requests (o payments con tipo refund)
     // Se comprueba el error: antes se ignoraba y se seguia hasta cancelar en
     // Stripe aunque no quedara ni rastro de la solicitud.
+    // payments en produccion solo tiene user_id, amount, currency, plan y
+    // status (medido el 25-dic): con stripe_customer_id y metadata el insert
+    // fallaba siempre y ninguna solicitud de reembolso llegaba a registrarse.
+    // El motivo y el comentario van al registro de actividad.
     const { error: registroError } = await supabase.from("payments").insert({
       user_id: membership.user_id,
       amount: 0,
       currency: "usd",
+      plan: membership.plan ?? null,
       status: "refund_requested",
-      stripe_customer_id: membership.stripe_customer_id,
-      metadata: JSON.stringify({ reason, comment, requested_at: now.toISOString(), days_since_purchase: Math.round(daysDiff) })
     });
+    if (!registroError) {
+      const { error: detalleError } = await supabase.from("yayika_activity_log").insert({
+        user_id: membership.user_id,
+        action: "refund_requested",
+        details: JSON.stringify({ reason, comment, requested_at: now.toISOString(), days_since_purchase: Math.round(daysDiff) }),
+      });
+      if (detalleError) console.warn("[yayika] motivo del reembolso no guardado:", detalleError.message);
+    }
     if (registroError) {
       console.error("[yayika] no se pudo registrar la solicitud de reembolso:", registroError.message);
       return new Response(JSON.stringify({ error: "No se pudo registrar la solicitud. Intentalo de nuevo." }), {
