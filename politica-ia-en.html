@@ -1,33 +1,174 @@
-<!DOCTYPE html><html lang="en"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>AI Usage Policy | Yayika</title>  <!-- Security Headers -->  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://js.stripe.com https://*.stripe.com https://*.github.io https://cdnjs.cloudflare.com https://plausible.io; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">  <meta http-equiv="X-Content-Type-Options" content="nosniff">  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">  <meta http-equiv="X-XSS-Protection" content="1; mode=block">  <meta name="referrer" content="strict-origin-when-cross-origin">    <style>        :root {            --purple: #7B2D8E;            --purple-light: #9B59B6;            --purple-dark: #5A1A6E;            --bg: #FAFAFA;            --text: #333;            --white: #fff;        }        * { margin: 0; padding: 0; box-sizing: border-box; }        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }        nav { background: var(--purple); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }        nav .logo { color: var(--white); font-size: 1.6rem; font-weight: bold; text-decoration: none; }        nav .nav-links { list-style: none; display: flex; gap: 1.5rem; }        nav .nav-links a { color: var(--white); text-decoration: none; font-size: 0.95rem; }        nav .nav-links a:hover { text-decoration: underline; }        .hero { background: linear-gradient(135deg, var(--purple-dark), var(--purple-light)); color: var(--white); padding: 4rem 2rem; text-align: center; }        .hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }        .hero p { font-size: 1.1rem; opacity: 0.9; }        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }        h2 { color: var(--purple); margin: 2rem 0 1rem; font-size: 1.4rem; border-left: 4px solid var(--purple); padding-left: 0.8rem; }        h3 { color: var(--purple-dark); margin: 1.5rem 0 0.7rem; font-size: 1.15rem; }        p, li { margin-bottom: 0.8rem; }        ul { margin-left: 1.5rem; }        .regional { background: var(--white); border: 1px solid #e0d0e8; border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1rem 0; }        .regional h3 { margin-top: 0; }        footer { background: var(--purple-dark); color: var(--white); text-align: center; padding: 2rem; margin-top: 3rem; }        footer a { color: var(--purple-light); }        .lang-bar { background: var(--purple-dark); text-align: center; padding: 0.5rem; }        .lang-bar a { color: var(--white); text-decoration: none; margin: 0 0.6rem; font-size: 0.85rem; }        .lang-bar a:hover { text-decoration: underline; }        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }        th, td { border: 1px solid #ddd; padding: 0.6rem; text-align: left; }        th { background: var(--purple); color: var(--white); }        .highlight { background: #f3e8ff; border-left: 4px solid var(--purple); padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }        @media (max-width: 600px) {            .hero h1 { font-size: 1.6rem; }            nav { flex-direction: column; gap: 0.8rem; }        }    </style><link rel="alternate" hreflang="en" href="https://yayika.com/politica-ia-en.html">
-<link rel="alternate" hreflang="es" href="https://yayika.com/politica-ia.html">
-<link rel="alternate" hreflang="en" href="https://yayika.com/politica-ia-en.html">
-<link rel="alternate" hreflang="pt" href="https://yayika.com/politica-ia-pt.html">
-<link rel="alternate" hreflang="fr" href="https://yayika.com/politica-ia-fr.html">
-<link rel="alternate" hreflang="de" href="https://yayika.com/politica-ia-de.html">
-<link rel="alternate" hreflang="x-default" href="https://yayika.com/politica-ia.html">
+<!DOCTYPE html><html lang="en"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Artificial Intelligence in Yayika and Laura — Yayika</title>  <!-- Security Headers -->  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://js.stripe.com https://*.stripe.com https://*.github.io https://cdnjs.cloudflare.com https://plausible.io; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">  <meta http-equiv="X-Content-Type-Options" content="nosniff">  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">  <meta http-equiv="X-XSS-Protection" content="1; mode=block">  <meta name="referrer" content="strict-origin-when-cross-origin">    <meta name="description" content="Related documents: Health Disclaimer · Privacy Notice · Short-Form Notice and Consents · Terms · Regional Annex 1. Laura is an AI Laura is an artificial i…">    <link rel="preconnect" href="https://fonts.googleapis.com">    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">    <style>        :root {            --purple-50: #faf5ff;            --purple-100: #f3e8ff;            --purple-200: #e9d5ff;            --purple-500: #a855f7;            --purple-600: #9333ea;            --purple-700: #7e22ce;            --purple-800: #6b21a8;            --purple-900: #581c87;            --gray-50: #f9fafb;            --gray-100: #f3f4f6;            --gray-200: #e5e7eb;            --gray-400: #9ca3af;            --gray-600: #4b5563;            --gray-700: #374151;            --gray-800: #1f2937;            --gray-900: #111827;            --white: #ffffff;        }        * { margin: 0; padding: 0; box-sizing: border-box; }        body {            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;            color: var(--gray-800);            background: var(--gray-50);            line-height: 1.7;            font-size: 16px;        }        nav {            background: var(--white);            border-bottom: 1px solid var(--gray-200);            padding: 1rem 2rem;            position: sticky;            top: 0;            z-index: 100;        }        nav .nav-inner {            max-width: 900px;            margin: 0 auto;            display: flex;            align-items: center;            justify-content: space-between;        }        nav .logo {            font-size: 1.5rem;            font-weight: 700;            color: var(--purple-700);            text-decoration: none;        }        nav .logo span { color: var(--purple-500); }        nav .nav-links a {            color: var(--gray-600);            text-decoration: none;            margin-left: 1.5rem;            font-size: 0.9rem;            font-weight: 500;        }        nav .nav-links a:hover { color: var(--purple-600); }        .hero {            background: linear-gradient(135deg, var(--purple-700), var(--purple-900));            color: var(--white);            padding: 4rem 2rem;            text-align: center;        }        .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }        .hero p { color: var(--purple-200); font-size: 1rem; }        .container {            max-width: 900px;            margin: 0 auto;            padding: 3rem 2rem 5rem;        }        .toc {            background: var(--white);            border: 1px solid var(--gray-200);            border-radius: 12px;            padding: 2rem;            margin-bottom: 3rem;        }        .toc h2 {            font-size: 1.2rem;            margin-bottom: 1rem;            color: var(--purple-700);        }        .toc ol {            padding-left: 1.5rem;            color: var(--gray-700);        }        .toc ol li { margin-bottom: 0.4rem; }        .toc ol li a {            color: var(--purple-600);            text-decoration: none;        }        .toc ol li a:hover { text-decoration: underline; }        section {            background: var(--white);            border: 1px solid var(--gray-200);            border-radius: 12px;            padding: 2rem;            margin-bottom: 1.5rem;        }        section h2 {            font-size: 1.3rem;            color: var(--purple-700);            margin-bottom: 1rem;            padding-bottom: 0.5rem;            border-bottom: 2px solid var(--purple-100);        }        section h3 {            font-size: 1.05rem;            color: var(--gray-800);            margin: 1.2rem 0 0.5rem;        }        section p, section li {            color: var(--gray-700);            margin-bottom: 0.6rem;        }        section ul, section ol {            padding-left: 1.5rem;            margin-bottom: 1rem;        }        .highlight-box {            background: var(--purple-50);            border-left: 4px solid var(--purple-500);            padding: 1rem 1.2rem;            border-radius: 0 8px 8px 0;            margin: 1rem 0;        }        .highlight-box strong { color: var(--purple-700); }        footer {            background: var(--gray-900);            color: var(--gray-400);            padding: 2.5rem 2rem;            text-align: center;            font-size: 0.9rem;        }        footer a { color: var(--purple-400); text-decoration: none; }        footer a:hover { text-decoration: underline; }        @media (max-width: 640px) {            .hero h1 { font-size: 1.6rem; }            section { padding: 1.5rem; }            nav .nav-links a { margin-left: 0.8rem; font-size: 0.8rem; }        }    </style><link rel="alternate" hreflang="en" href="https://yayika.com/terminos-en.html">
+<link rel="alternate" hreflang="es" href="https://yayika.com/terminos.html">
+<link rel="alternate" hreflang="en" href="https://yayika.com/terminos-en.html">
+<link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-pt.html">
+<link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-fr.html">
+<link rel="alternate" hreflang="de" href="https://yayika.com/terminos-de.html">
+<link rel="alternate" hreflang="x-default" href="https://yayika.com/terminos.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "AI Usage Policy | Yayika",
-  "description": "Yayika AI Policy - How we use artificial intelligence responsibly in our platform.",
-  "url": "https://yayika.com/politica-ia-en.html"
+  "name": "Terms and Conditions \u2014 Yayika",
+  "description": "Terms and Conditions for using the Yayika platform for women entrepreneurs.",
+  "url": "https://yayika.com/terminos-en.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Yayika",
+    "url": "https://yayika.com"
+  }
 }
 </script>
-<meta property="og:title" content="AI Usage Policy | Yayika">
-<meta name="description" content="Yayika AI Policy - How we use artificial intelligence responsibly in our platform.">
-    <meta property="og:description" content="Yayika AI Policy - How we use artificial intelligence responsibly in our platform.">
+<meta property="og:title" content="Artificial Intelligence in Yayika and Laura — Yayika">
+<meta property="og:description" content="Related documents: Health Disclaimer · Privacy Notice · Short-Form Notice and Consents · Terms · Regional Annex 1. Laura is an AI Laura is an artificial i…">
 <meta property="og:url" content="https://yayika.com/politica-ia-en.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://yayika.com/assets/img/icon-512.png">
 <meta property="og:site_name" content="Yayika">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Usage Policy | Yayika">
-<meta name="twitter:description" content="Yayika AI Policy - How we use artificial intelligence responsibly in our platform.">
+<meta name="twitter:title" content="Terms and Conditions — Yayika">
+<meta name="twitter:description" content="Terms and Conditions for using the Yayika platform for women entrepreneurs.">
 
-</head><body>    <div class="lang-bar">        <a href="politica-ia.html">ES</a>        <a href="politica-ia-en.html"><strong>EN</strong></a>        <a href="politica-ia-pt.html">PT</a>        <a href="politica-ia-fr.html">FR</a>        <a href="politica-ia-de.html">DE</a>    </div>    <nav>        <a href="https://yayika.com" class="logo">Yayika</a>        <ul class="nav-links">            <li><a href="#">Home</a></li>            <li><a href="#">Privacy</a></li>            <li><a href="#">Terms</a></li>            <li><a href="#">Contact</a></li>        </ul>    </nav>    <div class="hero">        <h1>AI Usage Policy</h1>        <p>Last updated: August 2026</p>    </div>    <div class="container">        <h2>1. Commitment to AI Transparency</h2>        <p>At Yayika, we use artificial intelligence to enhance our users' experience. This policy clearly and transparently explains how we use AI, what data we process, and what rights you have as a user.</p>        <div class="highlight">            <strong>Fundamental principle:</strong> AI at Yayika is a supportive tool. It <strong>never replaces</strong> qualified medical, financial, or professional advice.        </div>        <h2>2. How We Use AI at Yayika</h2>        <p>Currently, AI systems are used in the following functionalities:</p>        <table>            <thead>                <tr><th>Function</th><th>Description</th><th>Data Used</th></tr>            </thead>            <tbody>                <tr>                    <td><strong>Chat assistant</strong></td>                    <td>Answering frequently asked questions and providing general platform guidance</td>                    <td>Conversation history (temporary)</td>                </tr>                <tr>                    <td><strong>Cycle intelligence</strong></td>                    <td>Analysis of cycle patterns to provide educational information</td>                    <td>Cycle data entered by the user</td>                </tr>                <tr>                    <td><strong>Content recommendations</strong></td>                    <td>Suggesting articles, resources, and relevant content</td>                    <td>Preferences and browsing history</td>                </tr>            </tbody>        </table>        <h2>3. Transparency: Knowing When You Interact with AI</h2>        <p>We believe in full transparency. Therefore:</p>        <ul>            <li><strong>Explicit notification:</strong> You will always be informed when you are interacting with an AI system.</li>            <li><strong>Visible labeling:</strong> AI-generated responses will carry a clear label such as "AI-generated response" or similar.</li>            <li><strong>Communicated limitations:</strong> You will be informed about AI limitations and when it is advisable to seek human assistance.</li>        </ul>        <h2>4. Right to Disable AI Features</h2>        <p>You have the right to opt out of using AI features. You can:</p>        <ul>            <li>Disable the AI chat assistant from your account settings.</li>            <li>Exclude your data from AI processing for recommendations.</li>            <li>Request human review of any AI-based suggestion.</li>            <li>Contact <strong>admin@yayika.com</strong> to exercise this right.</li>        </ul>        <h2>5. Automated Decisions and Legal Effects</h2>        <div class="highlight">            <strong>Guarantee:</strong> Yayika <strong>does not make automated decisions</strong> that produce legal or significant effects on our users. No AI decides for you on medical, financial, or legal matters.        </div>        <p>If automated decision-making systems were to be implemented in the future:</p>        <ul>            <li>You will be informed in advance.</li>            <li>You will have the right to request human intervention.</li>            <li>You will be able to challenge the decision.</li>            <li>A prior impact assessment will be conducted.</li>        </ul>        <h2>6. Data Protection and Privacy</h2>        <p>Data used by our AI systems is processed in accordance with our Privacy Policy. Specifically:</p>        <ul>            <li><strong>We do not sell</strong> personal data to third parties for AI training.</li>            <li><strong>We do not share</strong> your data with external AI providers for their own models.</li>            <li>Cycle data is processed in pseudonymized form.</li>            <li>Encryption and anonymization technical measures are applied.</li>            <li>You can request deletion of your AI-processed data at any time.</li>        </ul>        <h2>7. AI Capabilities and Limitations</h2>        <p>For your complete information:</p>        <table>            <thead>                <tr><th>Yayika's AI CAN</th><th>Yayika's AI CANNOT</th></tr>            </thead>            <tbody>                <tr><td>Provide general educational information</td><td>Diagnose medical conditions</td></tr>                <tr><td>Suggest relevant resources and content</td><td>Replace professional health advice</td></tr>                <tr><td>Help navigate the platform</td><td>Make financial or legal decisions for you</td></tr>                <tr><td>Analyze general cycle patterns (informational)</td><td>Predict or guarantee specific outcomes</td></tr>                <tr><td>Answer frequently asked questions</td><td>Replace human interaction when necessary</td></tr>            </tbody>        </table>        <h2>8. Consent and Control</h2>        <p>AI use at Yayika is based on your consent:</p>        <ul>            <li>During registration, your explicit consent is requested for AI use.</li>            <li>You can withdraw your consent at any time from settings.</li>            <li>Withdrawing consent will not affect basic platform use.</li>            <li>We will maintain a record of your consent.</li>        </ul>        <h2>9. Regional Legislation</h2>        <div class="regional">            <h3>🇪🇺 European Union — EU AI Act (effective August 2026)</h3>            <p>Yayika fully complies with the European AI Act:</p>            <ul>                <li><strong>Risk classification:</strong> Our AI systems are classified as "limited risk" or "minimal risk," with corresponding compliance measures.</li>                <li><strong>Transparency:</strong> We comply with the information and transparency requirements of Art. 52 of the EU AI Act.</li>                <li><strong>Human oversight:</strong> We implement effective human oversight in all AI systems.</li>                <li><strong>Conformity assessment:</strong> We conduct conformity assessments before deployment.</li>                <li><strong>Data subject rights:</strong> We respect the right to receive information about AI use and to request human intervention.</li>            </ul>        </div>        <div class="regional">            <h3>🇲🇽 Mexico — Regulatory Framework</h3>            <p>In Mexico, there is no specific AI law yet, but initiatives are being discussed in Congress:</p>            <ul>                <li>We comply with the Federal Law on Protection of Personal Data Held by Private Parties.</li>                <li>We apply the principles of lawfulness, consent, information, quality, purpose, loyalty, proportionality, and responsibility.</li>                <li>We closely follow legislative initiatives on AI in the Chamber of Deputies.</li>                <li>We implement international best practices for AI governance.</li>            </ul>        </div>        <div class="regional">            <h3>🇧🇷 Brazil — LGPD Art. 20</h3>            <p>For users in Brazil, we comply with the LGPD regarding automated decisions:</p>            <ul>                <li><strong>Art. 20 LGPD:</strong> You have the right to request a review of decisions made solely based on automated processing of personal data.</li>                <li>We will provide clear information about the criteria used in automated decisions.</li>                <li>We offer mechanisms to request human intervention.</li>                <li>We maintain records of automated decisions made.</li>            </ul>        </div>        <div class="regional">            <h3>🇺🇸 United States — State-Level Legislation</h3>            <p>In the US, there is no comprehensive federal AI law, but we implement best practices:</p>            <ul>                <li>We comply with the CCPA/CPRA of California regarding automated decisions.</li>                <li>We respect the Colorado AI Act and emerging state legislation.</li>                <li>We implement non-discrimination measures in algorithms.</li>                <li>We conduct algorithmic bias impact assessments.</li>            </ul>        </div>        <div class="regional">            <h3>🇨🇦 Canada — Automated Decision-Making Directive</h3>            <ul>                <li>We comply with the Government of Canada's Directive on Automated Decision-Making.</li>                <li>We implement meaningful human oversight in AI systems.</li>                <li>We conduct algorithmic impact assessments.</li>                <li>We respect the Personal Information Protection and Electronic Documents Act (PIPEDA).</li>            </ul>        </div>        <div class="regional">            <h3>🇨🇭 Switzerland — Federal AI Strategy</h3>            <ul>                <li>We comply with Swiss data protection legislation (nDSG).</li>                <li>We follow the principles of the Federal Artificial Intelligence Strategy.</li>                <li>We apply the guidelines of the FDPIC (Federal Data Protection and Information Commissioner).</li>                <li>We implement AI governance according to Swiss best practices.</li>            </ul>        </div>        <h2>10. Assessment and Auditing</h2>        <ul>            <li>We conduct periodic assessments of our AI systems.</li>            <li>We contract independent compliance audits.</li>            <li>We continuously monitor algorithmic bias.</li>            <li>We update our systems as best practices evolve.</li>            <li>We maintain a record of versions and changes to our AI systems.</li>        </ul>        <h2>11. Updates to This Policy</h2>        <p>This policy will be updated as AI regulation and our practices evolve. We will notify you of significant changes through the platform or by email.</p>        <h2>12. Contact</h2>        <p>For inquiries about this policy or AI use at Yayika:</p>        <p><strong>Email:</strong> admin@yayika.com<br>        <strong>Website:</strong> <a href="https://yayika.com">yayika.com</a></p>    </div>    <footer>        <p>&copy; 2026 Yayika. All rights reserved.</p>        <p><a href="aviso-privacidad-en.html">Privacy Policy</a> | <a href="terminos-en.html">Terms of Use</a> | <a href="politica-ia-en.html">AI Policy</a></p>    </footer>  <!-- Security -->
+</head><body><nav>    <div class="nav-inner">        <a href="https://yayika.com" class="logo">yayi<span>ka</span></a>        <div class="nav-links">            <a href="https://yayika.com">Home</a>            <a href="https://yayika.com/terminos-en.html">Terms</a>            <a href="https://yayika.com/privacidad-en.html">Privacy</a>        </div>    </div></nav><div class="hero"><h1>Artificial Intelligence in Yayika and Laura</h1><p>Version 3.0 · Updated: December 25, 2026 · Effective upon publication</p></div><div class="container"><section><p>Related documents: <a
+href="/deslinde-responsabilidades-en.html">Health Disclaimer</a> · <a
+href="/aviso-privacidad-en.html">Privacy Notice</a> · <a
+href="/consentimiento-en.html">Short-Form Notice and Consents</a> · <a
+href="/terminos-en.html">Terms</a> · <a
+href="/anexo-regional-en.html">Regional Annex</a></p>
+<hr /></section><section><h2 id="1-laura-is-an-ai">1. Laura is an AI</h2>
+<p><strong>Laura is an artificial intelligence, not a person.</strong>
+She is not a doctor, psychologist, therapist or financial adviser, and
+<strong>she is not Yayika's founder or a real person</strong>: it is the
+name of our assistant. We tell you this before your first conversation
+and always show it on the chat screen. If you ask her whether she is
+human, she will tell you she is an AI.</p></section><section><h2 id="2-which-features-use-ai">2. Which features use AI</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>What it does</th>
+<th>What is sent to the AI provider</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Laura</strong> (companion and wellness chat)</td>
+<td>Talks with you about wellness, mood and organization</td>
+<td>What you type, your display name and, only with your B3 consent,
+your cycle phase and your mood</td>
+</tr>
+<tr class="even">
+<td>Cycle coach</td>
+<td>Suggestions based on your phase</td>
+<td>Phase, cycle day, energy and mood, only with B3 consent</td>
+</tr>
+<tr class="odd">
+<td>Wellness planner and affirmations</td>
+<td>Personalized plans and phrases</td>
+<td>Your preferences and, with B3 consent, your phase and mood</td>
+</tr>
+<tr class="even">
+<td>Financial coach</td>
+<td>Ideas for your budget</td>
+<td>The budget data you choose to use, when you ask for it</td>
+</tr>
+<tr class="odd">
+<td>Growth and challenges coach</td>
+<td>Suggested goals and challenges</td>
+<td>Your goals and progress</td>
+</tr>
+</tbody>
+</table>
+<p>AI features are only activated when you open or request them. Cycle
+estimates, rankings and automatic notifications do <strong>not</strong>
+use third-party AI models: they are our own calculations and
+templates.</p></section><section><h2 id="3-providers-and-use-of-your-data">3. Providers and use of your
+data</h2>
+<ul>
+<li>Main provider: <strong>Groq, Inc.</strong> (USA). Backup:
+<strong>OpenAI</strong> (USA).</li>
+<li>The providers only use what we send to generate the response. They
+may keep it for <strong>up to 30 days</strong> to detect failures or
+abuse; with Groq we can switch on zero retention. <mark>[[CONFIRMAR: activar
+Zero Data Retention en Groq]]</mark></li>
+<li><strong>We do not use your data to train models</strong>, and we use
+the providers on terms under which they do not train on API data.</li>
+<li><strong>We do not store your conversations with Laura on our
+servers</strong>: the conversation stays on your device while you use
+it. Responses from other AI features (plans, affirmations) are saved in
+your account so we can show them to you, and you can delete them.</li>
+<li>We do not use models whose terms prohibit their use by users of
+health or wellness services.</li>
+</ul></section><section><h2 id="4-limits-what-the-ai-does-not-do">4. Limits: what the AI does
+not do</h2>
+<ul>
+<li><strong>It can make mistakes</strong>, make things up or
+misunderstand you. Always check what it tells you.</li>
+<li><strong>It does not give medical advice, diagnosis or
+treatment</strong>, or guidance on medication, contraception or
+pregnancy.</li>
+<li><strong>It is not therapy</strong> and does not replace mental
+health care.</li>
+<li><strong>It does not give financial, tax or legal
+advice.</strong></li>
+<li><strong>It does not make decisions about you</strong> with legal or
+similarly significant effects (for example, it does not decide account
+suspensions or refunds).</li>
+<li><strong>It does not generate sexual content.</strong> Laura declines
+that kind of conversation.</li>
+</ul></section><section><h2 id="5-crisis-protocol-published">5. Crisis protocol (published)</h2>
+<p>If signs of <strong>self-harm, suicide or immediate danger</strong>
+appear in a conversation:</p>
+<ol type="1">
+<li>Laura stops continuing the previous topic and responds with a
+supportive, non-judgmental message.</li>
+<li>She immediately shows you the <strong>helplines for your
+country</strong> and the emergency number (see <a
+href="/deslinde-responsabilidades-en.html">Health Disclaimer, section
+5</a>).</li>
+<li>She reminds you that she is an AI and encourages you to talk to
+someone you trust or to a professional.</li>
+<li>She does not give information that could make it easier to harm
+yourself.</li>
+</ol>
+<p>We review this protocol at least once a year. From July 1, 2027, if
+California law requires it of us, we will file the annual report on
+referrals to crisis lines, without personal data.</p>
+<p><mark>[[CONFIRMAR: el protocolo aún no está programado en el código; ver
+arreglos-de-codigo.md. No publicar esta sección hasta que
+funcione.]]</mark></p></section><section><h2 id="6-notice-about-minors">6. Notice about minors</h2>
+<p>Laura and Yayika are only for people aged 18 or over. <strong>Laura
+may not be suitable for some minors.</strong></p></section><section><h2 id="7-ai-generated-content">7. AI-generated content</h2>
+<p>AI-generated content is identified on screen with the label
+"AI-generated". When you download or share AI-generated content (for
+example, a plan or a shareable card), it will carry that label and a
+machine-readable marker in its metadata. <mark>[[CONFIRMAR: añadir etiqueta
+visible y metadatos en planes, afirmaciones y tarjetas para compartir;
+ver arreglos-de-codigo.md]]</mark></p>
+<p>Do not remove those labels or use Yayika's AI to create content that
+deceives, impersonates someone or harms others.</p></section><section><h2 id="8-your-choice">8. Your choice</h2>
+<ul>
+<li>Using the AI is <strong>optional</strong>. You can use everything
+else in Yayika without it.</li>
+<li>You can <strong>choose not to give</strong> B3 consent: the AI will
+respond without your cycle or mood data.</li>
+<li>You can <strong>turn off the AI features</strong> in Settings.
+<mark>[[CONFIRMAR: añadir el interruptor en Ajustes; hoy no existe]]</mark></li>
+<li>If you would rather talk to a person, write to us at <strong><a
+href="mailto:hola@yayika.com">hola@yayika.com</a></strong>: a person
+will reply.</li>
+</ul></section><section><h2 id="9-liability">9. Liability</h2>
+<p>AI responses are for guidance only. We are not liable for decisions
+made solely on the basis of them when we have warned you of their
+limits; this does not limit our liability for intent (willful
+misconduct), gross negligence, harm to health caused by our fault, or
+the non-waivable rights of your country (see <a
+href="/terminos-en.html">Terms, section 14</a>). If a response seems
+harmful or incorrect to you, report it with the button in the
+conversation or at <a href="mailto:hola@yayika.com">hola@yayika.com</a>:
+a person will review it.</p></section></div><footer>    <p>&copy; 2026 Yayika — Edgar Apolonio Aguilera. All rights reserved.</p>    <p style="margin-top: 0.5rem;">        <a href="https://yayika.com">Home</a> &middot;        <a href="https://yayika.com/terminos-en.html">Terms</a> &middot;        <a href="https://yayika.com/privacidad-en.html">Privacy</a> &middot;        <a href="https://yayika.com/contacto-en.html">Contact</a>    </p></footer>  <!-- Security -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" integrity="sha256-wIRQlqfEpnQfNirFBslMHH0n3GA7zBv2Slh/dvLb46E=" crossorigin="anonymous"></script>
   <script src="js/security.js"></script>
   <script src="js/cookie-banner.js"></script>
-</body></html>
+</body></html>

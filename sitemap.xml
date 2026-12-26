@@ -944,4 +944,323 @@
     <loc>https://yayika.com/splash.html</loc>
     <lastmod>2026-10-26</lastmod>
   </url>
+  <url>
+    <loc>https://yayika.com/anexo-regional.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/anexo-regional.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/anexo-regional-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/anexo-regional-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/anexo-regional-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/anexo-regional-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/anexo-regional-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/anexo-regional.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/anexo-regional-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/anexo-regional-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/anexo-regional-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/anexo-regional-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/anexo-regional-pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/anexo-regional.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/anexo-regional-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/anexo-regional-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/anexo-regional-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/anexo-regional-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/anexo-regional-fr.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/anexo-regional.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/anexo-regional-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/anexo-regional-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/anexo-regional-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/anexo-regional-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/anexo-regional-de.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/anexo-regional.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/anexo-regional-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/anexo-regional-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/anexo-regional-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/anexo-regional-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/consentimiento.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/consentimiento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/consentimiento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/consentimiento-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/consentimiento-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/consentimiento-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/consentimiento-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/consentimiento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/consentimiento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/consentimiento-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/consentimiento-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/consentimiento-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/consentimiento-pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/consentimiento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/consentimiento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/consentimiento-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/consentimiento-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/consentimiento-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/consentimiento-fr.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/consentimiento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/consentimiento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/consentimiento-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/consentimiento-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/consentimiento-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/consentimiento-de.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/consentimiento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/consentimiento-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/consentimiento-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/consentimiento-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/consentimiento-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/privacidad-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/privacidad-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/privacidad-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/privacidad-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/privacidad-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/privacidad-pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/privacidad-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/privacidad-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/privacidad-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/privacidad-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/privacidad-fr.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/privacidad-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/privacidad-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/privacidad-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/privacidad-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/privacidad-de.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/privacidad-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/privacidad-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/privacidad-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/privacidad-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/salud-del-consumidor.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/salud-del-consumidor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/salud-del-consumidor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/salud-del-consumidor-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/salud-del-consumidor-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/salud-del-consumidor-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/salud-del-consumidor-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/salud-del-consumidor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/salud-del-consumidor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/salud-del-consumidor-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/salud-del-consumidor-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/salud-del-consumidor-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/salud-del-consumidor-pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/salud-del-consumidor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/salud-del-consumidor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/salud-del-consumidor-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/salud-del-consumidor-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/salud-del-consumidor-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/salud-del-consumidor-fr.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/salud-del-consumidor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/salud-del-consumidor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/salud-del-consumidor-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/salud-del-consumidor-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/salud-del-consumidor-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/salud-del-consumidor-de.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/salud-del-consumidor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/salud-del-consumidor-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/salud-del-consumidor-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/salud-del-consumidor-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/salud-del-consumidor-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-afiliadas.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-afiliadas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-afiliadas-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-afiliadas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-afiliadas-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-afiliadas-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-afiliadas-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-afiliadas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-afiliadas-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-afiliadas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-afiliadas-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-afiliadas-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-afiliadas-pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-afiliadas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-afiliadas-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-afiliadas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-afiliadas-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-afiliadas-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-afiliadas-fr.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-afiliadas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-afiliadas-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-afiliadas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-afiliadas-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-afiliadas-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-afiliadas-de.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-afiliadas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-afiliadas-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-afiliadas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-afiliadas-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-afiliadas-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-vendedoras.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-vendedoras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-vendedoras-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-vendedoras-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-vendedoras-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-vendedoras-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-vendedoras-en.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-vendedoras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-vendedoras-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-vendedoras-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-vendedoras-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-vendedoras-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-vendedoras-pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-vendedoras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-vendedoras-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-vendedoras-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-vendedoras-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-vendedoras-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-vendedoras-fr.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-vendedoras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-vendedoras-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-vendedoras-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-vendedoras-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-vendedoras-de.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/terminos-vendedoras-de.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/terminos-vendedoras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/terminos-vendedoras-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-vendedoras-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-vendedoras-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/terminos-vendedoras-de.html"/>
+  </url>
 </urlset>

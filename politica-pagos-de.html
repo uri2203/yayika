@@ -1,184 +1,308 @@
-<!DOCTYPE html><html lang="de"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rückerstattungsrichtlinie - Yayika</title>
-  <!-- Security Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://js.stripe.com https://*.stripe.com https://*.github.io https://cdnjs.cloudflare.com https://plausible.io; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">
-  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.7; }
-        nav { background: #fff; padding: 1rem 2rem; border-bottom: 2px solid #7c3aed; position: sticky; top: 0; z-index: 100; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.5rem; font-weight: 700; color: #7c3aed; text-decoration: none; }
-        .nav-links a { margin-left: 2rem; text-decoration: none; color: #555; font-weight: 500; }
-        .nav-links a:hover { color: #7c3aed; }
-        .container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
-        h1 { color: #7c3aed; font-size: 2rem; margin-bottom: 1rem; }
-        .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
-        h2 { color: #7c3aed; font-size: 1.4rem; margin: 2rem 0 1rem; }
-        h3 { color: #555; font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
-        p { margin-bottom: 1rem; }
-        ul, ol { margin: 1rem 0 1rem 2rem; }
-        li { margin-bottom: 0.5rem; }
-        .highlight-box { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
-        .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
-        .region-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem 1.5rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
-        footer { background: #1a1a2e; color: #fff; padding: 3rem 2rem; margin-top: 4rem; }
-        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
-        .footer-section h4 { color: #7c3aed; margin-bottom: 1rem; }
-        .footer-section a { color: #ccc; text-decoration: none; display: block; margin-bottom: 0.5rem; }
-        .footer-section a:hover { color: #7c3aed; }
-        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid #333; color: #888; font-size: 0.85rem; }
-    </style>
-<link rel="alternate" hreflang="es" href="https://yayika.com/politica-pagos.html">
-<link rel="alternate" hreflang="en" href="https://yayika.com/politica-pagos-en.html">
-<link rel="alternate" hreflang="pt" href="https://yayika.com/politica-pagos-pt.html">
-<link rel="alternate" hreflang="fr" href="https://yayika.com/politica-pagos-fr.html">
-<link rel="alternate" hreflang="de" href="https://yayika.com/politica-pagos-de.html">
-<link rel="alternate" hreflang="x-default" href="https://yayika.com/politica-pagos.html">
+<!DOCTYPE html><html lang="de"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Zahlungen, Abonnements, Kündigung und Erstattungen — Yayika</title>  <!-- Security Headers -->  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://js.stripe.com https://*.stripe.com https://*.github.io https://cdnjs.cloudflare.com https://plausible.io; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">  <meta http-equiv="X-Content-Type-Options" content="nosniff">  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">  <meta http-equiv="X-XSS-Protection" content="1; mode=block">  <meta name="referrer" content="strict-origin-when-cross-origin">    <meta name="description" content="Verwandte Dokumente: Nutzungsbedingungen · Kurzinformation (Kästchen für wiederkehrende Abbuchungen) · Bedingungen für Verkäuferinnen · Affiliates · Regio…">    <link rel="preconnect" href="https://fonts.googleapis.com">    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">    <style>        :root {            --purple-50: #faf5ff;            --purple-100: #f3e8ff;            --purple-200: #e9d5ff;            --purple-500: #a855f7;            --purple-600: #9333ea;            --purple-700: #7e22ce;            --purple-800: #6b21a8;            --purple-900: #581c87;            --gray-50: #f9fafb;            --gray-100: #f3f4f6;            --gray-200: #e5e7eb;            --gray-400: #9ca3af;            --gray-600: #4b5563;            --gray-700: #374151;            --gray-800: #1f2937;            --gray-900: #111827;            --white: #ffffff;        }        * { margin: 0; padding: 0; box-sizing: border-box; }        body {            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;            color: var(--gray-800);            background: var(--gray-50);            line-height: 1.7;            font-size: 16px;        }        nav {            background: var(--white);            border-bottom: 1px solid var(--gray-200);            padding: 1rem 2rem;            position: sticky;            top: 0;            z-index: 100;        }        nav .nav-inner {            max-width: 900px;            margin: 0 auto;            display: flex;            align-items: center;            justify-content: space-between;        }        nav .logo {            font-size: 1.5rem;            font-weight: 700;            color: var(--purple-700);            text-decoration: none;        }        nav .logo span { color: var(--purple-500); }        nav .nav-links a {            color: var(--gray-600);            text-decoration: none;            margin-left: 1.5rem;            font-size: 0.9rem;            font-weight: 500;        }        nav .nav-links a:hover { color: var(--purple-600); }        .hero {            background: linear-gradient(135deg, var(--purple-700), var(--purple-900));            color: var(--white);            padding: 4rem 2rem;            text-align: center;        }        .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }        .hero p { color: var(--purple-200); font-size: 1rem; }        .container {            max-width: 900px;            margin: 0 auto;            padding: 3rem 2rem 5rem;        }        .toc {            background: var(--white);            border: 1px solid var(--gray-200);            border-radius: 12px;            padding: 2rem;            margin-bottom: 3rem;        }        .toc h2 {            font-size: 1.2rem;            margin-bottom: 1rem;            color: var(--purple-700);        }        .toc ol {            padding-left: 1.5rem;            color: var(--gray-700);        }        .toc ol li { margin-bottom: 0.4rem; }        .toc ol li a {            color: var(--purple-600);            text-decoration: none;        }        .toc ol li a:hover { text-decoration: underline; }        section {            background: var(--white);            border: 1px solid var(--gray-200);            border-radius: 12px;            padding: 2rem;            margin-bottom: 1.5rem;        }        section h2 {            font-size: 1.3rem;            color: var(--purple-700);            margin-bottom: 1rem;            padding-bottom: 0.5rem;            border-bottom: 2px solid var(--purple-100);        }        section h3 {            font-size: 1.05rem;            color: var(--gray-800);            margin: 1.2rem 0 0.5rem;        }        section p, section li {            color: var(--gray-700);            margin-bottom: 0.6rem;        }        section ul, section ol {            padding-left: 1.5rem;            margin-bottom: 1rem;        }        .highlight-box {            background: var(--purple-50);            border-left: 4px solid var(--purple-500);            padding: 1rem 1.2rem;            border-radius: 0 8px 8px 0;            margin: 1rem 0;        }        .highlight-box strong { color: var(--purple-700); }        footer {            background: var(--gray-900);            color: var(--gray-400);            padding: 2.5rem 2rem;            text-align: center;            font-size: 0.9rem;        }        footer a { color: var(--purple-400); text-decoration: none; }        footer a:hover { text-decoration: underline; }        @media (max-width: 640px) {            .hero h1 { font-size: 1.6rem; }            section { padding: 1.5rem; }            nav .nav-links a { margin-left: 0.8rem; font-size: 0.8rem; }        }    </style><link rel="alternate" hreflang="de" href="https://yayika.com/terminos-de.html">
+<link rel="alternate" hreflang="es" href="https://yayika.com/terminos.html">
+<link rel="alternate" hreflang="en" href="https://yayika.com/terminos-en.html">
+<link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-pt.html">
+<link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-fr.html">
+<link rel="alternate" hreflang="de" href="https://yayika.com/terminos-de.html">
+<link rel="alternate" hreflang="x-default" href="https://yayika.com/terminos.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Rückerstattungsrichtlinie - Yayika",
-  "description": "Yayika Rückerstattungsrichtlinie - Mitgliedsrückerstattungen, Anbieterprodukte und regionale Bedingungen.",
-  "url": "https://yayika.com/politica-pagos-de.html"
+  "name": "AGB \u2014 Yayika",
+  "description": "Allgemeine Gesch\u00e4ftsbedingungen f\u00fcr die Nutzung der Yayika-Plattform f\u00fcr Unternehmerinnen.",
+  "url": "https://yayika.com/terminos-de.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Yayika",
+    "url": "https://yayika.com"
+  }
 }
 </script>
-<meta property="og:title" content="Rückerstattungsrichtlinie - Yayika">
-<meta name="description" content="Yayika Rückerstattungsrichtlinie - Mitgliedsrückerstattungen, Anbieterprodukte und regionale Bedingungen.">
-    <meta property="og:description" content="Yayika Rückerstattungsrichtlinie - Mitgliedsrückerstattungen, Anbieterprodukte und regionale Bedingungen.">
+<meta property="og:title" content="Zahlungen, Abonnements, Kündigung und Erstattungen — Yayika">
+<meta property="og:description" content="Verwandte Dokumente: Nutzungsbedingungen · Kurzinformation (Kästchen für wiederkehrende Abbuchungen) · Bedingungen für Verkäuferinnen · Affiliates · Regio…">
 <meta property="og:url" content="https://yayika.com/politica-pagos-de.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://yayika.com/assets/img/icon-512.png">
 <meta property="og:site_name" content="Yayika">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rückerstattungsrichtlinie - Yayika">
-<meta name="twitter:description" content="Yayika Rückerstattungsrichtlinie - Mitgliedsrückerstattungen, Anbieterprodukte und regionale Bedingungen.">
+<meta name="twitter:title" content="AGB — Yayika">
+<meta name="twitter:description" content="Allgemeine Geschäftsbedingungen für die Nutzung der Yayika-Plattform für Unternehmerinnen.">
 
-</head><body>
-    <nav>
-        <div class="nav-container">
-            <a href="https://yayika.com" class="logo">YAYIKA</a>
-            <div class="nav-links">
-                <a href="https://yayika.com">Startseite</a>
-                <a href="aviso-legal-de.html">Impressum</a>
-                <a href="politica-propiedad-intelectual-de.html">Geistiges Eigentum</a>
-                <a href="deslinde-responsabilidades-de.html">Haftungsausschluss</a>
-            </div>
-        </div>
-    </nav>
-    <div class="container">
-        <h1>Rückerstattungsrichtlinie</h1>
-        <p class="subtitle">Zuletzt aktualisiert: Januar 2026 | Gilt für yayika.com</p>
-        <div class="highlight-box">
-            <strong>Zusammenfassung:</strong> Yayika erhebt nur Mitgliedschaftsgebühren. Verkäufer behandeln ihre Zahlungen direkt. Mitgliedsrückerstattungen haben eine 14-tägige Widerrufsfrist (EU). Digitale Produkte folgen der Richtlinie des Verkäufers.
-        </div>
-        <h2>1. Geschäftsmodell</h2>
-        <p>Yayika fungiert als Gemeinschaftsplattform und nicht als Marketplace. <strong>Wichtig zu verstehen:</strong></p>
-        <ul>
-            <li><strong>Yayika erhebt:</strong> Nur Mitgliedschafts-/Abonnementgebühren für den Plattformzugang</li>
-            <li><strong>Verkäufer erheben:</strong> Direkt für ihre Produkte und Dienstleistungen</li>
-            <li><strong>Yayika verarbeitet KEINE:</strong> Verkäufertransaktionen oder Produktzahlungen</li>
-        </ul>
-        <h2>2. Mitgliedsrückerstattungen</h2>
-        <p>Wenn Sie Ihre Yayika-Mitgliedschaft kündigen möchten:</p>
-        <ul>
-            <li>Sie können jederzeit über Ihr Konto kündigen</li>
-            <li>Der Zugang bleibt bis zum Ende des aktuellen Abrechnungszeitraums bestehen</li>
-            <li>Wiederkehrende Abonnements werden über <strong>Stripe</strong> verwaltet</li>
-            <li>Mitgliedsrückerstattungen variieren je nach Region (siehe regionale Abschnitte unten)</li>
-        </ul>
-        <h2>3. Verkäuferprodukte</h2>
-        <div class="warning-box">
-            <strong>Wichtig:</strong> Yayika verarbeitet KEINE Zahlungen für Verkäuferprodukte. Jeder Verkäufer hat seine eigenen Zahlungen und Rückerstattungsrichtlinien. Wenn Sie ein Produkt direkt von einem Verkäufer gekauft haben, müssen Sie den Verkäufer für Rückerstattungsanfragen kontaktieren.
-        </div>
-        <ul>
-            <li>Digitale Produkte: die Rückerstattungsrichtlinie des Verkäufers gilt</li>
-        </ul>
-        <h2>4. Widerrufsfrist (Widerrufsrecht)</h2>
-        <div class="region-box">
-            <strong>🇪🇺 Europäische Union: 14-tägiges Widerrufsrecht</strong>
-            <p>Nach der Verbraucherrechterichtlinie 2011/83/EU haben EU-Verbraucher das Recht, die Mitgliedschaft binnen <strong>14 Kalendertagen</strong> ohne Begründung zu widerrufen. Yayika bearbeitet eine vollständige Rückerstattung innerhalb von 14 Tagen nach Eingang der Widerrufsmitteilung.</p>
-        </div>
-        <div class="region-box">
-            <strong>🇲🇽 Mexiko: PROFECO-Verbraucherschutz</strong>
-            <p>In Mexiko regelt das Bundesgesetz zum Verbraucherschutz (Ley Federal de Protección al Consumidor), dass Verbraucher die Kündigung von Dienstleistungen verlangen können. PROFECO schützt Ihre Verbraucherrechte. Bei digitalen Diensten gelten die bei Vertragsschluss vereinbarten Bedingungen.</p>
-        </div>
-        <div class="region-box">
-            <strong>🇧🇷 Brasilien: Verbrauchergesetzbuch</strong>
-            <p>Brasiliens Verbrauchergesetzbuch (Código de Defesa do Consumidor - CDC) gewährt ein <strong>7-tägiges Widerrufsrecht</strong> für außerhalb einer Geschäftseinrichtung getätigte Käufe (einschließlich Online). Brasilianische Verbraucher können binnen 7 Tagen nach Vertragsschluss eine Mitgliedsrückerstattung verlangen.</p>
-        </div>
-        <div class="region-box">
-            <strong>🇺🇸 Vereinigte Staaten: Bundesstaatliche Gesetze</strong>
-            <p>Rückerstattungsgesetze variieren je nach Bundesstaat. Es gibt kein Bundesgesetz, das Rückerstattungen für digitale Dienste vorschreibt. Yayikas Rückerstattungsrichtlinie basiert auf Kulanz und kann variieren. Prüfen Sie die spezifischen Bedingungen bei Vertragsschluss.</p>
-        </div>
-        <div class="region-box">
-            <strong>🇬🇧 Vereinigtes Königreich: Consumer Contracts Regulations 2013</strong>
-            <p>Die Consumer Contracts Regulations 2013 gewähren ein <strong>14-tägiges Widerrufsrecht</strong> für online gekaufte Dienstleistungen. UK-Verbraucher können ihre Mitgliedschaft binnen 14 Tagen kündigen und eine vollständige Rückerstattung erhalten.</p>
-        </div>
-        <h2>5. So beantragen Sie eine Rückerstattung</h2>
-        <ol>
-            <li>Senden Sie eine E-Mail an <strong>admin@yayika.com</strong> mit Betreff „Rückerstattungsanfrage - Mitgliedschaft"</li>
-            <li>Nennen Sie Ihren Namen, die registrierte E-Mail und das Datum des Vertragsschlusses</li>
-            <li>Geben Sie den Grund für die Anfrage an (optional, aber empfohlen)</li>
-            <li>Yayika antwortet innerhalb von <strong>5 Werktagen</strong></li>
-        </ol>
-        <h2>6. Abo kündigen</h2>
-        <p>Um Ihr wiederkehrendes Abonnement zu kündigen:</p>
-        <ul>
-            <li>Gehen Sie zu Ihrem Yayika-Konto</li>
-            <li>Navigieren Sie zu Einstellungen &gt; Abonnement</li>
-            <li>Klicken Sie auf „Abonnement kündigen"</li>
-            <li>Sie erhalten eine Bestätigungs-E-Mail</li>
-        </ul>
-        <h2>7. Ausnahmen</h2>
-        <p>Rückerstattungen werden nicht gewährt für:</p>
-        <ul>
-            <li>Abgeschlossene oder teilweise konsumierte Kurse (außer bei Mängeln)</li>
-            <li>Heruntergeladene digitale Produkte (gemäß Richtlinie des Verkäufers)</li>
-            <li>Anfragen außerhalb des geltenden Rechtszeitraums</li>
-        </ul>
-        <h2>8. Kontakt</h2>
-        <p>Für Rückerstattungs- oder Kündigungsanfragen:</p>
-        <div class="highlight-box">
-            <strong>E-Mail:</strong> admin@yayika.com<br>
-            <strong>Website:</strong> yayika.com
-        </div>
-    </div>
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h4>YAYIKA</h4>
-                <a href="https://yayika.com">Shop</a>
-                <a href="https://yayika.com/cursos">Kurse</a>
-            </div>
-            <div class="footer-section">
-                <h4>Rechtliches</h4>
-                <a href="aviso-legal-de.html">Impressum</a>
-                <a href="politica-propiedad-intelectual-de.html">Geistiges Eigentum</a>
-                <a href="deslinde-responsabilidades-de.html">Haftungsausschluss</a>
-                <a href="politica-pagos-de.html">Rückerstattungen</a>
-            </div>
-            <div class="footer-section">
-                <h4>Kontakt</h4>
-                <a href="mailto:admin@yayika.com">admin@yayika.com</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Yayika. Alle Rechte vorbehalten. Eingetragene Marke IMPI Klasse 35.</p>
-        </div>
-    </footer>
-  <!-- Security -->
+</head><body><nav>    <div class="nav-inner">        <a href="https://yayika.com" class="logo">yayi<span>ka</span></a>        <div class="nav-links">            <a href="https://yayika.com">Startseite</a>            <a href="https://yayika.com/terminos-de.html">AGB</a>            <a href="https://yayika.com/privacidad-de.html">Datenschutz</a>        </div>    </div></nav><div class="hero"><h1>Zahlungen, Abonnements, Kündigung und Erstattungen</h1><p>Version 3.0 · Aktualisiert: 25. Dezember 2026 · Gültig ab Veröffentlichung</p></div><div class="container"><section><p>Verwandte Dokumente: <a
+href="/terminos-de.html">Nutzungsbedingungen</a> · <a
+href="/consentimiento-de.html">Kurzinformation (Kästchen für
+wiederkehrende Abbuchungen)</a> · <a
+href="/terminos-vendedoras-de.html">Bedingungen für Verkäuferinnen</a> ·
+<a href="/terminos-afiliadas-de.html">Affiliates</a> · <a
+href="/anexo-regional-de.html">Regionaler Anhang</a></p>
+<hr /></section><section><h2 id="zusammenfassung">Zusammenfassung</h2>
+<ul>
+<li>Verkäufer ist <strong>Yayika</strong> (Edgar Apolonio Aguilera, RFC
+AOAE781008V98, Mexiko). Die Zahlungen wickelt <strong>Stripe</strong>
+ab.</li>
+<li>Sie sehen den Gesamtpreis, die Währung und den Abrechnungszeitraum,
+bevor Sie zahlen.</li>
+<li>Mitgliedschaften <strong>verlängern sich automatisch</strong>; wir
+erinnern Sie vor jeder Abbuchung, und Sie können jederzeit
+<strong>online kündigen</strong>.</li>
+<li><strong>30-tägige Garantie</strong> auf Ihren ersten Kauf: Wenn Sie
+nicht überzeugt sind, erstatten wir Ihnen 100 % <mark>[[CONFIRMAR: 30 días (lo
+que hoy promete la web y lo que hace la función de reembolso) o 15 días
+(criterio común)]]</mark>.</li>
+<li><strong>OXXO</strong> nur für Einmalzahlungen; keine Abonnements und
+keine Barerstattungen.</li>
+<li>Produkte aus dem Verkäuferinnen-Shop werden von der jeweiligen
+Verkäuferin abgerechnet und erstattet.</li>
+<li>Nichts davon schränkt die Rechte ein, die Ihnen das Recht Ihres
+Landes gewährt (siehe <a href="/anexo-regional-de.html">Regionaler
+Anhang</a>).</li>
+</ul></section><section><h2 id="1-wer-an-sie-verkauft-und-wie-sie-zahlen">1. Wer an Sie verkauft
+und wie Sie zahlen</h2>
+<p>1.1. <strong>Verkäufer</strong>: Edgar Apolonio Aguilera (Handelsname
+Yayika), RFC AOAE781008V98, Mexiko-Stadt. Die Mitgliedschaften und
+eigenen Kurse verkauft Yayika; wir nutzen keinen externen „Merchant of
+Record“.</p>
+<p>1.2. <strong>Zahlungsdienstleister</strong>: Stripe. Ihre Kartendaten
+werden von Stripe nach den PCI-DSS-Standards entgegengenommen und
+gespeichert; wir sehen nur die Kartenmarke und die letzten Ziffern. Auf
+Ihrem Kontoauszug erscheint eine Abbuchung mit dem Namen
+<strong>YAYIKA</strong> <mark>[[CONFIRMAR: descriptor configurado en
+Stripe]]</mark>.</p>
+<p>1.3. <strong>Zahlungsmethoden</strong>: Kredit- und Debitkarten,
+Stripe Link und, für Einmalzahlungen in Mexiko, <strong>OXXO</strong>.
+Die verfügbaren Methoden werden auf der Zahlungsseite angezeigt.
+<mark>[[CONFIRMAR: si se habilita SPEI/transferencia]]</mark></p>
+<p>1.4. <strong>Währung und Preis</strong>: Preis, Währung (zum Beispiel
+MXN oder USD) und Abrechnungszeitraum werden vor der Zahlung deutlich
+angezeigt. In Mexiko enthält der Preis die Mehrwertsteuer (IVA). In
+anderen Ländern enthält der angezeigte Preis gegebenenfalls die Steuern,
+die wir nach dem Recht Ihres Landes erheben müssen. Wenn Ihre Bank die
+Währung umrechnet, kann sie eine Umrechnungsgebühr berechnen, auf die
+wir keinen Einfluss haben.</p>
+<p>1.5. <strong>In diesem Dokument nennen wir keine Preise</strong>:
+Maßgeblich ist der Preis auf der Tarif- oder Kaufseite zum Zeitpunkt der
+Zahlung.</p></section><section><h2 id="2-mitgliedschaften-abonnements">2. Mitgliedschaften
+(Abonnements)</h2>
+<p>2.1. <strong>Tarife</strong>: Semilla, Guerrera und Diamante, mit
+monatlicher oder jährlicher Laufzeit, je nach Angebot. Der
+Leistungsumfang jedes Tarifs ist auf der Tarifseite beschrieben. Ist
+eine Leistung noch nicht verfügbar, wird sie als „demnächst“
+gekennzeichnet und ist nicht Teil dessen, wofür Sie zahlen, bis es sie
+gibt.</p>
+<p>2.2. <strong>Zustimmung</strong>: Bevor Sie ein Abonnement
+abschließen, zeigen wir Ihnen den Betrag, den Abrechnungszeitraum, das
+Datum der ersten Abbuchung und die Kündigungsmöglichkeit, und Sie
+kreuzen das Kästchen für <strong>wiederkehrende Abbuchungen</strong> an.
+Die Schaltfläche lautet <strong>„Abonnieren und zahlungspflichtig
+bestellen“</strong>. Wir senden Ihnen eine Bestätigungs-E-Mail mit
+diesen Angaben und dem Link zur Kündigung.</p>
+<p>2.3. <strong>Automatische Verlängerung</strong>: Die Mitgliedschaft
+verlängert sich am Ende jedes Zeitraums um denselben Zeitraum zum selben
+Preis, bis Sie sie kündigen.</p>
+<p>2.4. <strong>Erinnerungen vor der Verlängerung</strong>: Wir senden
+Ihnen <strong>mindestens 5 Kalendertage vor jeder Verlängerung</strong>
+eine E-Mail mit dem Betrag, dem Datum und dem Link zur Kündigung. Bei
+Jahrestarifen senden wir zusätzlich eine Erinnerung <strong>zwischen 45
+und 30 Tagen vor</strong> der Verlängerung. Schreibt das Recht Ihres
+Landes eine andere Frist vor (zum Beispiel Spanien oder Ecuador), wenden
+wir diese an. Siehe den <a href="/anexo-regional-de.html">Regionalen
+Anhang</a>. <mark>[[CONFIRMAR: activar los recordatorios; hoy no se envían;
+ver arreglos-de-codigo.md]]</mark></p>
+<p>2.5. <strong>Kostenlose Testzeiträume oder
+Einführungspreise</strong>: Enthält ein Angebot einen kostenlosen oder
+vergünstigten Zeitraum, gibt die Zahlungsseite an, wann er endet und wie
+viel Sie danach zahlen. Wir erinnern Sie vor seinem Ende und vor der
+ersten Abbuchung zum vollen Preis, und Sie können vorher kostenlos
+kündigen.</p>
+<p>2.6. <strong>Fehlgeschlagene Zahlung</strong>: Schlägt eine Abbuchung
+fehl, versucht Stripe es erneut, und wir informieren Sie. Sie haben
+<strong>7 Tage</strong> Zeit, Ihre Zahlungsmethode zu aktualisieren,
+bevor der Zugang zu den kostenpflichtigen Funktionen gesperrt wird; Ihre
+Daten werden nicht gelöscht.</p>
+<p>2.7. <strong>Tarifwechsel</strong>: Sie können im Portal in einen
+höheren oder niedrigeren Tarif wechseln. Der Betrag wird anteilig
+angepasst, wie es das Portal vor der Bestätigung anzeigt.</p>
+<p>2.8. <strong>Preisänderungen</strong>: Wir informieren Sie
+<strong>mindestens 30 Tage bevor</strong> ein neuer Preis für Ihre
+Verlängerung gilt per E-Mail, mit dem Link zur Kündigung. Wenn Sie nicht
+einverstanden sind, kündigen Sie vor der Verlängerung, und der neue
+Preis wird Ihnen nicht berechnet. Wo das Gesetz es verlangt, bitten wir
+Sie, der Erhöhung ausdrücklich zuzustimmen.</p></section><section><h2 id="3-so-kündigen-sie">3. So kündigen Sie</h2>
+<p>3.1. <strong>Online, jederzeit</strong>, genauso einfach, wie Sie das
+Abonnement abgeschlossen haben: auf der Website im Menü Ihres Kontos
+&gt; <strong>„Abonnement verwalten“</strong> (Zahlungsportal von Stripe)
+oder in der App unter Einstellungen, die Sie zum selben Portal führen.
+Sie müssen weder anrufen noch schreiben, und wir stellen Ihnen keine
+Pflichtfragen, bevor Sie kündigen können.</p>
+<p>3.2. Die Kündigung wirkt <strong>sofort</strong> in dem Sinne, dass
+sie <strong>die Verlängerungen</strong> ab diesem Moment
+<strong>stoppt</strong>. Sie behalten den Zugang bis zum Ende des
+bereits bezahlten Zeitraums, es sei denn, Sie verlangen die Erstattung
+im Rahmen der Garantie oder üben ein Widerrufsrecht aus; in diesem Fall
+endet der Zugang mit der Erstattung.</p>
+<p>3.3. Wir senden Ihnen eine <strong>Bestätigung per E-Mail</strong>
+mit dem Datum, an dem Ihr Zugang endet.</p>
+<p>3.4. Sie können auch kündigen, indem Sie von der E-Mail-Adresse Ihres
+Kontos an <strong><a
+href="mailto:hola@yayika.com">hola@yayika.com</a></strong> schreiben;
+wir bearbeiten dies innerhalb von höchstens 1 Werktag.</p>
+<p>3.5. Wenn Sie Ihr Konto löschen, kündigen wir Ihre laufenden
+Abonnements.</p></section><section><h2 id="4-garantie-von-yayika-30-tage">4. Garantie von Yayika: 30
+Tage</h2>
+<p>4.1. Bei Ihrem <strong>ersten Kauf</strong> jeder Mitgliedschaft oder
+jedes eigenen Kurses erstatten wir Ihnen <strong>100 %</strong>, wenn
+Sie nicht überzeugt sind und dies innerhalb von <strong>30
+Kalendertagen</strong> nach der Zahlung verlangen, <strong>ohne Angabe
+von Gründen</strong> und auch dann, wenn Sie die Inhalte bereits genutzt
+haben. <mark>[[CONFIRMAR: 30 días o 15 días]]</mark></p>
+<p>4.2. <strong>So beantragen Sie sie</strong>: Schaltfläche „Erstattung
+beantragen“ in Ihrem Portal oder E-Mail an <strong><a
+href="mailto:hola@yayika.com">hola@yayika.com</a></strong> unter Angabe
+der E-Mail-Adresse Ihres Kontos. Wir bestätigen den Eingang noch am
+selben Werktag.</p>
+<p>4.3. <strong>Erstattungsfrist</strong>: Wir genehmigen die Erstattung
+innerhalb von höchstens 3 Werktagen und überweisen sie auf
+<strong>dasselbe Zahlungsmittel</strong>. Es kann 5 bis 10 Werktage
+dauern, bis Ihre Bank sie gutschreibt.</p>
+<p>4.4. <strong>Zahlungen mit OXXO</strong>: OXXO erlaubt keine
+Rückzahlung auf dasselbe Zahlungsmittel. Wir erstatten per
+<strong>SPEI-Überweisung</strong> auf die von Ihnen angegebene, auf
+Ihren Namen lautende CLABE oder, wenn Sie es vorziehen, als
+<strong>Guthaben in Ihrem Yayika-Konto</strong>. <strong>Niemals in
+bar.</strong></p>
+<p>4.5. Die Garantie gilt einmal pro Produkt und Person. Sie kann
+verweigert werden, wenn wir einen eindeutigen Missbrauch feststellen
+(zum Beispiel serienweise angelegte Konten, um wiederholt Erstattungen
+zu verlangen), ohne dass Ihre gesetzlichen Rechte berührt werden.</p></section><section><h2 id="5-gesetzliche-widerrufsrechte">5. Gesetzliche
+Widerrufsrechte</h2>
+<p>5.1. Zusätzlich zur Garantie haben Sie die Rechte, die Ihnen das
+Recht Ihres Landes gewährt und auf die Sie, wo das Gesetz es so
+vorsieht, <strong>nicht verzichten können</strong>. Die wichtigsten
+finden Sie im <a href="/anexo-regional-de.html">Regionalen Anhang</a>.
+Da die 30-tägige Garantie weiter reicht als fast alle gesetzlichen
+Fristen, erstatten wir Ihnen in der Praxis innerhalb dieser 30 Tage in
+allen Fällen 100 %.</p>
+<p>5.2. <strong>Europäische Union</strong>: Sie haben 14 Tage Zeit, den
+Vertrag zu widerrufen. In der Fußzeile jeder Seite finden Sie den Link
+<strong>„Vertrag hier widerrufen“</strong>, der ohne Anmeldung verfügbar
+ist: Sie geben Ihren Namen, den Vertrag und die E-Mail-Adresse an, an
+die die Bestätigung gehen soll, und klicken auf <strong>„Widerruf
+bestätigen“</strong>. Wir senden Ihnen sofort eine Eingangsbestätigung
+mit Datum und Uhrzeit. Sie können auch das Muster-Widerrufsformular im
+Regionalen Anhang verwenden. <mark>[[CONFIRMAR: implementar la función de
+desistimiento; ver arreglos-de-codigo.md]]</mark></p>
+<p>5.3. <strong>Argentinien</strong>: Auf der Startseite finden Sie den
+<strong>„Botón de arrepentimiento“</strong> (Widerrufsschaltfläche),
+ohne vorherige Registrierung. Sie haben 10 Kalendertage Zeit, und wir
+senden Ihnen innerhalb von höchstens 24 Stunden einen
+Identifikationscode für Ihren Antrag.</p>
+<p>5.4. <strong>Brasilien</strong>: Sie können innerhalb von 7 Tagen
+über dasselbe Werkzeug widerrufen, mit dem Sie gekauft haben. Wir
+informieren sofort die Ausstellerin Ihrer Karte, damit die Abbuchung
+nicht erfolgt oder rückgängig gemacht wird.</p>
+<p>5.5. Der gesetzliche Widerruf erfordert keine Begründung, und die
+Erstattung erfolgt innerhalb von höchstens 14 Tagen über dasselbe
+Zahlungsmittel, ohne Kosten für Sie.</p></section><section><h2 id="6-nach-ablauf-der-garantie">6. Nach Ablauf der Garantie</h2>
+<p>6.1. Sie können jederzeit mit Wirkung zum Ende des bezahlten
+Zeitraums kündigen, <strong>ohne Vertragsstrafe</strong>.</p>
+<p>6.2. Bereits begonnene Teilzeiträume erstatten wir nicht,
+<strong>außer</strong>:</p>
+<ul>
+<li>wenn der Dienst aus von uns zu vertretenden Gründen nicht wie
+beschrieben funktioniert hat (Vertragswidrigkeit): Wir beheben dies
+oder, wenn das nicht innerhalb einer angemessenen Frist möglich ist,
+mindern den Preis oder erstatten Ihnen den anteiligen Betrag;</li>
+<li>bei erheblichen oder wiederholten Unterbrechungen, die wir zu
+vertreten haben;</li>
+<li>bei Änderungen zu Ihrem Nachteil, die Sie nicht akzeptieren (siehe
+<a href="/terminos-de.html">Nutzungsbedingungen, 5.4 und 16</a>);</li>
+<li>bei Schließung Ihres Kontos ohne Ihr Verschulden;</li>
+<li>wenn das Recht Ihres Landes ein anderes Recht gewährt (zum Beispiel
+das Recht, innerhalb von 60 Tagen nach einer automatischen Verlängerung
+in Uruguay zurückzutreten, oder die Bedenkzeit nach einer jährlichen
+Verlängerung im Vereinigten Königreich ab 2027).</li>
+</ul></section><section><h2 id="7-kurse-und-digitale-inhalte">7. Kurse und digitale Inhalte</h2>
+<p>7.1. Kurse werden mit einer <strong>Einmalzahlung</strong> gekauft,
+und der Zugang wird nach Bestätigung der Zahlung freigeschaltet (bei
+OXXO in der Regel am folgenden Werktag). Wir senden Ihnen eine E-Mail
+mit dem Zugang.</p>
+<p>7.2. Es gelten die 30-tägige Garantie (Abschnitt 4) und Ihre
+gesetzlichen Rechte. Wenn Sie Verbraucherin in der EU, im Vereinigten
+Königreich oder in der Schweiz sind, bitten wir Sie zu bestätigen, dass
+Sie sofortigen Zugang wünschen (Kästchen B9 der <a
+href="/consentimiento-de.html">Kurzinformation</a>); dies berührt die
+Garantie <strong>nicht</strong>.</p>
+<p>7.3. Weist der Inhalt Mängel auf (beschädigte Dateien, fehlende
+Module gegenüber der Beschreibung), beheben wir dies, ersetzen ihn oder
+erstatten Ihnen das Geld, ohne kürzere Frist als die, die Ihr Recht
+vorsieht.</p></section><section><h2 id="8-oxxo">8. OXXO</h2>
+<ul>
+<li>Nur für <strong>Einmalzahlungen</strong> (ein Kurs oder ein im
+Voraus bezahlter Zeitraum ohne Verlängerung). <strong>Nicht</strong> für
+Abonnements oder automatische Verlängerungen.</li>
+<li>Der Zahlungsbeleg verfällt nach der darauf angegebenen Frist (in der
+Regel 5 Tage). Wenn Sie nicht zahlen, entsteht keine Belastung.</li>
+<li>Der Zugang wird freigeschaltet, sobald Stripe die Zahlung
+bestätigt.</li>
+<li>Erstattungen per SPEI oder als Guthaben in Ihrem Konto, niemals in
+bar (Abschnitt 4.4).</li>
+</ul></section><section><h2 id="9-in-app-käufe">9. In-App-Käufe</h2>
+<p>Derzeit verkaufen wir nichts innerhalb der Android- oder iOS-Apps:
+Käufe erfolgen auf yayika.com. Sollten wir künftig In-App-Käufe über
+Apple oder Google anbieten, werden Abrechnung, Verlängerung und
+Erstattung dieser Käufe vom jeweiligen Store nach dessen Regeln
+abgewickelt, und wir weisen Sie auf dem Kaufbildschirm darauf hin.</p></section><section><h2 id="10-produkte-aus-dem-verkäuferinnen-shop">10. Produkte aus dem
+Verkäuferinnen-Shop</h2>
+<p>Diese werden von <strong>der jeweiligen Verkäuferin</strong> mit
+ihrem eigenen Zahlungsmittel abgerechnet, geliefert und erstattet.
+Yayika wickelt diese Zahlungen nicht ab und kann sie nicht erstatten.
+Wenden Sie sich zuerst an die Verkäuferin (ihre Angaben stehen auf der
+Produktseite); antwortet sie nicht oder hält sie ihre Pflichten nicht
+ein, melden Sie dies an <a
+href="mailto:legal@yayika.com">legal@yayika.com</a>. Siehe <a
+href="/terminos-vendedoras-de.html">Bedingungen für
+Verkäuferinnen</a>.</p></section><section><h2 id="11-gutscheine-und-aktionen">11. Gutscheine und Aktionen</h2>
+<p>Jeder Gutschein und jede Aktion zeigt vor der Verwendung die
+Bedingungen an (Gültigkeit, wofür er gilt, ob er kombinierbar ist). Eine
+Barauszahlung ist nicht möglich. Betrügerisch erlangte Gutscheine können
+wir ungültig machen.</p></section><section><h2 id="12-quittungen-und-rechnungen">12. Quittungen und Rechnungen</h2>
+<p>12.1. Für jede Abbuchung erhalten Sie eine Quittung per E-Mail mit
+Betrag, Datum, Leistungsbeschreibung und Transaktionskennung.</p>
+<p>12.2. <strong>Rechnung (CFDI) in Mexiko</strong>: Fordern Sie sie
+unter <a href="mailto:hola@yayika.com">hola@yayika.com</a> an, unter
+Angabe Ihrer RFC, Ihres Steuerregimes, Ihrer Postleitzahl und der
+CFDI-Verwendung. Wir stellen sie innerhalb von höchstens 5 Werktagen
+aus, im Rahmen der steuerrechtlich zulässigen Fristen. Fordern Sie keine
+an, wird der Vorgang in die Sammelrechnung an die Allgemeinheit
+aufgenommen.</p>
+<p>12.3. Außerhalb Mexikos senden wir Ihnen eine Quittung oder
+elektronische Rechnung. Wenn Sie ein Unternehmen mit gültiger
+Umsatzsteuer-Identifikationsnummer in Ihrem Land sind, geben Sie diese
+an, damit die entsprechende steuerliche Regelung angewendet wird.</p></section><section><h2 id="13-nicht-erkannte-abbuchungen-und-rückbuchungen">13. Nicht
+erkannte Abbuchungen und Rückbuchungen</h2>
+<p>13.1. Bevor Sie bei Ihrer Bank eine Rückbuchung (Chargeback)
+beantragen, <strong>schreiben Sie uns an <a
+href="mailto:hola@yayika.com">hola@yayika.com</a></strong>: Wir klären
+das innerhalb von höchstens 3 Werktagen, und innerhalb der Garantie
+erstatten wir Ihnen das Geld ohne weiteres Verfahren.</p>
+<p>13.2. Wenn Sie eine Rückbuchung für eine berechtigte Abbuchung
+einleiten, können wir den Zugang zu den kostenpflichtigen Funktionen
+sperren, solange die Angelegenheit geklärt wird, und der Bank Nachweise
+über den Vorgang vorlegen (Annahme der Bedingungen, Zugriffe, E-Mails).
+Dies <strong>beschränkt</strong> Ihre Verbraucherrechte und Ihr
+Widerrufsrecht <strong>nicht</strong>.</p>
+<p>13.3. Wenn Sie eine Abbuchung sehen, die Sie nicht veranlasst haben,
+informieren Sie sofort Ihre Bank und uns.</p></section><section><h2 id="14-beschwerden-zu-zahlungen">14. Beschwerden zu Zahlungen</h2>
+<p>Schreiben Sie an <strong><a
+href="mailto:hola@yayika.com">hola@yayika.com</a></strong>. Wir
+bestätigen den Eingang und vergeben am folgenden Werktag eine
+Vorgangsnummer und antworten innerhalb von höchstens 3 Werktagen (in
+komplexen Fällen 15 Tage). In Mexiko können Sie sich an die
+<strong>PROFECO</strong> wenden. In anderen Ländern an die im <a
+href="/anexo-regional-de.html">Regionalen Anhang</a> genannte
+Behörde.</p></section></div><footer>    <p>&copy; 2026 Yayika — Edgar Apolonio Aguilera. Alle Rechte vorbehalten.</p>    <p style="margin-top: 0.5rem;">        <a href="https://yayika.com">Startseite</a> &middot;        <a href="https://yayika.com/terminos-de.html">AGB</a> &middot;        <a href="https://yayika.com/privacidad-de.html">Datenschutz</a> &middot;        <a href="https://yayika.com/contacto-de.html">Kontakt</a>    </p></footer>  <!-- Security -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" integrity="sha256-wIRQlqfEpnQfNirFBslMHH0n3GA7zBv2Slh/dvLb46E=" crossorigin="anonymous"></script>
   <script src="js/security.js"></script>
   <script src="js/cookie-banner.js"></script>
