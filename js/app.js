@@ -130,15 +130,35 @@ const SUPABASE_URL = 'https://odbhxiymteppgaqqdsoy.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kYmh4aXltdGVwcGdhcXFkc295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTc1NjUsImV4cCI6MjA5NTY3MzU2NX0.-AMG1zoszc05NJjAkXmm7kCZJuN3RA2OIzZRs221gkc';
 
 // Inicializar Supabase (cargado desde CDN en HTML)
-let supabase = null;
+// La libreria de la CDN (@supabase/supabase-js@2) ahora se declara como
+// `var supabase` global; con `let supabase` aqui el navegador marcaba
+// "Identifier 'supabase' has already been declared" y app.js no corria (sin
+// initSupabase en modulos y portal). Se guarda la libreria y se usa una sola
+// variable: primero la libreria, despues el cliente. El cliente conserva
+// createClient para los scripts que crean su propio cliente con
+// window.supabase.createClient.
+var YAYIKA_SUPABASE_LIB = (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') ? window.supabase : null;
+var supabase = null;
+// El cliente se crea en cuanto carga app.js (antes se creaba en initSupabase),
+// para que `if (!supabase)` y window.supabase.createClient sigan funcionando
+// en todos los scripts.
+if (YAYIKA_SUPABASE_LIB) {
+  try {
+    supabase = YAYIKA_SUPABASE_LIB.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    if (typeof supabase.createClient !== 'function') supabase.createClient = YAYIKA_SUPABASE_LIB.createClient.bind(YAYIKA_SUPABASE_LIB);
+  } catch (e) { supabase = null; }
+}
 let currentUser = null;
 
 function initSupabase() {
-  if (window.supabase && window.supabase.createClient) {
-    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    return true;
-  }
-  return false;
+  if (supabase && supabase.auth) return true; // ya iniciado al cargar app.js
+  const lib = YAYIKA_SUPABASE_LIB || ((window.supabase && typeof window.supabase.createClient === 'function') ? window.supabase : null);
+  if (!lib) return false;
+  YAYIKA_SUPABASE_LIB = lib;
+  supabase = lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  if (typeof supabase.createClient !== 'function') supabase.createClient = lib.createClient.bind(lib);
+  try { window.supabase = supabase; } catch (e) {}
+  return true;
 }
 
 // ============================================================
