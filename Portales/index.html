@@ -839,6 +839,10 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
           <button type="button" onclick="exportMyData(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid var(--lila);background:transparent;color:var(--lila);font-size:13px;cursor:pointer" data-i18n="mydata_export_btn">Descargar mis datos</button>
           <button type="button" onclick="deleteMyAccount(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid #C96B7A;background:transparent;color:#C96B7A;font-size:13px;cursor:pointer" data-i18n="mydata_delete_btn">Eliminar mi cuenta</button>
         </div>
+        <div style="margin-top:16px;border-top:1px solid var(--borde);padding-top:12px">
+          <div style="font-size:14px;font-weight:600;margin-bottom:4px" data-i18n="consent_panel_title">Mis permisos</div>
+          <div id="consentSettings"><button type="button" onclick="YayikaConsent.renderSettings(document.getElementById('consentSettings'))" style="padding:8px 16px;border-radius:100px;border:1.5px solid var(--lila);background:transparent;color:var(--lila);font-size:13px;cursor:pointer" data-i18n="consent_panel_open">Ver y cambiar mis permisos</button></div>
+        </div>
       </div>
 
     </div>
@@ -1002,6 +1006,8 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
 <script src="../js/badges.js" defer></script>
 <script src="../js/admin.js" defer></script>
 <script src="../js/affiliate.js" defer></script>
+<script src="../js/consent.js" defer></script>
+<script src="../js/crisis.js" defer></script>
 <script src="../js/ai-agent.js" defer></script>
 <script src="../js/cycle-coach.js" defer></script>
 <script src="../js/daily-affirmations.js" defer></script>
@@ -1756,6 +1762,7 @@ async function submitCheckin() {
       checkStreakMilestone(progress.streak_days || 0);
     }
   } catch (e) {
+    if (e && e.yayikaConsent) { showToast(e.message); return; }
     console.error('Checkin error:', e);
     const msg = { es: 'Error al guardar. Intenta de nuevo.', en: 'Save error. Try again.', pt: 'Erro ao salvar. Tente novamente.', fr: 'Erreur de sauvegarde. Réessaie.', de: 'Fehler beim Speichern. Versuche es erneut.' }[currentLang || 'es'];
     showToast(msg);
@@ -1836,6 +1843,7 @@ async function submitCycleLog() {
     cycleSymptoms = [];
     cycleEnergy = 0;
   } catch (e) {
+    if (e && e.yayikaConsent) { showToast(e.message); return; }
     console.error('Cycle log error:', e);
     const msg = { es: 'Error al guardar. Intenta de nuevo.', en: 'Save error. Try again.', pt: 'Erro ao salvar. Tente novamente.', fr: 'Erreur de sauvegarde. Réessaie.', de: 'Fehler beim Speichern. Versuche es erneut.' }[currentLang || 'es'];
     showToast(msg);

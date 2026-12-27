@@ -110,6 +110,11 @@ const FinancialCoach = {
       return { advice: this.getFallback(payload.cycle_phase, payload.monthly_summary, payload.lang || 'es') };
     }
     
+    // Permisos separados: sin ellos se usan los consejos locales y no sale nada hacia la IA.
+    if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['ia','finanzas'], false))) {
+      return { advice: this.getFallback(payload.cycle_phase, payload.monthly_summary, payload.lang || 'es') };
+    }
+
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-financial-coach`, {
       method: 'POST',
       headers: {

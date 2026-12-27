@@ -78,6 +78,11 @@ const WellnessPlanner = {
       return { plan: this.getFallback(payload.cycle_phase, payload.lang || 'es') };
     }
     
+    // Permisos separados: sin ellos se usan los consejos locales y no sale nada hacia la IA.
+    if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['ia','salud'], false))) {
+      return { plan: this.getFallback(payload.cycle_phase, payload.lang || 'es') };
+    }
+
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-wellness-planner`, {
       method: 'POST',
       headers: {

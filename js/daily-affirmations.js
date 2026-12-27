@@ -101,6 +101,11 @@ const DailyAffirmations = {
       return { affirmation: this.getFallback(payload.cycle_phase, payload.lang || 'es'), type: 'phase' };
     }
     
+    // Permisos separados: sin ellos se usan los consejos locales y no sale nada hacia la IA.
+    if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['ia','salud'], false))) {
+      return { affirmation: this.getFallback(payload.cycle_phase, payload.lang || 'es'), type: 'phase' };
+    }
+
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-affirmations`, {
       method: 'POST',
       headers: {

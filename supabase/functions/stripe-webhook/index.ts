@@ -107,6 +107,9 @@ function productKeyFrom(meta: Record<string, unknown> | null | undefined, name: 
 const PLAN_BANDS: Record<string, Array<[number, string]>> = {
   mxn: [[149, "semilla"], [274, "guerrera"]],
   usd: [[7.5, "semilla"], [14, "guerrera"]],
+  // Precios por moneda de js/i18n.js (pt BRL 49/99/149, fr/de EUR 9/18/27).
+  brl: [[74, "semilla"], [124, "guerrera"]],
+  eur: [[13.5, "semilla"], [22.5, "guerrera"]],
 };
 
 function planFromAmount(amount: number, currency: string | null | undefined): string {
@@ -612,6 +615,52 @@ async function handleEvent(
         });
       }
       console.log(`Payment failed for ${customerId}: attempt ${attemptCount}`);
+    }
+    return null;
+  }
+
+  // ============================================================
+  // INVOICE.UPCOMING — aviso de renovacion antes del cobro (Terminos de pagos
+  // v3.0; UE, Reino Unido, California y otros piden avisar antes de renovar).
+  // Stripe manda este evento los dias antes que se fijen en Billing >
+  // Subscriptions > "Upcoming renewal events" (se recomiendan 7).
+  // ============================================================
+  if (eventType === "invoice.upcoming") {
+    const customerId = data.customer;
+    const subscriptionId = invoiceSubscriptionId(data);
+    if (!subscriptionId) return null; // solo renovaciones de membresia
+    const query = supabase.from("yayika_subscriptions").select("id, user_id, email, plan, status");
+    const { data: sub } = await (query.eq("stripe_subscription_id", subscriptionId))
+      .order("created_at", { ascending: false }).limit(1).maybeSingle();
+    const email = sub?.email || data.customer_email || null;
+    if (!email || (sub?.status && ["canceled", "cancelled", "expired"].includes(String(sub.status)))) return null;
+    const whenUnix = data.next_payment_attempt || data.period_end || null;
+    const renewalDate = whenUnix ? new Date(whenUnix * 1000).toISOString() : undefined;
+    const cents = typeof data.amount_due === "number" ? data.amount_due : (typeof data.total === "number" ? data.total : null);
+    const currency = String(data.currency || "mxn").toUpperCase();
+    let amountText = "";
+    if (cents !== null) {
+      try {
+        amountText = new Intl.NumberFormat("es-MX", { style: "currency", currency }).format(cents / 100) + " " + currency;
+      } catch (_) {
+        amountText = `${(cents / 100).toFixed(2)} ${currency}`;
+      }
+    }
+    await sendEmail(supabaseUrl, supabaseServiceKey, {
+      type: "renewal_reminder",
+      to: email,
+      user_id: sub?.user_id ?? undefined,
+      name: email.split("@")[0],
+      plan: sub?.plan || "unknown",
+      renewal_date: renewalDate,
+      amount: amountText,
+    });
+    if (sub?.user_id) {
+      await supabase.from("yayika_activity_log").insert({
+        user_id: sub.user_id,
+        action: "renewal_reminder_sent",
+        details: JSON.stringify({ subscription: subscriptionId, renewal_date: renewalDate, customer: customerId }),
+      });
     }
     return null;
   }

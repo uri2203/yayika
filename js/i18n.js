@@ -151,6 +151,10 @@ const I18N = {
     retention_already_checked_in: 'Ya hiciste check-in hoy. ¡Vuelve mañana!',
     retention_transform_need_month: 'Necesitas al menos 1 mes de uso para ver tu transformación.',
     common_error_retry: 'Error. Intenta de nuevo.',
+    footer_desistir: 'Botón de arrepentimiento: desistir de una compra',
+    price_tax_note: 'Precio final con impuestos incluidos. Cancela cuando quieras.',
+    consent_panel_title: 'Mis permisos',
+    consent_panel_open: 'Ver y cambiar mis permisos',
     mydata_title: 'Mis datos',
     mydata_desc: 'Descarga una copia de todo lo que Yayika guarda de ti, o elimina tu cuenta y tus datos.',
     mydata_export_btn: 'Descargar mis datos',
@@ -1480,6 +1484,10 @@ const I18N = {
     retention_already_checked_in: 'You already checked in today. Come back tomorrow!',
     retention_transform_need_month: 'You need at least 1 month of use to see your transformation.',
     common_error_retry: 'Error. Try again.',
+    footer_desistir: 'Withdrawal button: cancel a purchase',
+    price_tax_note: 'Final price, taxes included. Cancel anytime.',
+    consent_panel_title: 'My permissions',
+    consent_panel_open: 'View and change my permissions',
     mydata_title: 'My data',
     mydata_desc: 'Download a copy of everything Yayika stores about you, or delete your account and your data.',
     mydata_export_btn: 'Download my data',
@@ -3971,6 +3979,10 @@ const I18N = {
     retention_already_checked_in: 'Você já fez check-in hoje. Volte amanhã!',
     retention_transform_need_month: 'Você precisa de pelo menos 1 mês de uso para ver sua transformação.',
     common_error_retry: 'Erro. Tente novamente.',
+    footer_desistir: 'Botão de arrependimento: desistir de uma compra',
+    price_tax_note: 'Preço final com impostos incluídos. Cancele quando quiser.',
+    consent_panel_title: 'Minhas permissões',
+    consent_panel_open: 'Ver e mudar minhas permissões',
     mydata_title: 'Meus dados',
     mydata_desc: 'Baixe uma cópia de tudo o que a Yayika guarda sobre você, ou exclua sua conta e seus dados.',
     mydata_export_btn: 'Baixar meus dados',
@@ -5288,6 +5300,10 @@ const I18N = {
     retention_already_checked_in: 'Vous avez déjà fait votre check-in aujourd’hui. Revenez demain !',
     retention_transform_need_month: 'Vous avez besoin d’au moins 1 mois d’utilisation pour voir votre transformation.',
     common_error_retry: 'Erreur. Réessayez.',
+    footer_desistir: 'Bouton de rétractation : annuler un achat',
+    price_tax_note: 'Prix final, taxes comprises. Résiliable à tout moment.',
+    consent_panel_title: 'Mes autorisations',
+    consent_panel_open: 'Voir et modifier mes autorisations',
     mydata_title: 'Mes données',
     mydata_desc: 'Télécharge une copie de tout ce que Yayika conserve sur toi, ou supprime ton compte et tes données.',
     mydata_export_btn: 'Télécharger mes données',
@@ -6605,6 +6621,10 @@ const I18N = {
     retention_already_checked_in: 'Du hast heute schon eingecheckt. Komm morgen wieder!',
     retention_transform_need_month: 'Du brauchst mindestens 1 Monat Nutzung, um deine Transformation zu sehen.',
     common_error_retry: 'Fehler. Versuche es erneut.',
+    footer_desistir: 'Widerrufsbutton: Vertrag widerrufen',
+    price_tax_note: 'Endpreis inklusive Steuern. Jederzeit kündbar.',
+    consent_panel_title: 'Meine Einwilligungen',
+    consent_panel_open: 'Einwilligungen ansehen und ändern',
     mydata_title: 'Meine Daten',
     mydata_desc: 'Lade eine Kopie von allem herunter, was Yayika über dich speichert, oder lösche dein Konto und deine Daten.',
     mydata_export_btn: 'Meine Daten herunterladen',
@@ -6686,18 +6706,72 @@ function applyTranslations() {
   updatePrices();
 }
 
+// ------------------------------------------------------------
+// Moneda por pais (lanzamiento mundial). Los precios por moneda son los mismos
+// que ya tenia cada idioma (es MXN, en USD, pt BRL, fr/de EUR) y los mismos que
+// scripts/stripe/configurar-cobro-mundial.mjs pone como currency_options en
+// Stripe. Lo que cambia: la moneda la decide el pais de la visitante (region
+// del navegador o zona horaria), no el idioma; asi una espanola ve euros y una
+// canadiense que lee en frances ve dolares. ?country=XX la fuerza para probar.
+// Paises sin moneda propia en la tabla ven USD; Stripe les cobra en su moneda
+// local convertida (Adaptive Pricing) si se activa.
+// ------------------------------------------------------------
+const YAYIKA_CURRENCY_LANG = { MXN: 'es', USD: 'en', BRL: 'pt', EUR: 'fr' };
+const YAYIKA_EUR_COUNTRIES = ['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','AD','MC','SM','VA','ME','XK'];
+const YAYIKA_TZ_COUNTRY = {
+  'America/Mexico_City':'MX','America/Monterrey':'MX','America/Merida':'MX','America/Cancun':'MX','America/Tijuana':'MX','America/Chihuahua':'MX','America/Hermosillo':'MX','America/Mazatlan':'MX','America/Matamoros':'MX','America/Bahia_Banderas':'MX',
+  'America/Sao_Paulo':'BR','America/Fortaleza':'BR','America/Recife':'BR','America/Bahia':'BR','America/Manaus':'BR','America/Belem':'BR','America/Cuiaba':'BR','America/Porto_Velho':'BR','America/Noronha':'BR',
+  'Europe/Madrid':'ES','Atlantic/Canary':'ES','Europe/Lisbon':'PT','Atlantic/Madeira':'PT','Atlantic/Azores':'PT','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Luxembourg':'LU','Europe/Berlin':'DE','Europe/Vienna':'AT','Europe/Zurich':'CH','Europe/Dublin':'IE','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/London':'GB',
+  'America/Bogota':'CO','America/Lima':'PE','America/Santiago':'CL','America/Argentina/Buenos_Aires':'AR','America/Caracas':'VE','America/Guayaquil':'EC','America/Montevideo':'UY','America/La_Paz':'BO','America/Asuncion':'PY','America/Guatemala':'GT','America/Costa_Rica':'CR','America/Panama':'PA','America/Santo_Domingo':'DO','America/El_Salvador':'SV','America/Tegucigalpa':'HN','America/Managua':'NI','America/Havana':'CU','America/Puerto_Rico':'PR',
+  'America/Toronto':'CA','America/Vancouver':'CA','America/Montreal':'CA','America/Edmonton':'CA','America/Winnipeg':'CA','America/Halifax':'CA',
+  'Australia/Sydney':'AU','Australia/Melbourne':'AU','Pacific/Auckland':'NZ','Asia/Kolkata':'IN','Africa/Johannesburg':'ZA','Africa/Luanda':'AO','Africa/Maputo':'MZ'
+};
+function yayikaCountry() {
+  try {
+    const q = (new URLSearchParams(location.search).get('country') || '').toUpperCase();
+    if (/^[A-Z]{2}$/.test(q)) { try { localStorage.setItem('yayika_country', q); } catch (e) {} return q; }
+    const saved = localStorage.getItem('yayika_country');
+    if (saved && /^[A-Z]{2}$/.test(saved)) return saved;
+  } catch (e) {}
+  try {
+    const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (const l of langs) { const m = /^[a-z]{2,3}-([A-Za-z]{2})$/.exec(l || ''); if (m) return m[1].toUpperCase(); }
+  } catch (e) {}
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (YAYIKA_TZ_COUNTRY[tz]) return YAYIKA_TZ_COUNTRY[tz];
+    if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit)/.test(tz) || tz.startsWith('US/')) return 'US';
+  } catch (e) {}
+  return '';
+}
+function yayikaCurrency() {
+  const c = yayikaCountry();
+  if (c === 'MX') return 'MXN';
+  if (c === 'BR') return 'BRL';
+  if (YAYIKA_EUR_COUNTRIES.includes(c)) return 'EUR';
+  if (c) return 'USD';
+  // Sin pais detectable: la moneda del idioma, como antes.
+  return (I18N[currentLang] && I18N[currentLang].price_currency) || 'MXN';
+}
+function priceT(key) {
+  const cur = yayikaCurrency();
+  const src = YAYIKA_CURRENCY_LANG[cur];
+  const dict = (src && I18N[src]) || I18N[currentLang] || I18N.es;
+  return dict[key] !== undefined ? dict[key] : t(key);
+}
+
 function updatePrices() {
-  const sym = t('price_symbol');
+  const sym = priceT('price_symbol');
   const perMonth = t('price_per_month');
   // Products
   document.querySelectorAll('[data-i18n-price]').forEach(el => {
     const key = el.dataset.i18nPrice;
-    const val = t(key);
+    const val = priceT(key);
     if (val && val !== key) el.textContent = sym + val;
   });
   document.querySelectorAll('[data-i18n-price-original]').forEach(el => {
     const key = el.dataset.i18nPriceOriginal;
-    const val = t(key);
+    const val = priceT(key);
     if (val && val !== key) el.textContent = sym + val;
   });
   // Per-month labels
@@ -6708,21 +6782,21 @@ function updatePrices() {
   document.querySelectorAll('[data-i18n-price-full]').forEach(el => {
     const originalKey = el.dataset.i18nPriceFull;
     const newKey = el.dataset.i18nPriceNew;
-    const origVal = t(originalKey);
-    const newVal = t(newKey);
+    const origVal = priceT(originalKey);
+    const newVal = priceT(newKey);
     if (origVal && newVal) {
-      el.innerHTML = '<s>' + sym + origVal + '</s> ' + sym + newVal + ' ' + t('price_currency');
+      el.innerHTML = '<s>' + sym + origVal + '</s> ' + sym + newVal + ' ' + priceT('price_currency');
     }
   });
   document.querySelectorAll('[data-i18n-price-simple]').forEach(el => {
     const key = el.dataset.i18nPriceSimple;
-    const val = t(key);
-    if (val) el.innerHTML = sym + val + ' ' + t('price_currency');
+    const val = priceT(key);
+    if (val) el.innerHTML = sym + val + ' ' + priceT('price_currency');
   });
   // Membership full price strings
   document.querySelectorAll('[data-i18n-plan-price]').forEach(el => {
     const key = el.dataset.i18nPlanPrice;
-    const val = t(key);
+    const val = priceT(key);
     if (val) el.textContent = sym + val;
   });
   // Update JSON-LD currency (find the Product schema)
@@ -6730,8 +6804,8 @@ function updatePrices() {
     try {
       const ld = JSON.parse(ldScript.textContent);
       if (ld['@type'] === 'Product' && ld.offers) {
-        ld.offers.priceCurrency = t('price_currency');
-        ld.offers.price = t('price_ciclo');
+        ld.offers.priceCurrency = priceT('price_currency');
+        ld.offers.price = priceT('price_ciclo');
         ldScript.textContent = JSON.stringify(ld, null, 2);
       }
     } catch(e) {}
@@ -6749,5 +6823,6 @@ function updatePrices() {
   if (supported.indexOf(saved) === -1) saved = 'es';
   setLanguage(saved);
 })();
+
 
 

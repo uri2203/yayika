@@ -125,6 +125,11 @@ const CycleCoach = {
       return this.getFallbackCoaching(payload.lang || 'es');
     }
     
+    // Permisos separados: sin ellos se usan los consejos locales y no sale nada hacia la IA.
+    if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['ia','salud'], false))) {
+      return this.getFallbackCoaching(payload.lang || 'es');
+    }
+
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-cycle-coach`, {
       method: 'POST',
       headers: {

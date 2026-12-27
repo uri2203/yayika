@@ -848,6 +848,12 @@ async function initApp() {
 // ============================================================
 
 async function saveDailyMood(energyLevel, mood, cyclePhase, intention) {
+  // Datos de salud: se guardan solo con el permiso aparte de la usuaria (aviso v3.0).
+  if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['salud'], true))) {
+    const err = new Error(window.YayikaConsent.text('need_salud'));
+    err.yayikaConsent = true;
+    throw err;
+  }
   // yayika_daily_mood en produccion: logged_date, mood, energy, notes. Un
   // registro por dia: si ya hay uno hoy se actualiza. La fase no tiene
   // columna (sale del ciclo) y la XP queda en yayika_xp_events via addXP.
@@ -926,6 +932,12 @@ async function getWeeklyMoodInsight() {
 // ============================================================
 
 async function logCycleDay(data) {
+  // Datos de salud: se guardan solo con el permiso aparte de la usuaria (aviso v3.0).
+  if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['salud'], true))) {
+    const err = new Error(window.YayikaConsent.text('need_salud'));
+    err.yayikaConsent = true;
+    throw err;
+  }
   // yayika_cycle_log en produccion es por fecha y hora (logged_at), no tiene
   // log_date ni indice unico para un upsert. Igual que la app: si ya hay un
   // registro de hoy se actualiza, si no se crea. Asi no se duplican dias.

@@ -15,6 +15,24 @@ const corsHeaders = {
 
 // A real user session is required. The public anon key is a valid JWT but it
 // is not a login, so reject it explicitly before trusting anything in the body.
+// Consentimientos separados (aviso de privacidad v3.0): sin permiso no se manda
+// nada al proveedor de IA. La pagina entonces usa sus consejos locales.
+async function grantedPurposes(userId: string): Promise<Set<string>> {
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return new Set();
+  try {
+    const r = await fetch(`${url}/rest/v1/yayika_consents?user_id=eq.${encodeURIComponent(userId)}&granted=is.true&select=purpose`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!r.ok) return new Set();
+    const rows = await r.json();
+    return new Set((Array.isArray(rows) ? rows : []).map((x: any) => String(x.purpose)));
+  } catch {
+    return new Set();
+  }
+}
+
 async function requireUser(req: Request): Promise<{ id: string } | null> {
   const header = req.headers.get("Authorization") || "";
   if (!header.startsWith("Bearer ")) return null;
@@ -85,6 +103,22 @@ serve(async (req: Request) => {
     const groqKey = Deno.env.get("GROQ_API_KEY");
     const openaiKey = Deno.env.get("OPENAI_API_KEY");
     const apiKey = groqKey || openaiKey;
+
+    const granted = await grantedPurposes(user.id);
+
+    const missing = ["ia", "salud"].filter((p) => !granted.has(p));
+
+    if (missing.length) {
+
+      return new Response(JSON.stringify({ error: "consent_required", purposes: missing }), {
+
+        status: 403,
+
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+
+      });
+
+    }
 
     const { cycle_phase, cycle_day, energy_level, mood, symptoms, recent_logs, lang } = await req.json();
     const user_id = user.id;

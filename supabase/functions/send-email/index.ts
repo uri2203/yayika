@@ -20,7 +20,7 @@ const corsHeaders = {
 };
 
 interface EmailPayload {
-  type: "welcome" | "purchase" | "subscription" | "commission" | "withdrawal" | "payment_failed" | "payment_recovered" | "support" | "custom";
+  type: "welcome" | "purchase" | "subscription" | "commission" | "withdrawal" | "payment_failed" | "payment_recovered" | "renewal_reminder" | "withdrawal_receipt" | "support" | "custom";
   to: string;
   name?: string;
   product?: string;
@@ -38,6 +38,10 @@ interface EmailPayload {
   customSubject?: string;
   customHtml?: string;
   lang?: string;
+  renewal_date?: string;
+  ref?: string;
+  order?: string;
+  received_at?: string;
   next_retry_at?: string;
 }
 
@@ -130,6 +134,23 @@ const E: Record<Lang, Record<string, string>> = {
     pr_title: "¡Pago recuperado!",
     pr_p: "Hola {name}, recibimos tu pago y tu membresía sigue <strong>activa</strong>. Todo está en orden.",
     pr_cta: "Volver a mi portal →",
+    rr_subject: "Tu membresía {plan} se renueva el {date}",
+    rr_title: "Aviso de renovación",
+    rr_p: "Hola {name}, tu membresía <strong>{plan}</strong> se renovará automáticamente el <strong>{date}</strong> por <strong>{amount}</strong>. Si quieres seguir, no tienes que hacer nada.",
+    rr_cancel: "Si no quieres renovar, puedes cancelar antes de esa fecha desde tu portal, en un clic.",
+    rr_cta: "Administrar mi membresía →",
+    rr_date: "Fecha de renovación",
+    wr_subject: "Recibimos tu desistimiento — {ref}",
+    wr_title: "Recibimos tu solicitud de desistimiento",
+    wr_p: "Hola {name}, este correo confirma que recibimos tu declaración de desistimiento del contrato con estos datos:",
+    wr_name: "Nombre",
+    wr_email: "Correo",
+    wr_product: "Producto o plan",
+    wr_order: "Pedido",
+    wr_when: "Recibido el",
+    wr_ref: "Folio",
+    wr_next: "Te devolvemos lo que pagaste, con el mismo medio de pago, a más tardar 14 días después de hoy. Si tu membresía seguía activa, se cancela.",
+    wr_foot: "Guarda este correo: es tu comprobante. ¿Dudas? Responde a este correo.",
     your_membership: "tu membresía", default_name: "Guerrera", default_product: "Producto Yayika",
   },
   en: {
@@ -178,6 +199,23 @@ const E: Record<Lang, Record<string, string>> = {
     pr_title: "Payment recovered!",
     pr_p: "Hi {name}, we received your payment and your membership is still <strong>active</strong>. Everything is in order.",
     pr_cta: "Back to my portal →",
+    rr_subject: "Your {plan} membership renews on {date}",
+    rr_title: "Renewal notice",
+    rr_p: "Hi {name}, your <strong>{plan}</strong> membership will renew automatically on <strong>{date}</strong> for <strong>{amount}</strong>. If you want to keep it, you don't need to do anything.",
+    rr_cancel: "If you don't want to renew, you can cancel before that date from your portal in one click.",
+    rr_cta: "Manage my membership →",
+    rr_date: "Renewal date",
+    wr_subject: "We received your withdrawal — {ref}",
+    wr_title: "We received your withdrawal request",
+    wr_p: "Hi {name}, this email confirms that we received your statement of withdrawal from the contract with these details:",
+    wr_name: "Name",
+    wr_email: "Email",
+    wr_product: "Product or plan",
+    wr_order: "Order",
+    wr_when: "Received on",
+    wr_ref: "Reference",
+    wr_next: "We will refund what you paid, using the same payment method, no later than 14 days from today. If your membership was still active, it will be cancelled.",
+    wr_foot: "Keep this email as your receipt. Questions? Just reply to this email.",
     your_membership: "your membership", default_name: "Warrior", default_product: "Yayika product",
   },
   pt: {
@@ -226,6 +264,23 @@ const E: Record<Lang, Record<string, string>> = {
     pr_title: "Pagamento recuperado!",
     pr_p: "Olá {name}, recebemos seu pagamento e sua assinatura continua <strong>ativa</strong>. Está tudo certo.",
     pr_cta: "Voltar ao meu portal →",
+    rr_subject: "Sua assinatura {plan} será renovada em {date}",
+    rr_title: "Aviso de renovação",
+    rr_p: "Olá {name}, sua assinatura <strong>{plan}</strong> será renovada automaticamente em <strong>{date}</strong> por <strong>{amount}</strong>. Se quiser continuar, não precisa fazer nada.",
+    rr_cancel: "Se não quiser renovar, você pode cancelar antes dessa data no seu portal, com um clique.",
+    rr_cta: "Gerenciar minha assinatura →",
+    rr_date: "Data de renovação",
+    wr_subject: "Recebemos seu arrependimento — {ref}",
+    wr_title: "Recebemos seu pedido de arrependimento",
+    wr_p: "Olá {name}, este e-mail confirma que recebemos sua declaração de arrependimento do contrato com estes dados:",
+    wr_name: "Nome",
+    wr_email: "E-mail",
+    wr_product: "Produto ou plano",
+    wr_order: "Pedido",
+    wr_when: "Recebido em",
+    wr_ref: "Protocolo",
+    wr_next: "Vamos devolver o que você pagou, pelo mesmo meio de pagamento, em até 14 dias a partir de hoje. Se sua assinatura ainda estava ativa, ela será cancelada.",
+    wr_foot: "Guarde este e-mail: é o seu comprovante. Dúvidas? Responda a este e-mail.",
     your_membership: "sua assinatura", default_name: "Guerreira", default_product: "Produto Yayika",
   },
   fr: {
@@ -274,6 +329,23 @@ const E: Record<Lang, Record<string, string>> = {
     pr_title: "Paiement récupéré !",
     pr_p: "Bonjour {name}, nous avons reçu ton paiement et ton abonnement reste <strong>actif</strong>. Tout est en ordre.",
     pr_cta: "Retour à mon portail →",
+    rr_subject: "Ton abonnement {plan} se renouvelle le {date}",
+    rr_title: "Avis de renouvellement",
+    rr_p: "Bonjour {name}, ton abonnement <strong>{plan}</strong> sera renouvelé automatiquement le <strong>{date}</strong> pour <strong>{amount}</strong>. Si tu veux continuer, tu n'as rien à faire.",
+    rr_cancel: "Si tu ne veux pas renouveler, tu peux résilier avant cette date depuis ton portail, en un clic.",
+    rr_cta: "Gérer mon abonnement →",
+    rr_date: "Date de renouvellement",
+    wr_subject: "Nous avons reçu ta rétractation — {ref}",
+    wr_title: "Nous avons reçu ta demande de rétractation",
+    wr_p: "Bonjour {name}, cet e-mail confirme que nous avons reçu ta déclaration de rétractation du contrat avec ces informations :",
+    wr_name: "Nom",
+    wr_email: "E-mail",
+    wr_product: "Produit ou abonnement",
+    wr_order: "Commande",
+    wr_when: "Reçue le",
+    wr_ref: "Référence",
+    wr_next: "Nous te remboursons ce que tu as payé, avec le même moyen de paiement, au plus tard 14 jours après aujourd'hui. Si ton abonnement était encore actif, il est résilié.",
+    wr_foot: "Garde cet e-mail : c'est ton justificatif. Des questions ? Réponds à cet e-mail.",
     your_membership: "ton abonnement", default_name: "Guerrière", default_product: "Produit Yayika",
   },
   de: {
@@ -322,6 +394,23 @@ const E: Record<Lang, Record<string, string>> = {
     pr_title: "Zahlung erhalten!",
     pr_p: "Hallo {name}, wir haben deine Zahlung erhalten und deine Mitgliedschaft bleibt <strong>aktiv</strong>. Alles ist in Ordnung.",
     pr_cta: "Zurück zu meinem Portal →",
+    rr_subject: "Deine {plan}-Mitgliedschaft verlängert sich am {date}",
+    rr_title: "Hinweis zur Verlängerung",
+    rr_p: "Hallo {name}, deine <strong>{plan}</strong>-Mitgliedschaft verlängert sich automatisch am <strong>{date}</strong> für <strong>{amount}</strong>. Wenn du sie behalten willst, musst du nichts tun.",
+    rr_cancel: "Wenn du nicht verlängern willst, kannst du vor diesem Datum in deinem Portal mit einem Klick kündigen.",
+    rr_cta: "Mitgliedschaft verwalten →",
+    rr_date: "Verlängerungsdatum",
+    wr_subject: "Wir haben deinen Widerruf erhalten — {ref}",
+    wr_title: "Wir haben deinen Widerruf erhalten",
+    wr_p: "Hallo {name}, diese E-Mail bestätigt, dass wir deine Widerrufserklärung zum Vertrag mit diesen Angaben erhalten haben:",
+    wr_name: "Name",
+    wr_email: "E-Mail",
+    wr_product: "Produkt oder Tarif",
+    wr_order: "Bestellung",
+    wr_when: "Eingegangen am",
+    wr_ref: "Vorgangsnummer",
+    wr_next: "Wir erstatten dir den gezahlten Betrag über dasselbe Zahlungsmittel spätestens 14 Tage ab heute. War deine Mitgliedschaft noch aktiv, wird sie beendet.",
+    wr_foot: "Bewahre diese E-Mail als Beleg auf. Fragen? Antworte einfach auf diese E-Mail.",
     your_membership: "deine Mitgliedschaft", default_name: "Kriegerin", default_product: "Yayika-Produkt",
   },
 };
@@ -476,6 +565,31 @@ function paymentRecoveredTemplate(lang: Lang, name: string): string {
   ].join("\n"));
 }
 
+function renewalReminderTemplate(lang: Lang, name: string, plan: string, dateText: string, amount: string): string {
+  return layout(lang, `${icon("#EDE8F9", "🔔")}
+${h2(tr(lang, "rr_title"))}
+${para(tr(lang, "rr_p", { name, plan, date: dateText, amount }))}
+${para(tr(lang, "rr_cancel"))}
+${cta(`${DOMAIN}/Portales/`, "#7C5CBF", tr(lang, "rr_cta"))}
+${foot(lang, tr(lang, "auto_foot"))}`);
+}
+
+function withdrawalReceiptTemplate(lang: Lang, name: string, email: string, product: string, order: string, received: string, ref: string): string {
+  return layout(lang, `${icon("#E0F7F4", "📄")}
+${h2(tr(lang, "wr_title"))}
+${para(tr(lang, "wr_p", { name }), false)}
+${rows("#F8F5FF", [
+    [tr(lang, "wr_ref"), escapeHtml(ref)],
+    [tr(lang, "wr_name"), escapeHtml(name)],
+    [tr(lang, "wr_email"), escapeHtml(email)],
+    [tr(lang, "wr_product"), escapeHtml(product)],
+    [tr(lang, "wr_order"), escapeHtml(order || "—")],
+    [tr(lang, "wr_when"), escapeHtml(received)],
+  ])}
+${para(tr(lang, "wr_next"), false)}
+${foot(lang, tr(lang, "wr_foot"))}`);
+}
+
 function supportTemplate(name: string, email: string, subjectText: string, message: string): string {
   return `
 <!DOCTYPE html>
@@ -524,7 +638,7 @@ serve(async (req) => {
     }
 
     const payload: EmailPayload = await req.json();
-    const { type, to, name: rawName, product, amount, plan, commission, referralName, method = "Banco", grace_period_days, next_retry, next_retry_at, subject: supportSubject, message: supportMessage, user_email, user_id, customSubject, customHtml, lang: payloadLang } = payload;
+    const { type, to, name: rawName, product, amount, plan, commission, referralName, method = "Banco", grace_period_days, next_retry, next_retry_at, subject: supportSubject, message: supportMessage, user_email, user_id, customSubject, customHtml, lang: payloadLang, renewal_date, ref, order, received_at } = payload;
 
     const authHeader = req.headers.get("Authorization");
     const bearer = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : "";
@@ -683,6 +797,22 @@ serve(async (req) => {
         subject = trPlain(lang, "pr_subject");
         html = paymentRecoveredTemplate(lang, name);
         break;
+
+      case "renewal_reminder": {
+        const planLabel = plan && plan !== "unknown" ? planName(plan) : E[lang].your_membership;
+        const dateText = (renewal_date && formatDate(lang, renewal_date)) || "—";
+        subject = trPlain(lang, "rr_subject", { plan: planLabel, date: dateText });
+        html = renewalReminderTemplate(lang, name, planLabel, dateText, amount || "—");
+        break;
+      }
+
+      case "withdrawal_receipt": {
+        const rd = new Date(received_at || Date.now());
+        const when = (Number.isFinite(rd.getTime()) ? rd : new Date()).toLocaleString(LOCALES[lang], { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }) + " UTC";
+        subject = trPlain(lang, "wr_subject", { ref: ref || "—" });
+        html = withdrawalReceiptTemplate(lang, name, recipient, product || E[lang].default_product, order || "", when, ref || "—");
+        break;
+      }
 
       case "support": {
         const esc = (c: string) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c] as string);
