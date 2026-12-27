@@ -1051,7 +1051,7 @@ async function doForgotPassword() {
   successEl.style.display = 'none';
 
   if (!email) {
-    errEl.textContent = 'Ingresa tu correo electrónico.';
+    errEl.textContent = t('forgot_enter_email');
     errEl.style.display = 'block';
     return;
   }
@@ -1063,12 +1063,12 @@ async function doForgotPassword() {
 
     if (error) throw error;
 
-    successEl.textContent = 'Te enviamos un correo con el enlace para restablecer tu contraseña. Revisa tu bandeja de entrada.';
+    successEl.textContent = t('forgot_sent');
     successEl.style.display = 'block';
     document.getElementById('forgotEmail').value = '';
   } catch (error) {
-    let msg = 'Error al enviar el correo.';
-    if (error.message?.includes('not found')) msg = 'No encontramos una cuenta con este correo.';
+    let msg = t('forgot_send_error');
+    if (error.message?.includes('not found')) msg = t('forgot_error');
     errEl.textContent = msg;
     errEl.style.display = 'block';
   }
@@ -1107,7 +1107,7 @@ async function doLogin() {
   successEl.style.display = 'none';
   
   if (!email || !pass) {
-    errEl.textContent = 'Ingresa tu correo y contraseña.';
+    errEl.textContent = t('auth_enter_email_pass');
     errEl.style.display = 'block';
     return;
   }
@@ -1121,7 +1121,7 @@ async function doLogin() {
   // Rate limiting check
   if (!YayikaSecurity.rateLimit.check('login')) {
     const remaining = YayikaSecurity.rateLimit.remaining('login');
-    errEl.textContent = `Demasiados intentos. Espera un momento. (${remaining} restantes)`;
+    errEl.textContent = t('auth_too_many').replace('{n}', remaining);
     errEl.style.display = 'block';
     YayikaSecurity.audit.log('login_rate_limited', { email });
     return;
@@ -1131,7 +1131,7 @@ async function doLogin() {
   if (YayikaSecurity.bruteForce.isLocked(email)) {
     const lockTime = YayikaSecurity.bruteForce.getRemainingLockoutTime(email);
     const minutes = Math.ceil(lockTime / 60000);
-    errEl.textContent = `Cuenta bloqueada temporalmente. Intenta en ${minutes} minutos.`;
+    errEl.textContent = t('auth_locked_minutes').replace('{n}', minutes);
     errEl.style.display = 'block';
     YayikaSecurity.audit.log('login_locked', { email });
     return;
@@ -1139,7 +1139,7 @@ async function doLogin() {
   
   const btn = document.querySelector('.btn-login');
   btn.disabled = true;
-  btn.textContent = 'Entrando...';
+  btn.textContent = t('auth_logging_in');
   
   try {
     // Sanitize email
@@ -1152,13 +1152,13 @@ async function doLogin() {
       YayikaSecurity.bruteForce.record(email);
       YayikaSecurity.audit.log('login_failed', { email: cleanEmail, error: error.message });
       
-      let msg = 'Error al iniciar sesión.';
-      if (error.message?.includes('Invalid login')) msg = 'Correo o contraseña incorrectos.';
-      if (error.message?.includes('Email not confirmed')) msg = 'Confirma tu correo electrónico primero.';
+      let msg = t('auth_login_error');
+      if (error.message?.includes('Invalid login')) msg = t('auth_invalid_credentials');
+      if (error.message?.includes('Email not confirmed')) msg = t('auth_email_not_confirmed');
       
       const attempts = YayikaSecurity.bruteForce.isLocked(email) 
-        ? ' Cuenta bloqueada temporalmente.' 
-        : ` Intentos restantes: ${5 - (JSON.parse(localStorage.getItem('yayika_brute_' + email) || '{}').count || 0)}`;
+        ? ' ' + t('auth_locked') + '.'
+        : ' ' + t('auth_attempts_left').replace('{n}', 5 - (JSON.parse(localStorage.getItem('yayika_brute_' + email) || '{}').count || 0));
       
       errEl.textContent = msg + attempts;
       errEl.style.display = 'block';
@@ -1188,8 +1188,8 @@ async function doLogin() {
     successEl.style.display = 'block';
     successEl.innerHTML = `
       <span style="font-size:14px;">✅</span>
-      <p style="font-size:14px;">¡Bienvenida, ${firstName}!</p>
-      <p style="font-size:13px; opacity:0.8; margin-top:4px;">Cargando tu portal...</p>
+      <p style="font-size:14px;">${t('auth_welcome')}, ${YayikaSecurity.sanitize.input(firstName)}!</p>
+      <p style="font-size:13px; opacity:0.8; margin-top:4px;">${t('auth_loading_portal')}</p>
     `;
     
     track('Login', { method: 'email' });
@@ -1211,7 +1211,7 @@ async function doLogin() {
     }, 800);
     
   } catch (error) {
-    errEl.textContent = 'Error de conexión. Intenta de nuevo.';
+    errEl.textContent = t('auth_conn_error');
     errEl.style.display = 'block';
     YayikaSecurity.audit.log('login_error', { email, error: error.message });
   } finally {
@@ -1746,7 +1746,7 @@ function goCheckinStep(step) {
 async function submitCheckin() {
   try {
     const xp = await saveDailyMood(checkinEnergy, checkinMood + ' ' + t(checkinMoodText), null, t(checkinIntention));
-    document.getElementById('checkinReward').textContent = '+' + xp + ' XP ganados';
+    document.getElementById('checkinReward').textContent = '+' + xp + ' ' + t('dash_checkin_reward');
     showCelebration('checkin');
     goCheckinStep(4);
 
@@ -1758,7 +1758,7 @@ async function submitCheckin() {
       document.getElementById('xpFill').style.width = (xp / 10) + '%';
       document.getElementById('xpVal').textContent = xp + ' / 1000 XP';
       const level = Math.floor(xp / 100) + 1;
-      document.getElementById('xpLevel').textContent = '⭐ Nivel ' + level;
+      document.getElementById('xpLevel').textContent = t('dash_level_n').replace('{n}', level);
       checkStreakMilestone(progress.streak_days || 0);
     }
   } catch (e) {
@@ -2046,7 +2046,7 @@ window.addEventListener('load', async () => {
       try {
         const todayCheckin = await getTodayCheckin();
         if (!todayCheckin) {
-          const name = currentUser?.user_metadata?.full_name?.split(' ')[0] || 'Guerrera';
+          const name = currentUser?.user_metadata?.full_name?.split(' ')[0] || t('auth_default_name');
           document.getElementById('checkinName').textContent = name;
           document.getElementById('checkinModal').style.display = 'flex';
         } else {
