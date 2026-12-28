@@ -1864,6 +1864,8 @@ async function _myDataCall(fn) {
 
 async function exportMyData(btn) {
   btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = t('mydata_export_preparing');
   try {
     const res = await _myDataCall('data-export');
     if (!res.ok && res.status !== 207) throw new Error('export_failed');
@@ -1877,6 +1879,7 @@ async function exportMyData(btn) {
     showToast(t('mydata_error'));
   } finally {
     btn.disabled = false;
+    btn.textContent = label;
   }
 }
 

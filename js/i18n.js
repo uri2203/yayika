@@ -151,6 +151,7 @@ const I18N = {
     retention_already_checked_in: 'Ya hiciste check-in hoy. ¡Vuelve mañana!',
     retention_transform_need_month: 'Necesitas al menos 1 mes de uso para ver tu transformación.',
     common_error_retry: 'Error. Intenta de nuevo.',
+    mydata_export_preparing: 'Preparando tu archivo… puede tardar un poco',
     retention_now: 'Ahora',
     retention_in_30_days: 'En 30 días',
     retention_level_word: 'Nivel',
@@ -1503,6 +1504,7 @@ const I18N = {
     retention_already_checked_in: 'You already checked in today. Come back tomorrow!',
     retention_transform_need_month: 'You need at least 1 month of use to see your transformation.',
     common_error_retry: 'Error. Try again.',
+    mydata_export_preparing: 'Preparing your file… this can take a moment',
     retention_now: 'Now',
     retention_in_30_days: 'In 30 days',
     retention_level_word: 'Level',
@@ -4017,6 +4019,7 @@ const I18N = {
     retention_already_checked_in: 'Você já fez check-in hoje. Volte amanhã!',
     retention_transform_need_month: 'Você precisa de pelo menos 1 mês de uso para ver sua transformação.',
     common_error_retry: 'Erro. Tente novamente.',
+    mydata_export_preparing: 'Preparando seu arquivo… pode levar um pouco',
     retention_now: 'Agora',
     retention_in_30_days: 'Em 30 dias',
     retention_level_word: 'Nível',
@@ -5357,6 +5360,7 @@ const I18N = {
     retention_already_checked_in: 'Vous avez déjà fait votre check-in aujourd’hui. Revenez demain !',
     retention_transform_need_month: 'Vous avez besoin d’au moins 1 mois d’utilisation pour voir votre transformation.',
     common_error_retry: 'Erreur. Réessayez.',
+    mydata_export_preparing: 'Préparation de ton fichier… cela peut prendre un moment',
     retention_now: 'Maintenant',
     retention_in_30_days: 'Dans 30 jours',
     retention_level_word: 'Niveau',
@@ -6697,6 +6701,7 @@ const I18N = {
     retention_already_checked_in: 'Du hast heute schon eingecheckt. Komm morgen wieder!',
     retention_transform_need_month: 'Du brauchst mindestens 1 Monat Nutzung, um deine Transformation zu sehen.',
     common_error_retry: 'Fehler. Versuche es erneut.',
+    mydata_export_preparing: 'Deine Datei wird vorbereitet… das kann einen Moment dauern',
     retention_now: 'Jetzt',
     retention_in_30_days: 'In 30 Tagen',
     retention_level_word: 'Level',
@@ -6923,5 +6928,6 @@ function updatePrices() {
   if (supported.indexOf(saved) === -1) saved = 'es';
   setLanguage(saved);
 })();
+
 
 
