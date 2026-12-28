@@ -6757,6 +6757,11 @@ function setLanguage(lang) {
     el.classList.toggle('active', el.dataset.lang === lang);
   });
 }
+// Paginas que cargan i18n.js en <head> (como el blog): el contenido aun no
+// existe al cargar, asi que se vuelve a traducir cuando termina de cargar.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () { setLanguage(currentLang); });
+}
 
 function applyTranslations() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -6917,12 +6922,6 @@ function updatePrices() {
     : (localStorage.getItem('yayika_lang') || (navigator.language || '').split('-')[0] || 'es');
   if (supported.indexOf(saved) === -1) saved = 'es';
   setLanguage(saved);
-  // Paginas que cargan i18n.js en <head> (como el blog): el contenido aun no
-  // existe aqui, asi que se vuelve a traducir cuando termina de cargar.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setLanguage(currentLang); });
-  }
 })();
 
-
-
+
