@@ -1374,9 +1374,12 @@ async function loadDashboard() {
   document.getElementById('navName').textContent = name.split(' ')[0];
   document.getElementById('dgName').textContent = name.split(' ')[0];
   updateDate();
+  updatePhaseBadge();
 
   try {
-    const progress = await getProgress();
+    // Una usuaria nueva todavía no tiene fila de progreso: se muestra nivel 1 con 0 XP,
+    // no los números de ejemplo del HTML (nivel 7, 680 XP).
+    const progress = (await getProgress()) || { xp_total: 0, streak_days: 0 };
     if (progress) {
       xp = progress.xp_total || 0;
       const level = Math.floor(xp / 100) + 1;
@@ -1765,6 +1768,30 @@ function closeCheckin() {
   document.getElementById('checkinModal').style.display = 'none';
   // Show today's summary in greeting
   loadTodaySummary();
+}
+
+// Fase del ciclo en el saludo: se calcula con los registros de la usuaria.
+// Sin registros dice que registre su ciclo, en vez de mostrar una fase de ejemplo.
+async function updatePhaseBadge() {
+  const box = document.querySelector('.dg-phase');
+  if (!box || !currentUser || !supabase?.from) return;
+  let key = 'dash_phase_unknown', icon = '🌙';
+  try {
+    const { data: logs } = await supabase.from('yayika_cycle_log').select('id').eq('user_id', currentUser.id).limit(1);
+    if (logs && logs.length) {
+      const { data: day, error } = await supabase.rpc('yayika_get_cycle_day', { p_user_id: currentUser.id });
+      const d = Number(day);
+      if (!error && d > 0) {
+        if (d <= 5) { key = 'dash_phase_menstrual'; icon = '🌑'; }
+        else if (d <= 13) { key = 'dash_phase_folicular'; icon = '🌒'; }
+        else if (d <= 16) { key = 'dash_phase_ovulatoria'; icon = '🌕'; }
+        else { key = 'dash_phase_lutea'; icon = '🌘'; }
+      }
+    }
+  } catch (e) { /* sin datos: se queda en "registra tu ciclo" */ }
+  box.innerHTML = key === 'dash_phase_unknown'
+    ? icon + ' <span data-i18n="' + key + '">' + t(key) + '</span>'
+    : icon + ' <span data-i18n="dash_phase">' + t('dash_phase') + '</span> <span data-i18n="' + key + '">' + t(key) + '</span>';
 }
 
 async function loadTodaySummary() {

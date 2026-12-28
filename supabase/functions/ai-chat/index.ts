@@ -147,17 +147,6 @@ serve(async (req: Request) => {
     const groqKey = Deno.env.get("GROQ_API_KEY");
     const openaiKey = Deno.env.get("OPENAI_API_KEY");
     
-    const apiKey = groqKey || openaiKey;
-    if (!apiKey) {
-      return new Response(JSON.stringify({ 
-        error: "No LLM API key configured. Set GROQ_API_KEY or OPENAI_API_KEY in Supabase Edge Function secrets.",
-        hint: "Run: supabase secrets set GROQ_API_KEY=gsk_your_key_here"
-      }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
     const { messages, lang } = await req.json();
 
     if (!Array.isArray(messages)) {
@@ -233,6 +222,7 @@ Safety rules: You are not a doctor, psychologist or financial adviser. Never dia
     }
 
     if (!response) {
+      if (!providers.length) console.error("ai-chat: no hay GROQ_API_KEY ni OPENAI_API_KEY configuradas");
       return assistantReply(LAURA_UNAVAILABLE[langKey] || LAURA_UNAVAILABLE.es, { yayika_fallback: true, error: "llm_unavailable" });
     }
 
