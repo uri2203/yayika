@@ -588,7 +588,7 @@ async function getSubscription() {
     .in('status', ['active', 'trialing'])
     .order('created_at', { ascending: false })
     .limit(1)
-    .single();
+    .maybeSingle(); // sin membresia no es error (antes daba 406 en cada carga)
   if (error && error.code !== 'PGRST116') throw error;
   if (data?.current_period_end) {
     const periodEnd = new Date(data.current_period_end).getTime();

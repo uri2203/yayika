@@ -1196,21 +1196,9 @@ async function doLogin() {
     
     track('Login', { method: 'email' });
     
-    setTimeout(async () => {
-      try {
-        const resp = await fetch('api/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId: currentUser.id })
-        });
-        if (resp.ok) {
-          const setCookie = resp.headers.get('set-cookie');
-          if (setCookie) document.cookie = setCookie;
-        }
-      } catch(e) {}
-      
-      loadDashboard();
-    }, 800);
+    // (Se quito un POST a api/login: el sitio es estatico en GitHub Pages, no
+    // hay ese servidor, y cada entrada dejaba un error 405/501.)
+    setTimeout(() => { loadDashboard(); }, 800);
     
   } catch (error) {
     errEl.textContent = t('auth_conn_error');

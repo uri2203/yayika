@@ -22,7 +22,7 @@ const GrowthCoach = {
         .from('yayika_affiliates')
         .select('id, user_id, referral_code, level, active_referrals, total_earnings')
         .eq('user_id', currentUser.id)
-        .single();
+        .maybeSingle(); // no ser afiliada no es error (antes daba 406)
 
       if (!affiliate) {
         this._renderJoinCTA();
@@ -62,7 +62,7 @@ const GrowthCoach = {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}`,
         },
         body: JSON.stringify({
           user_id: currentUser.id,

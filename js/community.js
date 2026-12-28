@@ -52,7 +52,7 @@ const Community = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-community`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'getCategories', user_id: currentUser.id })
       });
 
@@ -79,7 +79,7 @@ const Community = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-community`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({
           action: 'getFeed',
           user_id: currentUser.id,
@@ -120,7 +120,7 @@ const Community = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-community`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({
           action: 'createPost',
           user_id: currentUser.id,
@@ -151,7 +151,7 @@ const Community = {
 
       await fetch(`${supabaseUrl}/functions/v1/ai-community`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({
           action: 'toggleReaction',
           user_id: currentUser.id,
@@ -190,7 +190,7 @@ const Community = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-community`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({
           action: 'addComment',
           user_id: currentUser.id,

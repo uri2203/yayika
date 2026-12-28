@@ -40,7 +40,7 @@ const ShareEarn = {
       // Load stats
       const statsRes = await fetch(`${supabaseUrl}/functions/v1/ai-share-earn`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'getStats', user_id: currentUser.id })
       });
       if (statsRes.ok) {
@@ -52,7 +52,7 @@ const ShareEarn = {
       // Load templates
       const tmplRes = await fetch(`${supabaseUrl}/functions/v1/ai-share-earn`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'getTemplates', user_id: currentUser.id })
       });
       if (tmplRes.ok) {
@@ -64,7 +64,7 @@ const ShareEarn = {
       // Load recent cards
       const cardsRes = await fetch(`${supabaseUrl}/functions/v1/ai-share-earn`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'getMyCards', user_id: currentUser.id })
       });
       if (cardsRes.ok) {
@@ -87,14 +87,14 @@ const ShareEarn = {
 
   _getFallbackTemplates() {
     return [
-      { template_key: 'first_checkin_share', card_type: 'achievement', title: { es: 'Mi primer check-in', en: 'My first check-in' }, icon: '🌟', color: '#B8943A', gradient: 'linear-gradient(135deg, #B8943A 0%, #D4AF37 50%, #F0D060 100%)' },
-      { template_key: 'streak_7_share', card_type: 'streak', title: { es: '7 días de racha', en: '7-day streak' }, icon: '🔥', color: '#C96B7A', gradient: 'linear-gradient(135deg, #C96B7A 0%, #E88A9E 50%, #FFB5C2 100%)' },
-      { template_key: 'streak_30_share', card_type: 'streak', title: { es: '30 días de racha', en: '30-day streak' }, icon: '💎', color: '#7B5EA7', gradient: 'linear-gradient(135deg, #7B5EA7 0%, #A78BDB 50%, #D4B8F5 100%)' },
-      { template_key: 'badge_earned_share', card_type: 'badge', title: { es: 'Badge desbloqueado', en: 'Badge unlocked' }, icon: '🏆', color: '#5ED4A0', gradient: 'linear-gradient(135deg, #1A9E8F 0%, #5ED4A0 50%, #A8F0D4 100%)' },
-      { template_key: 'referral_share', card_type: 'referral', title: { es: 'Invita a una amiga', en: 'Invite a friend' }, icon: '🌱', color: '#1A9E8F', gradient: 'linear-gradient(135deg, #1A9E8F 0%, #3BAF7A 50%, #5ED4A0 100%)' },
-      { template_key: 'cycle_master_share', card_type: 'milestone', title: { es: 'Maestra del ciclo', en: 'Cycle Master' }, icon: '🌙', color: '#E8A0B0', gradient: 'linear-gradient(135deg, #E8A0B0 0%, #F0C5D0 50%, #FFDDE5 100%)' },
-      { template_key: 'community_share', card_type: 'achievement', title: { es: 'Mi primer post', en: 'My first post' }, icon: '💜', color: '#C96B7A', gradient: 'linear-gradient(135deg, #C96B7A 0%, #7B5EA7 50%, #5ED4C5 100%)' },
-      { template_key: 'earnings_share', card_type: 'milestone', title: { es: 'Primera comisión', en: 'First commission' }, icon: '💰', color: '#B8943A', gradient: 'linear-gradient(135deg, #B8943A 0%, #5ED4A0 50%, #1A9E8F 100%)' }
+      { template_key: 'first_checkin_share', card_type: 'achievement', title: { es: 'Mi primer check-in', en: 'My first check-in', pt: 'Meu primeiro check-in', fr: 'Mon premier check-in', de: 'Mein erster Check-in' }, icon: '🌟', color: '#B8943A', gradient: 'linear-gradient(135deg, #B8943A 0%, #D4AF37 50%, #F0D060 100%)' },
+      { template_key: 'streak_7_share', card_type: 'streak', title: { es: '7 días de racha', en: '7-day streak', pt: '7 dias de sequência', fr: '7 jours de série', de: '7 Tage in Folge' }, icon: '🔥', color: '#C96B7A', gradient: 'linear-gradient(135deg, #C96B7A 0%, #E88A9E 50%, #FFB5C2 100%)' },
+      { template_key: 'streak_30_share', card_type: 'streak', title: { es: '30 días de racha', en: '30-day streak', pt: '30 dias de sequência', fr: '30 jours de série', de: '30 Tage in Folge' }, icon: '💎', color: '#7B5EA7', gradient: 'linear-gradient(135deg, #7B5EA7 0%, #A78BDB 50%, #D4B8F5 100%)' },
+      { template_key: 'badge_earned_share', card_type: 'badge', title: { es: 'Badge desbloqueado', en: 'Badge unlocked', pt: 'Badge desbloqueado', fr: 'Badge débloqué', de: 'Badge freigeschaltet' }, icon: '🏆', color: '#5ED4A0', gradient: 'linear-gradient(135deg, #1A9E8F 0%, #5ED4A0 50%, #A8F0D4 100%)' },
+      { template_key: 'referral_share', card_type: 'referral', title: { es: 'Invita a una amiga', en: 'Invite a friend', pt: 'Convide uma amiga', fr: 'Invite une amie', de: 'Lade eine Freundin ein' }, icon: '🌱', color: '#1A9E8F', gradient: 'linear-gradient(135deg, #1A9E8F 0%, #3BAF7A 50%, #5ED4A0 100%)' },
+      { template_key: 'cycle_master_share', card_type: 'milestone', title: { es: 'Maestra del ciclo', en: 'Cycle Master', pt: 'Mestra do ciclo', fr: 'Experte du cycle', de: 'Zyklus-Meisterin' }, icon: '🌙', color: '#E8A0B0', gradient: 'linear-gradient(135deg, #E8A0B0 0%, #F0C5D0 50%, #FFDDE5 100%)' },
+      { template_key: 'community_share', card_type: 'achievement', title: { es: 'Mi primer post', en: 'My first post', pt: 'Meu primeiro post', fr: 'Mon premier post', de: 'Mein erster Beitrag' }, icon: '💜', color: '#C96B7A', gradient: 'linear-gradient(135deg, #C96B7A 0%, #7B5EA7 50%, #5ED4C5 100%)' },
+      { template_key: 'earnings_share', card_type: 'milestone', title: { es: 'Primera comisión', en: 'First commission', pt: 'Primeira comissão', fr: 'Première commission', de: 'Erste Provision' }, icon: '💰', color: '#B8943A', gradient: 'linear-gradient(135deg, #B8943A 0%, #5ED4A0 50%, #1A9E8F 100%)' }
     ];
   },
 
@@ -234,7 +234,7 @@ const ShareEarn = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-share-earn`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({
           action: 'createFromTemplate',
           user_id: currentUser.id,
@@ -272,7 +272,7 @@ const ShareEarn = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-share-earn`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({
           action: 'createCard',
           user_id: currentUser.id,
@@ -391,7 +391,7 @@ const ShareEarn = {
       const supabaseKey = typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '';
       await fetch(`${supabaseUrl}/functions/v1/ai-share-earn`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'recordShare', user_id: currentUser.id, card_id: cardId, platform })
       });
     } catch (e) { /* ignore */ }
