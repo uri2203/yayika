@@ -6929,5 +6929,4 @@ function updatePrices() {
   setLanguage(saved);
 })();
 
-
-
+
