@@ -6,6 +6,19 @@
 const ShareEarn = {
   _data: null,
   _templates: null,
+  // Plantillas guardadas en la base solo con nombre en español: se traducen aquí.
+  _TMPL_I18N: {
+    'Logro desbloqueado': { en: 'Achievement unlocked', pt: 'Conquista desbloqueada', fr: 'Succès débloqué', de: 'Erfolg freigeschaltet' },
+    'Racha activa': { en: 'Active streak', pt: 'Sequência ativa', fr: 'Série active', de: 'Aktive Serie' },
+    'Nivel alcanzado': { en: 'Level reached', pt: 'Nível alcançado', fr: 'Niveau atteint', de: 'Level erreicht' },
+    'Reto completado': { en: 'Challenge completed', pt: 'Desafio concluído', fr: 'Défi terminé', de: 'Challenge geschafft' }
+  },
+  _tmplTitle(tmpl, lang) {
+    const es = tmpl.title?.es || tmpl.name || '';
+    const own = tmpl.title?.[lang];
+    if (lang !== 'es' && (!own || own === es) && this._TMPL_I18N[es]?.[lang]) return this._TMPL_I18N[es][lang];
+    return own || es;
+  },
   _initialized: false,
 
   // ============================================================
@@ -165,7 +178,7 @@ const ShareEarn = {
               display:flex;flex-direction:column;align-items:center;gap:6px;
             " onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
               <span style="font-size:28px">${tmpl.icon || '🌟'}</span>
-              <span style="font-size:11px;font-weight:600;color:var(--texto);line-height:1.2">${tmpl.title?.[lang] || tmpl.title?.es || ''}</span>
+              <span style="font-size:11px;font-weight:600;color:var(--texto);line-height:1.2">${ShareEarn._tmplTitle(tmpl, lang)}</span>
             </button>
           `).join('')}
         </div>
