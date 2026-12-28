@@ -265,7 +265,7 @@ function renderTransformMirror(history) {
           </div>
           <div style="text-align: center;">
             <div style="font-size: 24px; font-weight: 700; color: #F472B6;">${latest.level_at_month || 1}</div>
-            <div style="font-size: 12px; color: #666;">Nivel</div>
+            <div style="font-size: 12px; color: #666;">${rt('retention_level_word')}</div>
           </div>
         </div>
         ${latest.comparison && latest.comparison.xp_delta ? `
@@ -278,7 +278,7 @@ function renderTransformMirror(history) {
             color: #10B981;
             font-weight: 500;
           ">
-            +${latest.comparison.xp_delta} XP · +${latest.comparison.badges_delta || 0} badges · +${latest.comparison.level_delta || 0} nivel
+            +${latest.comparison.xp_delta} XP · +${latest.comparison.badges_delta || 0} badges · +${latest.comparison.level_delta || 0} ${rt('retention_level_word').toLowerCase()}
           </div>
         ` : ''}
       </div>
@@ -376,9 +376,9 @@ function renderFutureSelf(projection) {
           padding: 14px;
           text-align: center;
         ">
-          <div style="font-size: 11px; color: #999; text-transform: uppercase; margin-bottom: 8px;">Ahora</div>
+          <div style="font-size: 11px; color: #999; text-transform: uppercase; margin-bottom: 8px;">${rt('retention_now')}</div>
           <div style="font-size: 20px; font-weight: 700; color: #4E3470;">${current.level}</div>
-          <div style="font-size: 12px; color: #666;">Nivel</div>
+          <div style="font-size: 12px; color: #666;">${rt('retention_level_word')}</div>
           <div style="font-size: 14px; font-weight: 600; color: #D4A843; margin-top: 8px;">${current.badges} badges</div>
         </div>
         
@@ -389,9 +389,9 @@ function renderFutureSelf(projection) {
           padding: 14px;
           text-align: center;
         ">
-          <div style="font-size: 11px; color: #065F46; text-transform: uppercase; margin-bottom: 8px;">En 30 días</div>
+          <div style="font-size: 11px; color: #065F46; text-transform: uppercase; margin-bottom: 8px;">${rt('retention_in_30_days')}</div>
           <div style="font-size: 20px; font-weight: 700; color: #065F46;">${future.level || current.level}</div>
-          <div style="font-size: 12px; color: #065F46;">Nivel</div>
+          <div style="font-size: 12px; color: #065F46;">${rt('retention_level_word')}</div>
           <div style="font-size: 14px; font-weight: 600; color: #059669; margin-top: 8px;">${future.badges || current.badges} badges</div>
         </div>
       </div>
@@ -408,7 +408,7 @@ function renderFutureSelf(projection) {
           ${rt('retention_future_if_cancel')}
         </div>
         <div style="font-size: 13px; color: #991B1B; margin-top: 4px;">
-          ${cancel.message || 'Perderías tu progreso.'}
+          ${rt('retention_cancel_lose').replace('{days}', String(cancel.streak_lost ?? current.streak ?? 0))}
         </div>
       </div>
     </div>

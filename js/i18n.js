@@ -151,6 +151,11 @@ const I18N = {
     retention_already_checked_in: 'Ya hiciste check-in hoy. ¡Vuelve mañana!',
     retention_transform_need_month: 'Necesitas al menos 1 mes de uso para ver tu transformación.',
     common_error_retry: 'Error. Intenta de nuevo.',
+    retention_now: 'Ahora',
+    retention_in_30_days: 'En 30 días',
+    retention_level_word: 'Nivel',
+    retention_cancel_lose: 'Perderías {days} días de racha y no podrías desbloquear nuevos badges.',
+    cycle_phase_days_left: 'Días {from}–{to} · Quedan {n} días en esta fase',
     auth_enter_email_pass: 'Ingresa tu correo y contraseña.',
     auth_conn_error: 'Error de conexión. Intenta de nuevo.',
     auth_login_error: 'Error al iniciar sesión.',
@@ -1498,6 +1503,11 @@ const I18N = {
     retention_already_checked_in: 'You already checked in today. Come back tomorrow!',
     retention_transform_need_month: 'You need at least 1 month of use to see your transformation.',
     common_error_retry: 'Error. Try again.',
+    retention_now: 'Now',
+    retention_in_30_days: 'In 30 days',
+    retention_level_word: 'Level',
+    retention_cancel_lose: 'You\'d lose your {days}-day streak and couldn\'t unlock new badges.',
+    cycle_phase_days_left: 'Days {from}–{to} · {n} days left in this phase',
     auth_enter_email_pass: 'Enter your email and password.',
     auth_conn_error: 'Connection error. Please try again.',
     auth_login_error: 'Could not sign in.',
@@ -4007,6 +4017,11 @@ const I18N = {
     retention_already_checked_in: 'Você já fez check-in hoje. Volte amanhã!',
     retention_transform_need_month: 'Você precisa de pelo menos 1 mês de uso para ver sua transformação.',
     common_error_retry: 'Erro. Tente novamente.',
+    retention_now: 'Agora',
+    retention_in_30_days: 'Em 30 dias',
+    retention_level_word: 'Nível',
+    retention_cancel_lose: 'Você perderia {days} dias de sequência e não poderia desbloquear novos badges.',
+    cycle_phase_days_left: 'Dias {from}–{to} · Faltam {n} dias nesta fase',
     auth_enter_email_pass: 'Digite seu e-mail e senha.',
     auth_conn_error: 'Erro de conexão. Tente novamente.',
     auth_login_error: 'Não foi possível entrar.',
@@ -5342,6 +5357,11 @@ const I18N = {
     retention_already_checked_in: 'Vous avez déjà fait votre check-in aujourd’hui. Revenez demain !',
     retention_transform_need_month: 'Vous avez besoin d’au moins 1 mois d’utilisation pour voir votre transformation.',
     common_error_retry: 'Erreur. Réessayez.',
+    retention_now: 'Maintenant',
+    retention_in_30_days: 'Dans 30 jours',
+    retention_level_word: 'Niveau',
+    retention_cancel_lose: 'Tu perdrais ta série de {days} jours et tu ne pourrais plus débloquer de badges.',
+    cycle_phase_days_left: 'Jours {from}–{to} · Encore {n} jours dans cette phase',
     auth_enter_email_pass: 'Saisis ton e-mail et ton mot de passe.',
     auth_conn_error: 'Erreur de connexion. Réessaie.',
     auth_login_error: 'Impossible de se connecter.',
@@ -6677,6 +6697,11 @@ const I18N = {
     retention_already_checked_in: 'Du hast heute schon eingecheckt. Komm morgen wieder!',
     retention_transform_need_month: 'Du brauchst mindestens 1 Monat Nutzung, um deine Transformation zu sehen.',
     common_error_retry: 'Fehler. Versuche es erneut.',
+    retention_now: 'Jetzt',
+    retention_in_30_days: 'In 30 Tagen',
+    retention_level_word: 'Level',
+    retention_cancel_lose: 'Du würdest deine Serie von {days} Tagen verlieren und keine neuen Badges mehr freischalten.',
+    cycle_phase_days_left: 'Tage {from}–{to} · Noch {n} Tage in dieser Phase',
     auth_enter_email_pass: 'Gib deine E-Mail-Adresse und dein Passwort ein.',
     auth_conn_error: 'Verbindungsfehler. Bitte versuch es erneut.',
     auth_login_error: 'Anmeldung fehlgeschlagen.',
@@ -6899,4 +6924,5 @@ function updatePrices() {
   }
 })();
 
-
+
+

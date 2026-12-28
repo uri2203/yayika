@@ -2079,9 +2079,8 @@ async function initCycleWidget() {
       
       const progressInfo = CycleTracker.getPhaseProgress(cycleDay);
       if (progressInfo) {
-        const daysRemLabel = { es: 'días en esta fase', en: 'days left in this phase', pt: 'dias nesta fase', fr: 'joursrestants dans cette phase', de: 'Tage in dieser Phase' }[lang] || 'días en esta fase';
-        document.getElementById('cyclePhaseDesc').textContent = 
-          `Días ${phaseInfo.days[0]}–${phaseInfo.days[1]} · Quedan ${progressInfo.daysRemaining} ${daysRemLabel}`;
+        document.getElementById('cyclePhaseDesc').textContent = t('cycle_phase_days_left')
+          .replace('{from}', phaseInfo.days[0]).replace('{to}', phaseInfo.days[1]).replace('{n}', progressInfo.daysRemaining);
       }
       
       const dayLabel = { es: 'Día', en: 'Day', pt: 'Dia', fr: 'Jour', de: 'Tag' }[lang] || 'Día';

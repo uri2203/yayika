@@ -117,6 +117,8 @@ async function getProjection(supabase: any, userId: string) {
       xp: currentXp,
       badges: currentBadges,
       streak: 0,
+      // El sitio y la app arman el texto en el idioma de la usuaria con este número.
+      streak_lost: progress?.streak_days || 0,
       message: `Perderías ${(progress?.streak_days || 0)} días de racha y no podrías desbloquear nuevos badges.`,
     },
     history_comparison: history || [],

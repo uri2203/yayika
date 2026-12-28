@@ -165,6 +165,24 @@ const CycleCoach = {
         follicular: '🌱 Your energy is rising. Perfect time to start, plan, and be creative. Ride this wave to launch what you\'ve been putting off.\n\n✅ Today\'s actions:\n1. Identify 1 project you want to start\n2. Plan your week with the most important tasks',
         ovulatory: '✨ You\'re at your peak energy and charisma! Your communication is shining. Ideal day to negotiate, present ideas, or have important conversations.\n\n✅ Today\'s actions:\n1. Have that conversation you\'ve been postponing\n2. Share an idea or proposal with someone',
         luteal: '🌙 Your energy gradually decreases. Time to organize, wrap up projects, and mind details. Your analytical brain is at its best.\n\n✅ Today\'s actions:\n1. Organize your workspace\n2. Review and close pending tasks'
+      },
+      pt: {
+        menstrual: '🩸 Você está na fase menstrual. Seu corpo está se renovando. Priorize o descanso, coma alimentos ricos em ferro e se permita ter pouca energia. Não é fraqueza — é sabedoria do corpo.\n\n✅ Ações de hoje:\n1. Tire 15 min para você, sem telas\n2. Escreva 3 coisas pelas quais é grata',
+        follicular: '🌱 Sua energia está subindo. É o momento perfeito para começar, planejar e criar. Aproveite essa onda para tirar do papel o que você vem adiando.\n\n✅ Ações de hoje:\n1. Escolha 1 projeto que quer começar\n2. Planeje sua semana com as tarefas mais importantes',
+        ovulatory: '✨ Você está no seu pico de energia e carisma! Sua comunicação está brilhante. Dia ideal para negociar, apresentar ideias ou ter conversas importantes.\n\n✅ Ações de hoje:\n1. Tenha aquela conversa que você vem adiando\n2. Compartilhe uma ideia ou proposta com alguém',
+        luteal: '🌙 Sua energia vai baixando aos poucos. Hora de organizar, fechar projetos e cuidar dos detalhes. Seu cérebro analítico está no auge.\n\n✅ Ações de hoje:\n1. Organize seu espaço de trabalho\n2. Revise e feche tarefas pendentes'
+      },
+      fr: {
+        menstrual: '🩸 Tu es en phase menstruelle. Ton corps se renouvelle. Privilégie le repos, mange des aliments riches en fer et accepte d\'avoir peu d\'énergie. Ce n\'est pas une faiblesse — c\'est la sagesse du corps.\n\n✅ Actions du jour :\n1. Prends 15 min pour toi, sans écran\n2. Écris 3 choses pour lesquelles tu es reconnaissante',
+        follicular: '🌱 Ton énergie monte. C\'est le moment idéal pour lancer, planifier et créer. Profite de cette vague pour démarrer ce que tu repousses.\n\n✅ Actions du jour :\n1. Choisis 1 projet que tu veux lancer\n2. Planifie ta semaine avec les tâches les plus importantes',
+        ovulatory: '✨ Tu es au sommet de ton énergie et de ton charisme ! Ta communication rayonne. Journée idéale pour négocier, présenter des idées ou avoir des conversations importantes.\n\n✅ Actions du jour :\n1. Aie cette conversation que tu repousses\n2. Partage une idée ou une proposition avec quelqu\'un',
+        luteal: '🌙 Ton énergie baisse peu à peu. C\'est le moment d\'organiser, de boucler tes projets et de soigner les détails. Ton cerveau analytique est au top.\n\n✅ Actions du jour :\n1. Range ton espace de travail\n2. Relis et termine les tâches en attente'
+      },
+      de: {
+        menstrual: '🩸 Du bist in deiner Menstruationsphase. Dein Körper erneuert sich. Ruh dich aus, iss eisenreiche Lebensmittel und erlaube dir wenig Energie. Das ist keine Schwäche — das ist Körperweisheit.\n\n✅ Heute:\n1. Nimm dir 15 Minuten ohne Bildschirm\n2. Schreib 3 Dinge auf, für die du dankbar bist',
+        follicular: '🌱 Deine Energie steigt. Der perfekte Moment, um anzufangen, zu planen und kreativ zu sein. Nutze die Welle für das, was du aufgeschoben hast.\n\n✅ Heute:\n1. Such dir 1 Projekt aus, das du starten willst\n2. Plan deine Woche mit den wichtigsten Aufgaben',
+        ovulatory: '✨ Du bist auf dem Höhepunkt deiner Energie und Ausstrahlung! Deine Kommunikation glänzt. Der ideale Tag zum Verhandeln, Ideen präsentieren oder für wichtige Gespräche.\n\n✅ Heute:\n1. Führ das Gespräch, das du aufschiebst\n2. Teile eine Idee oder einen Vorschlag mit jemandem',
+        luteal: '🌙 Deine Energie sinkt langsam. Zeit zum Organisieren, Projekte abschließen und auf Details achten. Dein analytisches Gehirn ist in Bestform.\n\n✅ Heute:\n1. Räum deinen Arbeitsplatz auf\n2. Geh offene Aufgaben durch und schließ sie ab'
       }
     };
     
