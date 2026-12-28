@@ -1740,8 +1740,8 @@ function goCheckinStep(step) {
 
 async function submitCheckin() {
   try {
-    const xp = await saveDailyMood(checkinEnergy, checkinMood + ' ' + t(checkinMoodText), null, t(checkinIntention));
-    document.getElementById('checkinReward').textContent = '+' + xp + ' ' + t('dash_checkin_reward');
+    const gained = await saveDailyMood(checkinEnergy, checkinMood + ' ' + t(checkinMoodText), null, t(checkinIntention));
+    document.getElementById('checkinReward').textContent = '+' + gained + ' ' + t('dash_checkin_reward');
     showCelebration('checkin');
     goCheckinStep(4);
 
