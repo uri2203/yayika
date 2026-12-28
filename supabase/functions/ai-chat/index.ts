@@ -59,6 +59,15 @@ async function grantedPurposes(userId: string): Promise<Set<string>> {
   }
 }
 
+// Lo que dice Laura cuando ningún proveedor de IA responde (clave vencida, caída).
+const LAURA_UNAVAILABLE: Record<string, string> = {
+  es: "Ahora mismo no puedo conectarme con mi asistente de inteligencia artificial. Intenta de nuevo en unos minutos. Mientras, en la sección de tu ciclo y en tus consejos del día tienes recomendaciones para hoy.",
+  en: "I can't connect to my AI assistant right now. Please try again in a few minutes. Meanwhile, your cycle section and today's tips have recommendations for you.",
+  pt: "Agora não consigo me conectar ao meu assistente de inteligência artificial. Tente de novo em alguns minutos. Enquanto isso, a seção do seu ciclo e as dicas do dia têm recomendações para hoje.",
+  fr: "Je n'arrive pas à me connecter à mon assistant d'intelligence artificielle pour le moment. Réessaie dans quelques minutes. En attendant, la section de ton cycle et tes conseils du jour ont des recommandations pour aujourd'hui.",
+  de: "Ich kann mich gerade nicht mit meinem KI-Assistenten verbinden. Versuch es in ein paar Minuten noch einmal. Bis dahin findest du in deinem Zyklusbereich und in deinen Tipps für heute Empfehlungen.",
+};
+
 function assistantReply(content: string, extra: Record<string, unknown> = {}): Response {
   return new Response(JSON.stringify({ choices: [{ message: { role: "assistant", content } }], ...extra }), {
     status: 200,
@@ -200,32 +209,31 @@ Safety rules: You are not a doctor, psychologist or financial adviser. Never dia
     };
     const llmMessages = [systemInstruction, ...validatedMessages];
 
-    // Use Groq if key available, else OpenAI
-    const isGroq = !!groqKey;
-    const baseUrl = isGroq ? "https://api.groq.com/openai" : "https://api.openai.com";
-    const model = isGroq ? "qwen/qwen3.8-27b" : "gpt-4o-mini";
+    // Se intenta con cada proveedor configurado (Groq y luego OpenAI). Si una
+    // clave vence o el proveedor falla, se usa el otro; si ninguno responde,
+    // Laura lo dice en el idioma de la usuaria en vez de dejar el chat en error.
+    const providers = [
+      groqKey ? { name: "Groq", url: "https://api.groq.com/openai", model: "qwen/qwen3.8-27b", key: groqKey } : null,
+      openaiKey ? { name: "OpenAI", url: "https://api.openai.com", model: "gpt-4o-mini", key: openaiKey } : null,
+    ].filter(Boolean) as { name: string; url: string; model: string; key: string }[];
 
-    const response = await fetch(`${baseUrl}/v1/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        messages: llmMessages,
-        max_tokens: 500,
-        temperature: 0.7,
-      }),
-    });
+    let response: Response | null = null;
+    for (const p of providers) {
+      try {
+        const r = await fetch(`${p.url}/v1/chat/completions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${p.key}` },
+          body: JSON.stringify({ model: p.model, messages: llmMessages, max_tokens: 500, temperature: 0.7 }),
+        });
+        if (r.ok) { response = r; break; }
+        console.error(`${p.name} error:`, r.status, (await r.text()).slice(0, 500));
+      } catch (e) {
+        console.error(`${p.name} error:`, (e as Error).message);
+      }
+    }
 
-    if (!response.ok) {
-      const err = await response.text();
-      console.error(`${isGroq ? 'Groq' : 'OpenAI'} error:`, err);
-      return new Response(JSON.stringify({ error: "LLM request failed", details: err }), {
-        status: 502,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    if (!response) {
+      return assistantReply(LAURA_UNAVAILABLE[langKey] || LAURA_UNAVAILABLE.es, { yayika_fallback: true, error: "llm_unavailable" });
     }
 
     const data = await response.json();
