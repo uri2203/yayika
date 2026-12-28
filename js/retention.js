@@ -288,6 +288,9 @@ function renderTransformMirror(history) {
 
 // --- Widget: Social Proof ---
 function renderSocialProof(socialProof) {
+  // Conteo real desde la base (social_proof.active_today). Si es 0 o no llega,
+  // no se muestra la fila: nunca enseñamos "0 mujeres activas" ni un número inventado.
+  const activeToday = Math.max(0, Math.floor(Number(socialProof && socialProof.active_today) || 0));
   return `
     <div class="retention-widget retention-social" style="
       background: white;
@@ -297,6 +300,7 @@ function renderSocialProof(socialProof) {
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     ">
       <div style="font-weight: 600; color: #1A1A2E; margin-bottom: 12px;">${rt('retention_social_title')}</div>
+      ${activeToday > 0 ? `
       <div style="
         display: flex;
         align-items: center;
@@ -314,9 +318,10 @@ function renderSocialProof(socialProof) {
           animation: pulse 2s infinite;
         "></div>
         <div style="font-size: 14px; color: #065F46;">
-          ${socialProof.active_today || 0} ${rt('retention_social_active').split('mujeres')[1] || 'mujeres activas ahora'}
+          ${rt('retention_social_active').replace('{count}', activeToday)}
         </div>
       </div>
+      ` : ''}
       <div style="font-size: 13px; color: #666;">
         ${rt('retention_social_rank').replace('{rank}', socialProof.my_rank || '—')}
       </div>
