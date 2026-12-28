@@ -145,7 +145,9 @@
           var changes = {};
           wrap.querySelectorAll('input[data-purpose]').forEach(function (i) { changes[i.getAttribute('data-purpose')] = i.checked; });
           set(changes).then(function (ok) {
-            if (!ok) { alert(tr('error')); return; }
+            // Si no se pudo guardar, se avisa y se cierra (no se queda la ventana
+            // abierta bloqueando a Laura o al registro): cuenta como 'no'.
+            if (!ok) { alert(tr('error')); close(false); return; }
             close(purposes.every(function (p) { return changes[p]; }));
           });
         }
