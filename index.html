@@ -175,9 +175,11 @@ function installApp(){
   }
 }
 </script><script>
-  // Init theme + i18n on load
-  setTheme(currentTheme);
-  applyTranslations();
+  // Init theme + i18n on load. theme.js va con defer y aplica el tema guardado
+  // al cargar; aqui solo se repite si ya esta disponible (antes esta llamada
+  // tronaba y apagaba el resto de este script, como el boton de instalar).
+  if (typeof setTheme === 'function' && typeof currentTheme !== 'undefined') setTheme(currentTheme);
+  if (typeof applyTranslations === 'function') applyTranslations(); // i18n.js (defer) traduce solo al cargar
   
   // Responsive: show/hide QR vs buttons
   function updateInstallUI() {
