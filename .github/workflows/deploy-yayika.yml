@@ -41,6 +41,7 @@ jobs:
             --exclude='./.github' \
             --exclude='./supabase' \
             --exclude='./qa' \
+            --exclude='./scripts' \
             --exclude='./.gitignore' \
             --exclude='*.md' \
             . | tar -xf - -C _site
@@ -51,6 +52,7 @@ jobs:
           test -f _site/sw.js
           test -f _site/js/app.js
           # Must NOT be there.
+          test ! -e _site/scripts
           test ! -e _site/supabase
           test ! -e _site/qa
           test ! -e _site/FIX_LOG.md

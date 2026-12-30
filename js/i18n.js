@@ -157,6 +157,34 @@ const I18N = {
     retention_already_checked_in: 'Ya hiciste check-in hoy. ¡Vuelve mañana!',
     retention_transform_need_month: 'Necesitas al menos 1 mes de uso para ver tu transformación.',
     common_error_retry: 'Error. Intenta de nuevo.',
+    dash_phase_menstrual: 'Menstrual — tiempo de descansar',
+    dash_phase_folicular: 'Folicular — tu energía va subiendo',
+    dash_phase_lutea: 'Lútea — baja el ritmo y cuídate',
+    dash_phase_unknown: 'Registra tu ciclo para ver en qué fase estás',
+    mydata_export_preparing: 'Preparando tu archivo… puede tardar un poco',
+    retention_now: 'Ahora',
+    retention_in_30_days: 'En 30 días',
+    retention_level_word: 'Nivel',
+    retention_cancel_lose: 'Perderías {days} días de racha y no podrías desbloquear nuevos badges.',
+    cycle_phase_days_left: 'Días {from}–{to} · Quedan {n} días en esta fase',
+    auth_enter_email_pass: 'Ingresa tu correo y contraseña.',
+    auth_conn_error: 'Error de conexión. Intenta de nuevo.',
+    auth_login_error: 'Error al iniciar sesión.',
+    auth_invalid_credentials: 'Correo o contraseña incorrectos.',
+    auth_email_not_confirmed: 'Confirma tu correo electrónico primero.',
+    auth_too_many: 'Demasiados intentos. Espera un momento. ({n} restantes)',
+    auth_locked_minutes: 'Cuenta bloqueada temporalmente. Intenta en {n} minutos.',
+    auth_attempts_left: 'Intentos restantes: {n}',
+    auth_loading_portal: 'Cargando tu portal...',
+    forgot_enter_email: 'Ingresa tu correo electrónico.',
+    forgot_sent: 'Te enviamos un correo con el enlace para restablecer tu contraseña. Revisa tu bandeja de entrada.',
+    forgot_send_error: 'Error al enviar el correo.',
+    dash_level_n: '⭐ Nivel {n}',
+    auth_default_name: 'Guerrera',
+    footer_desistir: 'Botón de arrepentimiento: desistir de una compra',
+    price_tax_note: 'Precio final con impuestos incluidos. Cancela cuando quieras.',
+    consent_panel_title: 'Mis permisos',
+    consent_panel_open: 'Ver y cambiar mis permisos',
     mydata_title: 'Mis datos',
     mydata_desc: 'Descarga una copia de todo lo que Yayika guarda de ti, o elimina tu cuenta y tus datos.',
     mydata_export_btn: 'Descargar mis datos',
@@ -1489,6 +1517,34 @@ const I18N = {
     retention_already_checked_in: 'You already checked in today. Come back tomorrow!',
     retention_transform_need_month: 'You need at least 1 month of use to see your transformation.',
     common_error_retry: 'Error. Try again.',
+    dash_phase_menstrual: 'Menstrual phase — time to rest',
+    dash_phase_folicular: 'Follicular phase — your energy is rising',
+    dash_phase_lutea: 'Luteal phase — slow down and take care of yourself',
+    dash_phase_unknown: 'Log your cycle to see which phase you\'re in',
+    mydata_export_preparing: 'Preparing your file… this can take a moment',
+    retention_now: 'Now',
+    retention_in_30_days: 'In 30 days',
+    retention_level_word: 'Level',
+    retention_cancel_lose: 'You\'d lose your {days}-day streak and couldn\'t unlock new badges.',
+    cycle_phase_days_left: 'Days {from}–{to} · {n} days left in this phase',
+    auth_enter_email_pass: 'Enter your email and password.',
+    auth_conn_error: 'Connection error. Please try again.',
+    auth_login_error: 'Could not sign in.',
+    auth_invalid_credentials: 'Incorrect email or password.',
+    auth_email_not_confirmed: 'Please confirm your email first.',
+    auth_too_many: 'Too many attempts. Please wait a moment. ({n} left)',
+    auth_locked_minutes: 'Account temporarily locked. Try again in {n} minutes.',
+    auth_attempts_left: 'Attempts left: {n}',
+    auth_loading_portal: 'Loading your portal...',
+    forgot_enter_email: 'Enter your email.',
+    forgot_sent: 'We sent you an email with a link to reset your password. Check your inbox.',
+    forgot_send_error: 'Could not send the email.',
+    dash_level_n: '⭐ Level {n}',
+    auth_default_name: 'Warrior',
+    footer_desistir: 'Withdrawal button: cancel a purchase',
+    price_tax_note: 'Final price, taxes included. Cancel anytime.',
+    consent_panel_title: 'My permissions',
+    consent_panel_open: 'View and change my permissions',
     mydata_title: 'My data',
     mydata_desc: 'Download a copy of everything Yayika stores about you, or delete your account and your data.',
     mydata_export_btn: 'Download my data',
@@ -3980,6 +4036,34 @@ const I18N = {
     retention_already_checked_in: 'Você já fez check-in hoje. Volte amanhã!',
     retention_transform_need_month: 'Você precisa de pelo menos 1 mês de uso para ver sua transformação.',
     common_error_retry: 'Erro. Tente novamente.',
+    dash_phase_menstrual: 'Fase menstrual — hora de descansar',
+    dash_phase_folicular: 'Fase folicular — sua energia está subindo',
+    dash_phase_lutea: 'Fase lútea — desacelere e cuide-se',
+    dash_phase_unknown: 'Registre seu ciclo para ver em que fase você está',
+    mydata_export_preparing: 'Preparando seu arquivo… pode levar um pouco',
+    retention_now: 'Agora',
+    retention_in_30_days: 'Em 30 dias',
+    retention_level_word: 'Nível',
+    retention_cancel_lose: 'Você perderia {days} dias de sequência e não poderia desbloquear novos badges.',
+    cycle_phase_days_left: 'Dias {from}–{to} · Faltam {n} dias nesta fase',
+    auth_enter_email_pass: 'Digite seu e-mail e senha.',
+    auth_conn_error: 'Erro de conexão. Tente novamente.',
+    auth_login_error: 'Não foi possível entrar.',
+    auth_invalid_credentials: 'E-mail ou senha incorretos.',
+    auth_email_not_confirmed: 'Confirme seu e-mail primeiro.',
+    auth_too_many: 'Muitas tentativas. Aguarde um momento. ({n} restantes)',
+    auth_locked_minutes: 'Conta bloqueada temporariamente. Tente em {n} minutos.',
+    auth_attempts_left: 'Tentativas restantes: {n}',
+    auth_loading_portal: 'Carregando seu portal...',
+    forgot_enter_email: 'Digite seu e-mail.',
+    forgot_sent: 'Enviamos um e-mail com o link para redefinir sua senha. Confira sua caixa de entrada.',
+    forgot_send_error: 'Erro ao enviar o e-mail.',
+    dash_level_n: '⭐ Nível {n}',
+    auth_default_name: 'Guerreira',
+    footer_desistir: 'Botão de arrependimento: desistir de uma compra',
+    price_tax_note: 'Preço final com impostos incluídos. Cancele quando quiser.',
+    consent_panel_title: 'Minhas permissões',
+    consent_panel_open: 'Ver e mudar minhas permissões',
     mydata_title: 'Meus dados',
     mydata_desc: 'Baixe uma cópia de tudo o que a Yayika guarda sobre você, ou exclua sua conta e seus dados.',
     mydata_export_btn: 'Baixar meus dados',
@@ -5300,6 +5384,34 @@ const I18N = {
     retention_already_checked_in: 'Vous avez déjà fait votre check-in aujourd’hui. Revenez demain !',
     retention_transform_need_month: 'Vous avez besoin d’au moins 1 mois d’utilisation pour voir votre transformation.',
     common_error_retry: 'Erreur. Réessayez.',
+    dash_phase_menstrual: 'Phase menstruelle — le moment de te reposer',
+    dash_phase_folicular: 'Phase folliculaire — ton énergie monte',
+    dash_phase_lutea: 'Phase lutéale — ralentis et prends soin de toi',
+    dash_phase_unknown: 'Note ton cycle pour voir dans quelle phase tu es',
+    mydata_export_preparing: 'Préparation de ton fichier… cela peut prendre un moment',
+    retention_now: 'Maintenant',
+    retention_in_30_days: 'Dans 30 jours',
+    retention_level_word: 'Niveau',
+    retention_cancel_lose: 'Tu perdrais ta série de {days} jours et tu ne pourrais plus débloquer de badges.',
+    cycle_phase_days_left: 'Jours {from}–{to} · Encore {n} jours dans cette phase',
+    auth_enter_email_pass: 'Saisis ton e-mail et ton mot de passe.',
+    auth_conn_error: 'Erreur de connexion. Réessaie.',
+    auth_login_error: 'Impossible de se connecter.',
+    auth_invalid_credentials: 'E-mail ou mot de passe incorrect.',
+    auth_email_not_confirmed: 'Confirme d\'abord ton e-mail.',
+    auth_too_many: 'Trop de tentatives. Patiente un instant. ({n} restantes)',
+    auth_locked_minutes: 'Compte bloqué temporairement. Réessaie dans {n} minutes.',
+    auth_attempts_left: 'Tentatives restantes : {n}',
+    auth_loading_portal: 'Chargement de ton portail...',
+    forgot_enter_email: 'Saisis ton e-mail.',
+    forgot_sent: 'Nous t\'avons envoyé un e-mail avec le lien pour réinitialiser ton mot de passe. Vérifie ta boîte de réception.',
+    forgot_send_error: 'Impossible d\'envoyer l\'e-mail.',
+    dash_level_n: '⭐ Niveau {n}',
+    auth_default_name: 'Guerrière',
+    footer_desistir: 'Bouton de rétractation : annuler un achat',
+    price_tax_note: 'Prix final, taxes comprises. Résiliable à tout moment.',
+    consent_panel_title: 'Mes autorisations',
+    consent_panel_open: 'Voir et modifier mes autorisations',
     mydata_title: 'Mes données',
     mydata_desc: 'Télécharge une copie de tout ce que Yayika conserve sur toi, ou supprime ton compte et tes données.',
     mydata_export_btn: 'Télécharger mes données',
@@ -6620,6 +6732,34 @@ const I18N = {
     retention_already_checked_in: 'Du hast heute schon eingecheckt. Komm morgen wieder!',
     retention_transform_need_month: 'Du brauchst mindestens 1 Monat Nutzung, um deine Transformation zu sehen.',
     common_error_retry: 'Fehler. Versuche es erneut.',
+    dash_phase_menstrual: 'Menstruationsphase — Zeit zum Ausruhen',
+    dash_phase_folicular: 'Follikelphase — deine Energie steigt',
+    dash_phase_lutea: 'Lutealphase — mach langsamer und pass auf dich auf',
+    dash_phase_unknown: 'Erfasse deinen Zyklus, um deine Phase zu sehen',
+    mydata_export_preparing: 'Deine Datei wird vorbereitet… das kann einen Moment dauern',
+    retention_now: 'Jetzt',
+    retention_in_30_days: 'In 30 Tagen',
+    retention_level_word: 'Level',
+    retention_cancel_lose: 'Du würdest deine Serie von {days} Tagen verlieren und keine neuen Badges mehr freischalten.',
+    cycle_phase_days_left: 'Tage {from}–{to} · Noch {n} Tage in dieser Phase',
+    auth_enter_email_pass: 'Gib deine E-Mail-Adresse und dein Passwort ein.',
+    auth_conn_error: 'Verbindungsfehler. Bitte versuch es erneut.',
+    auth_login_error: 'Anmeldung fehlgeschlagen.',
+    auth_invalid_credentials: 'Falsche E-Mail-Adresse oder falsches Passwort.',
+    auth_email_not_confirmed: 'Bitte bestätige zuerst deine E-Mail-Adresse.',
+    auth_too_many: 'Zu viele Versuche. Bitte warte kurz. ({n} übrig)',
+    auth_locked_minutes: 'Konto vorübergehend gesperrt. Versuch es in {n} Minuten erneut.',
+    auth_attempts_left: 'Verbleibende Versuche: {n}',
+    auth_loading_portal: 'Dein Portal wird geladen...',
+    forgot_enter_email: 'Gib deine E-Mail-Adresse ein.',
+    forgot_sent: 'Wir haben dir eine E-Mail mit dem Link zum Zurücksetzen deines Passworts geschickt. Schau in dein Postfach.',
+    forgot_send_error: 'Die E-Mail konnte nicht gesendet werden.',
+    dash_level_n: '⭐ Level {n}',
+    auth_default_name: 'Kriegerin',
+    footer_desistir: 'Widerrufsbutton: Vertrag widerrufen',
+    price_tax_note: 'Endpreis inklusive Steuern. Jederzeit kündbar.',
+    consent_panel_title: 'Meine Einwilligungen',
+    consent_panel_open: 'Einwilligungen ansehen und ändern',
     mydata_title: 'Meine Daten',
     mydata_desc: 'Lade eine Kopie von allem herunter, was Yayika über dich speichert, oder lösche dein Konto und deine Daten.',
     mydata_export_btn: 'Meine Daten herunterladen',
@@ -6656,6 +6796,11 @@ function setLanguage(lang) {
   document.querySelectorAll('.lang-opt').forEach(el => {
     el.classList.toggle('active', el.dataset.lang === lang);
   });
+}
+// Paginas que cargan i18n.js en <head> (como el blog): el contenido aun no
+// existe al cargar, asi que se vuelve a traducir cuando termina de cargar.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () { setLanguage(currentLang); });
 }
 
 function applyTranslations() {
@@ -6707,18 +6852,72 @@ function applyTranslations() {
   updatePrices();
 }
 
+// ------------------------------------------------------------
+// Moneda por pais (lanzamiento mundial). Los precios por moneda son los mismos
+// que ya tenia cada idioma (es MXN, en USD, pt BRL, fr/de EUR) y los mismos que
+// scripts/stripe/configurar-cobro-mundial.mjs pone como currency_options en
+// Stripe. Lo que cambia: la moneda la decide el pais de la visitante (region
+// del navegador o zona horaria), no el idioma; asi una espanola ve euros y una
+// canadiense que lee en frances ve dolares. ?country=XX la fuerza para probar.
+// Paises sin moneda propia en la tabla ven USD; Stripe les cobra en su moneda
+// local convertida (Adaptive Pricing) si se activa.
+// ------------------------------------------------------------
+const YAYIKA_CURRENCY_LANG = { MXN: 'es', USD: 'en', BRL: 'pt', EUR: 'fr' };
+const YAYIKA_EUR_COUNTRIES = ['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','AD','MC','SM','VA','ME','XK'];
+const YAYIKA_TZ_COUNTRY = {
+  'America/Mexico_City':'MX','America/Monterrey':'MX','America/Merida':'MX','America/Cancun':'MX','America/Tijuana':'MX','America/Chihuahua':'MX','America/Hermosillo':'MX','America/Mazatlan':'MX','America/Matamoros':'MX','America/Bahia_Banderas':'MX',
+  'America/Sao_Paulo':'BR','America/Fortaleza':'BR','America/Recife':'BR','America/Bahia':'BR','America/Manaus':'BR','America/Belem':'BR','America/Cuiaba':'BR','America/Porto_Velho':'BR','America/Noronha':'BR',
+  'Europe/Madrid':'ES','Atlantic/Canary':'ES','Europe/Lisbon':'PT','Atlantic/Madeira':'PT','Atlantic/Azores':'PT','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Luxembourg':'LU','Europe/Berlin':'DE','Europe/Vienna':'AT','Europe/Zurich':'CH','Europe/Dublin':'IE','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/London':'GB',
+  'America/Bogota':'CO','America/Lima':'PE','America/Santiago':'CL','America/Argentina/Buenos_Aires':'AR','America/Caracas':'VE','America/Guayaquil':'EC','America/Montevideo':'UY','America/La_Paz':'BO','America/Asuncion':'PY','America/Guatemala':'GT','America/Costa_Rica':'CR','America/Panama':'PA','America/Santo_Domingo':'DO','America/El_Salvador':'SV','America/Tegucigalpa':'HN','America/Managua':'NI','America/Havana':'CU','America/Puerto_Rico':'PR',
+  'America/Toronto':'CA','America/Vancouver':'CA','America/Montreal':'CA','America/Edmonton':'CA','America/Winnipeg':'CA','America/Halifax':'CA',
+  'Australia/Sydney':'AU','Australia/Melbourne':'AU','Pacific/Auckland':'NZ','Asia/Kolkata':'IN','Africa/Johannesburg':'ZA','Africa/Luanda':'AO','Africa/Maputo':'MZ'
+};
+function yayikaCountry() {
+  try {
+    const q = (new URLSearchParams(location.search).get('country') || '').toUpperCase();
+    if (/^[A-Z]{2}$/.test(q)) { try { localStorage.setItem('yayika_country', q); } catch (e) {} return q; }
+    const saved = localStorage.getItem('yayika_country');
+    if (saved && /^[A-Z]{2}$/.test(saved)) return saved;
+  } catch (e) {}
+  try {
+    const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (const l of langs) { const m = /^[a-z]{2,3}-([A-Za-z]{2})$/.exec(l || ''); if (m) return m[1].toUpperCase(); }
+  } catch (e) {}
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (YAYIKA_TZ_COUNTRY[tz]) return YAYIKA_TZ_COUNTRY[tz];
+    if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit)/.test(tz) || tz.startsWith('US/')) return 'US';
+  } catch (e) {}
+  return '';
+}
+function yayikaCurrency() {
+  const c = yayikaCountry();
+  if (c === 'MX') return 'MXN';
+  if (c === 'BR') return 'BRL';
+  if (YAYIKA_EUR_COUNTRIES.includes(c)) return 'EUR';
+  if (c) return 'USD';
+  // Sin pais detectable: la moneda del idioma, como antes.
+  return (I18N[currentLang] && I18N[currentLang].price_currency) || 'MXN';
+}
+function priceT(key) {
+  const cur = yayikaCurrency();
+  const src = YAYIKA_CURRENCY_LANG[cur];
+  const dict = (src && I18N[src]) || I18N[currentLang] || I18N.es;
+  return dict[key] !== undefined ? dict[key] : t(key);
+}
+
 function updatePrices() {
-  const sym = t('price_symbol');
+  const sym = priceT('price_symbol');
   const perMonth = t('price_per_month');
   // Products
   document.querySelectorAll('[data-i18n-price]').forEach(el => {
     const key = el.dataset.i18nPrice;
-    const val = t(key);
+    const val = priceT(key);
     if (val && val !== key) el.textContent = sym + val;
   });
   document.querySelectorAll('[data-i18n-price-original]').forEach(el => {
     const key = el.dataset.i18nPriceOriginal;
-    const val = t(key);
+    const val = priceT(key);
     if (val && val !== key) el.textContent = sym + val;
   });
   // Per-month labels
@@ -6729,21 +6928,21 @@ function updatePrices() {
   document.querySelectorAll('[data-i18n-price-full]').forEach(el => {
     const originalKey = el.dataset.i18nPriceFull;
     const newKey = el.dataset.i18nPriceNew;
-    const origVal = t(originalKey);
-    const newVal = t(newKey);
+    const origVal = priceT(originalKey);
+    const newVal = priceT(newKey);
     if (origVal && newVal) {
-      el.innerHTML = '<s>' + sym + origVal + '</s> ' + sym + newVal + ' ' + t('price_currency');
+      el.innerHTML = '<s>' + sym + origVal + '</s> ' + sym + newVal + ' ' + priceT('price_currency');
     }
   });
   document.querySelectorAll('[data-i18n-price-simple]').forEach(el => {
     const key = el.dataset.i18nPriceSimple;
-    const val = t(key);
-    if (val) el.innerHTML = sym + val + ' ' + t('price_currency');
+    const val = priceT(key);
+    if (val) el.innerHTML = sym + val + ' ' + priceT('price_currency');
   });
   // Membership full price strings
   document.querySelectorAll('[data-i18n-plan-price]').forEach(el => {
     const key = el.dataset.i18nPlanPrice;
-    const val = t(key);
+    const val = priceT(key);
     if (val) el.textContent = sym + val;
   });
   // Update JSON-LD currency (find the Product schema)
@@ -6751,8 +6950,8 @@ function updatePrices() {
     try {
       const ld = JSON.parse(ldScript.textContent);
       if (ld['@type'] === 'Product' && ld.offers) {
-        ld.offers.priceCurrency = t('price_currency');
-        ld.offers.price = t('price_ciclo');
+        ld.offers.priceCurrency = priceT('price_currency');
+        ld.offers.price = priceT('price_ciclo');
         ldScript.textContent = JSON.stringify(ld, null, 2);
       }
     } catch(e) {}

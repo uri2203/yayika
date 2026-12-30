@@ -46,7 +46,7 @@ const Onboarding = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-onboarding`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'getState', user_id: currentUser.id })
       });
 
@@ -201,7 +201,7 @@ const Onboarding = {
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-onboarding`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'completeDay', user_id: currentUser.id, day_number: dayNumber })
       });
 
@@ -251,7 +251,7 @@ const Onboarding = {
 
       await fetch(`${supabaseUrl}/functions/v1/ai-onboarding`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${supabaseKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${(typeof yayikaUserToken === 'function' ? await yayikaUserToken() : supabaseKey)}` },
         body: JSON.stringify({ action: 'skip', user_id: currentUser.id })
       });
 

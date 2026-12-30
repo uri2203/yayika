@@ -101,6 +101,11 @@ const DailyAffirmations = {
       return { affirmation: this.getFallback(payload.cycle_phase, payload.lang || 'es'), type: 'phase' };
     }
     
+    // Permisos separados: sin ellos se usan los consejos locales y no sale nada hacia la IA.
+    if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['ia','salud'], false))) {
+      return { affirmation: this.getFallback(payload.cycle_phase, payload.lang || 'es'), type: 'phase' };
+    }
+
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-affirmations`, {
       method: 'POST',
       headers: {
@@ -134,6 +139,24 @@ const DailyAffirmations = {
         follicular: "🌱 My energy is rising and the world is full of possibilities. Today I create!",
         ovulatory: "✨ My voice has power. Today I express myself with confidence and charisma.",
         luteal: "🌙 I am organized and detail-oriented. Today I close what I started with excellence."
+      },
+      pt: {
+        menstrual: "🩸 Eu mereço descanso sem culpa. Meu corpo está se renovando e isso é poderoso.",
+        follicular: "🌱 Minha energia está subindo e o mundo está cheio de possibilidades. Hoje eu crio!",
+        ovulatory: "✨ Minha voz tem poder. Hoje eu me expresso com confiança e carisma.",
+        luteal: "🌙 Sou organizada e detalhista. Hoje termino com excelência o que comecei."
+      },
+      fr: {
+        menstrual: "🩸 Je mérite du repos sans culpabilité. Mon corps se renouvelle et c'est puissant.",
+        follicular: "🌱 Mon énergie monte et le monde est plein de possibilités. Aujourd'hui, je crée !",
+        ovulatory: "✨ Ma voix a du pouvoir. Aujourd'hui, je m'exprime avec confiance et charisme.",
+        luteal: "🌙 Je suis organisée et attentive aux détails. Aujourd'hui, je termine avec excellence ce que j'ai commencé."
+      },
+      de: {
+        menstrual: "🩸 Ich verdiene Ruhe ohne Schuldgefühle. Mein Körper erneuert sich und das ist kraftvoll.",
+        follicular: "🌱 Meine Energie steigt und die Welt ist voller Möglichkeiten. Heute erschaffe ich!",
+        ovulatory: "✨ Meine Stimme hat Kraft. Heute drücke ich mich mit Selbstvertrauen und Ausstrahlung aus.",
+        luteal: "🌙 Ich bin organisiert und achte auf Details. Heute schließe ich mit Exzellenz ab, was ich begonnen habe."
       }
     };
     return (affirmations[lang] || affirmations['es'])[phase || 'follicular'];

@@ -45,10 +45,25 @@ function routeMessage(message) {
 async function generateAIResponse(message, cycleDay = null) {
   const lang = currentLang || 'es';
   const category = routeMessage(message);
-  
+
+  // Protocolo de crisis (aviso de IA v3.0): si el mensaje habla de suicidio o de
+  // hacerse dano, Laura responde con lineas de ayuda y no manda nada a la IA.
+  if (window.YayikaCrisis && window.YayikaCrisis.detect(message)) {
+    return { text: window.YayikaCrisis.message(lang), suggestions: [], phase: null, category: 'crisis', source: 'crisis' };
+  }
+
+  // Permisos separados: sin "ia" no se llama al proveedor; sin "salud" no se
+  // manda la fase del ciclo.
+  let aiAllowed = true;
+  let healthAllowed = true;
+  if (window.YayikaConsent) {
+    aiAllowed = await window.YayikaConsent.ensure(['ia'], true);
+    healthAllowed = window.YayikaConsent.has('salud');
+  }
+
   // Get cycle context if available
   let phaseContext = null;
-  if (cycleDay) {
+  if (cycleDay && healthAllowed) {
     const phase = CycleTracker ? CycleTracker.detectCurrentPhase(cycleDay) : null;
     if (phase) {
       phaseContext = {
@@ -62,7 +77,7 @@ async function generateAIResponse(message, cycleDay = null) {
   
   // Try real LLM first (via Supabase Edge Function)
   try {
-    const llmResponse = await callLLM(message, category, phaseContext, lang);
+    const llmResponse = aiAllowed ? await callLLM(message, category, phaseContext, lang) : null;
     if (llmResponse) {
       return {
         text: llmResponse,
@@ -76,9 +91,10 @@ async function generateAIResponse(message, cycleDay = null) {
   
   // Fallback to rule-based responses
   const responses = generateContextualResponse(category, message, phaseContext, lang);
+  const consentNote = (!aiAllowed && window.YayikaConsent) ? window.YayikaConsent.text('need_ia') + '\n\n' : '';
   
   return {
-    text: responses.text,
+    text: consentNote + responses.text,
     suggestions: responses.suggestions,
     phase: phaseContext,
     category,

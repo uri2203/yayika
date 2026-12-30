@@ -110,6 +110,11 @@ const FinancialCoach = {
       return { advice: this.getFallback(payload.cycle_phase, payload.monthly_summary, payload.lang || 'es') };
     }
     
+    // Permisos separados: sin ellos se usan los consejos locales y no sale nada hacia la IA.
+    if (window.YayikaConsent && !(await window.YayikaConsent.ensure(['ia','finanzas'], false))) {
+      return { advice: this.getFallback(payload.cycle_phase, payload.monthly_summary, payload.lang || 'es') };
+    }
+
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-financial-coach`, {
       method: 'POST',
       headers: {
@@ -142,6 +147,21 @@ const FinancialCoach = {
         positive: `💰 Your balance this month is positive ($${balance.toFixed(2)}). Keep it up! Consider moving some to savings.`,
         negative: `⚠️ Your balance is negative this month ($${balance.toFixed(2)}). Review your expenses and find where to cut.`,
         neutral: `💡 Review this week's expenses. Identify 1 category where you can save 10%.`
+      },
+      pt: {
+        positive: `💰 Seu saldo deste mês está positivo ($${balance.toFixed(2)}). Continue assim! Pense em mandar uma parte para a poupança.`,
+        negative: `⚠️ Seu saldo está negativo este mês ($${balance.toFixed(2)}). Revise seus gastos e veja onde cortar.`,
+        neutral: `💡 Revise os gastos desta semana. Escolha 1 categoria onde você pode economizar 10%.`
+      },
+      fr: {
+        positive: `💰 Ton solde du mois est positif ($${balance.toFixed(2)}). Continue comme ça ! Pense à en mettre une partie de côté.`,
+        negative: `⚠️ Ton solde est négatif ce mois-ci ($${balance.toFixed(2)}). Revois tes dépenses et trouve où réduire.`,
+        neutral: `💡 Revois les dépenses de la semaine. Choisis 1 catégorie où tu peux économiser 10 %.`
+      },
+      de: {
+        positive: `💰 Dein Saldo diesen Monat ist positiv ($${balance.toFixed(2)}). Weiter so! Leg doch einen Teil zurück.`,
+        negative: `⚠️ Dein Saldo ist diesen Monat negativ ($${balance.toFixed(2)}). Schau dir deine Ausgaben an und finde, wo du sparen kannst.`,
+        neutral: `💡 Schau dir die Ausgaben dieser Woche an. Such dir 1 Kategorie, in der du 10 % sparen kannst.`
       }
     };
     const langTips = tips[lang] || tips['es'];

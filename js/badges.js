@@ -126,7 +126,7 @@ async function checkAndAwardBadges() {
       .from('yayika_progress')
       .select('streak_days, xp_total')
       .eq('user_id', currentUser.id)
-      .single();
+      .maybeSingle();
     
     if (!progress) return;
     

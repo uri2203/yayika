@@ -1064,4 +1064,64 @@
     <loc>https://yayika.com/splash.html</loc>
     <lastmod>2026-10-26</lastmod>
   </url>
+  <url>
+    <loc>https://yayika.com/desistir.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/desistir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/desistir-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/desistir-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/desistir-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/desistir-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yayika.com/desistir.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/desistir-en.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/desistir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/desistir-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/desistir-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/desistir-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/desistir-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yayika.com/desistir.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/desistir-pt.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/desistir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/desistir-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/desistir-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/desistir-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/desistir-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yayika.com/desistir.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/desistir-fr.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/desistir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/desistir-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/desistir-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/desistir-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/desistir-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yayika.com/desistir.html"/>
+  </url>
+  <url>
+    <loc>https://yayika.com/desistir-de.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yayika.com/desistir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yayika.com/desistir-en.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yayika.com/desistir-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yayika.com/desistir-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yayika.com/desistir-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yayika.com/desistir.html"/>
+  </url>
 </urlset>

@@ -387,7 +387,7 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
 <meta name="twitter:title" content="Mi Portal | Yayika">
 <meta name="twitter:description" content="Accede a tu portal Yayika: curso Ciclo Productiva, planeador de ciclo, tracker financiero, badges y más. Herramientas digitales para mujeres que quieren más.">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io https://js.stripe.com https://*.stripe.com https://cdnjs.cloudflare.com https://js.sentry-cdn.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io https://*.ingest.us.sentry.io https://us.sentry.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io https://api.qrserver.com; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io https://js.stripe.com https://*.stripe.com https://cdnjs.cloudflare.com https://js.sentry-cdn.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io https://*.ingest.us.sentry.io https://us.sentry.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io https://api.qrserver.com; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">
 <script defer src="/js/analytics.js"></script>
 </head>
 <body>
@@ -839,6 +839,10 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
           <button type="button" onclick="exportMyData(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid var(--lila);background:transparent;color:var(--lila);font-size:13px;cursor:pointer" data-i18n="mydata_export_btn">Descargar mis datos</button>
           <button type="button" onclick="deleteMyAccount(this)" style="padding:10px 18px;border-radius:100px;border:1.5px solid #C96B7A;background:transparent;color:#C96B7A;font-size:13px;cursor:pointer" data-i18n="mydata_delete_btn">Eliminar mi cuenta</button>
         </div>
+        <div style="margin-top:16px;border-top:1px solid var(--borde);padding-top:12px">
+          <div style="font-size:14px;font-weight:600;margin-bottom:4px" data-i18n="consent_panel_title">Mis permisos</div>
+          <div id="consentSettings"><button type="button" onclick="YayikaConsent.renderSettings(document.getElementById('consentSettings'))" style="padding:8px 16px;border-radius:100px;border:1.5px solid var(--lila);background:transparent;color:var(--lila);font-size:13px;cursor:pointer" data-i18n="consent_panel_open">Ver y cambiar mis permisos</button></div>
+        </div>
       </div>
 
     </div>
@@ -991,7 +995,11 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Si el CDN principal falla, carga la misma biblioteca desde otro CDN -->
+<script>if(!(window.supabase&&window.supabase.createClient)){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\/script>')}</script>
 <script src="../js/i18n.js"></script>
+<!-- doLogin, registro y sesion usan YayikaSecurity: sin este script nadie podia entrar al portal -->
+<script src="../js/security.js"></script>
 <script src="../js/tax-config.js"></script>
 <script src="../js/stripe-tax.js"></script>
 <script src="../js/theme.js"></script>
@@ -1002,6 +1010,8 @@ nav{background:#2C2240;padding:0 24px;display:flex;align-items:center;justify-co
 <script src="../js/badges.js" defer></script>
 <script src="../js/admin.js" defer></script>
 <script src="../js/affiliate.js" defer></script>
+<script src="../js/consent.js" defer></script>
+<script src="../js/crisis.js" defer></script>
 <script src="../js/ai-agent.js" defer></script>
 <script src="../js/cycle-coach.js" defer></script>
 <script src="../js/daily-affirmations.js" defer></script>
@@ -1045,7 +1055,7 @@ async function doForgotPassword() {
   successEl.style.display = 'none';
 
   if (!email) {
-    errEl.textContent = 'Ingresa tu correo electrónico.';
+    errEl.textContent = t('forgot_enter_email');
     errEl.style.display = 'block';
     return;
   }
@@ -1057,12 +1067,12 @@ async function doForgotPassword() {
 
     if (error) throw error;
 
-    successEl.textContent = 'Te enviamos un correo con el enlace para restablecer tu contraseña. Revisa tu bandeja de entrada.';
+    successEl.textContent = t('forgot_sent');
     successEl.style.display = 'block';
     document.getElementById('forgotEmail').value = '';
   } catch (error) {
-    let msg = 'Error al enviar el correo.';
-    if (error.message?.includes('not found')) msg = 'No encontramos una cuenta con este correo.';
+    let msg = t('forgot_send_error');
+    if (error.message?.includes('not found')) msg = t('forgot_error');
     errEl.textContent = msg;
     errEl.style.display = 'block';
   }
@@ -1101,7 +1111,7 @@ async function doLogin() {
   successEl.style.display = 'none';
   
   if (!email || !pass) {
-    errEl.textContent = 'Ingresa tu correo y contraseña.';
+    errEl.textContent = t('auth_enter_email_pass');
     errEl.style.display = 'block';
     return;
   }
@@ -1115,7 +1125,7 @@ async function doLogin() {
   // Rate limiting check
   if (!YayikaSecurity.rateLimit.check('login')) {
     const remaining = YayikaSecurity.rateLimit.remaining('login');
-    errEl.textContent = `Demasiados intentos. Espera un momento. (${remaining} restantes)`;
+    errEl.textContent = t('auth_too_many').replace('{n}', remaining);
     errEl.style.display = 'block';
     YayikaSecurity.audit.log('login_rate_limited', { email });
     return;
@@ -1125,7 +1135,7 @@ async function doLogin() {
   if (YayikaSecurity.bruteForce.isLocked(email)) {
     const lockTime = YayikaSecurity.bruteForce.getRemainingLockoutTime(email);
     const minutes = Math.ceil(lockTime / 60000);
-    errEl.textContent = `Cuenta bloqueada temporalmente. Intenta en ${minutes} minutos.`;
+    errEl.textContent = t('auth_locked_minutes').replace('{n}', minutes);
     errEl.style.display = 'block';
     YayikaSecurity.audit.log('login_locked', { email });
     return;
@@ -1133,7 +1143,7 @@ async function doLogin() {
   
   const btn = document.querySelector('.btn-login');
   btn.disabled = true;
-  btn.textContent = 'Entrando...';
+  btn.textContent = t('auth_logging_in');
   
   try {
     // Sanitize email
@@ -1146,13 +1156,13 @@ async function doLogin() {
       YayikaSecurity.bruteForce.record(email);
       YayikaSecurity.audit.log('login_failed', { email: cleanEmail, error: error.message });
       
-      let msg = 'Error al iniciar sesión.';
-      if (error.message?.includes('Invalid login')) msg = 'Correo o contraseña incorrectos.';
-      if (error.message?.includes('Email not confirmed')) msg = 'Confirma tu correo electrónico primero.';
+      let msg = t('auth_login_error');
+      if (error.message?.includes('Invalid login')) msg = t('auth_invalid_credentials');
+      if (error.message?.includes('Email not confirmed')) msg = t('auth_email_not_confirmed');
       
       const attempts = YayikaSecurity.bruteForce.isLocked(email) 
-        ? ' Cuenta bloqueada temporalmente.' 
-        : ` Intentos restantes: ${5 - (JSON.parse(localStorage.getItem('yayika_brute_' + email) || '{}').count || 0)}`;
+        ? ' ' + t('auth_locked') + '.'
+        : ' ' + t('auth_attempts_left').replace('{n}', 5 - (JSON.parse(localStorage.getItem('yayika_brute_' + email) || '{}').count || 0));
       
       errEl.textContent = msg + attempts;
       errEl.style.display = 'block';
@@ -1182,30 +1192,18 @@ async function doLogin() {
     successEl.style.display = 'block';
     successEl.innerHTML = `
       <span style="font-size:14px;">✅</span>
-      <p style="font-size:14px;">¡Bienvenida, ${firstName}!</p>
-      <p style="font-size:13px; opacity:0.8; margin-top:4px;">Cargando tu portal...</p>
+      <p style="font-size:14px;">${t('auth_welcome')}, ${YayikaSecurity.sanitize.input(firstName)}!</p>
+      <p style="font-size:13px; opacity:0.8; margin-top:4px;">${t('auth_loading_portal')}</p>
     `;
     
     track('Login', { method: 'email' });
     
-    setTimeout(async () => {
-      try {
-        const resp = await fetch('api/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId: currentUser.id })
-        });
-        if (resp.ok) {
-          const setCookie = resp.headers.get('set-cookie');
-          if (setCookie) document.cookie = setCookie;
-        }
-      } catch(e) {}
-      
-      loadDashboard();
-    }, 800);
+    // (Se quito un POST a api/login: el sitio es estatico en GitHub Pages, no
+    // hay ese servidor, y cada entrada dejaba un error 405/501.)
+    setTimeout(() => { loadDashboard(); }, 800);
     
   } catch (error) {
-    errEl.textContent = 'Error de conexión. Intenta de nuevo.';
+    errEl.textContent = t('auth_conn_error');
     errEl.style.display = 'block';
     YayikaSecurity.audit.log('login_error', { email, error: error.message });
   } finally {
@@ -1376,9 +1374,12 @@ async function loadDashboard() {
   document.getElementById('navName').textContent = name.split(' ')[0];
   document.getElementById('dgName').textContent = name.split(' ')[0];
   updateDate();
+  updatePhaseBadge();
 
   try {
-    const progress = await getProgress();
+    // Una usuaria nueva todavía no tiene fila de progreso: se muestra nivel 1 con 0 XP,
+    // no los números de ejemplo del HTML (nivel 7, 680 XP).
+    const progress = (await getProgress()) || { xp_total: 0, streak_days: 0 };
     if (progress) {
       xp = progress.xp_total || 0;
       const level = Math.floor(xp / 100) + 1;
@@ -1739,8 +1740,8 @@ function goCheckinStep(step) {
 
 async function submitCheckin() {
   try {
-    const xp = await saveDailyMood(checkinEnergy, checkinMood + ' ' + t(checkinMoodText), null, t(checkinIntention));
-    document.getElementById('checkinReward').textContent = '+' + xp + ' XP ganados';
+    const gained = await saveDailyMood(checkinEnergy, checkinMood + ' ' + t(checkinMoodText), null, t(checkinIntention));
+    document.getElementById('checkinReward').textContent = '+' + gained + ' ' + t('dash_checkin_reward');
     showCelebration('checkin');
     goCheckinStep(4);
 
@@ -1752,10 +1753,11 @@ async function submitCheckin() {
       document.getElementById('xpFill').style.width = (xp / 10) + '%';
       document.getElementById('xpVal').textContent = xp + ' / 1000 XP';
       const level = Math.floor(xp / 100) + 1;
-      document.getElementById('xpLevel').textContent = '⭐ Nivel ' + level;
+      document.getElementById('xpLevel').textContent = t('dash_level_n').replace('{n}', level);
       checkStreakMilestone(progress.streak_days || 0);
     }
   } catch (e) {
+    if (e && e.yayikaConsent) { showToast(e.message); return; }
     console.error('Checkin error:', e);
     const msg = { es: 'Error al guardar. Intenta de nuevo.', en: 'Save error. Try again.', pt: 'Erro ao salvar. Tente novamente.', fr: 'Erreur de sauvegarde. Réessaie.', de: 'Fehler beim Speichern. Versuche es erneut.' }[currentLang || 'es'];
     showToast(msg);
@@ -1766,6 +1768,30 @@ function closeCheckin() {
   document.getElementById('checkinModal').style.display = 'none';
   // Show today's summary in greeting
   loadTodaySummary();
+}
+
+// Fase del ciclo en el saludo: se calcula con los registros de la usuaria.
+// Sin registros dice que registre su ciclo, en vez de mostrar una fase de ejemplo.
+async function updatePhaseBadge() {
+  const box = document.querySelector('.dg-phase');
+  if (!box || !currentUser || !supabase?.from) return;
+  let key = 'dash_phase_unknown', icon = '🌙';
+  try {
+    const { data: logs } = await supabase.from('yayika_cycle_log').select('id').eq('user_id', currentUser.id).limit(1);
+    if (logs && logs.length) {
+      const { data: day, error } = await supabase.rpc('yayika_get_cycle_day', { p_user_id: currentUser.id });
+      const d = Number(day);
+      if (!error && d > 0) {
+        if (d <= 5) { key = 'dash_phase_menstrual'; icon = '🌑'; }
+        else if (d <= 13) { key = 'dash_phase_folicular'; icon = '🌒'; }
+        else if (d <= 16) { key = 'dash_phase_ovulatoria'; icon = '🌕'; }
+        else { key = 'dash_phase_lutea'; icon = '🌘'; }
+      }
+    }
+  } catch (e) { /* sin datos: se queda en "registra tu ciclo" */ }
+  box.innerHTML = key === 'dash_phase_unknown'
+    ? icon + ' <span data-i18n="' + key + '">' + t(key) + '</span>'
+    : icon + ' <span data-i18n="dash_phase">' + t('dash_phase') + '</span> <span data-i18n="' + key + '">' + t(key) + '</span>';
 }
 
 async function loadTodaySummary() {
@@ -1836,6 +1862,7 @@ async function submitCycleLog() {
     cycleSymptoms = [];
     cycleEnergy = 0;
   } catch (e) {
+    if (e && e.yayikaConsent) { showToast(e.message); return; }
     console.error('Cycle log error:', e);
     const msg = { es: 'Error al guardar. Intenta de nuevo.', en: 'Save error. Try again.', pt: 'Erro ao salvar. Tente novamente.', fr: 'Erreur de sauvegarde. Réessaie.', de: 'Fehler beim Speichern. Versuche es erneut.' }[currentLang || 'es'];
     showToast(msg);
@@ -1864,6 +1891,8 @@ async function _myDataCall(fn) {
 
 async function exportMyData(btn) {
   btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = t('mydata_export_preparing');
   try {
     const res = await _myDataCall('data-export');
     if (!res.ok && res.status !== 207) throw new Error('export_failed');
@@ -1877,6 +1906,7 @@ async function exportMyData(btn) {
     showToast(t('mydata_error'));
   } finally {
     btn.disabled = false;
+    btn.textContent = label;
   }
 }
 
@@ -2038,7 +2068,7 @@ window.addEventListener('load', async () => {
       try {
         const todayCheckin = await getTodayCheckin();
         if (!todayCheckin) {
-          const name = currentUser?.user_metadata?.full_name?.split(' ')[0] || 'Guerrera';
+          const name = currentUser?.user_metadata?.full_name?.split(' ')[0] || t('auth_default_name');
           document.getElementById('checkinName').textContent = name;
           document.getElementById('checkinModal').style.display = 'flex';
         } else {
@@ -2069,9 +2099,8 @@ async function initCycleWidget() {
       
       const progressInfo = CycleTracker.getPhaseProgress(cycleDay);
       if (progressInfo) {
-        const daysRemLabel = { es: 'días en esta fase', en: 'days left in this phase', pt: 'dias nesta fase', fr: 'joursrestants dans cette phase', de: 'Tage in dieser Phase' }[lang] || 'días en esta fase';
-        document.getElementById('cyclePhaseDesc').textContent = 
-          `Días ${phaseInfo.days[0]}–${phaseInfo.days[1]} · Quedan ${progressInfo.daysRemaining} ${daysRemLabel}`;
+        document.getElementById('cyclePhaseDesc').textContent = t('cycle_phase_days_left')
+          .replace('{from}', phaseInfo.days[0]).replace('{to}', phaseInfo.days[1]).replace('{n}', progressInfo.daysRemaining);
       }
       
       const dayLabel = { es: 'Día', en: 'Day', pt: 'Dia', fr: 'Jour', de: 'Tag' }[lang] || 'Día';

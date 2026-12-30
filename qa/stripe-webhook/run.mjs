@@ -122,5 +122,17 @@ r = await handler(signed({ id: 'evt_10', type: 'checkout.session.completed', dat
 sb = db()._tables;
 ok(r.status === 200 && sb.yayika_subscriptions.length === 1 && sb.yayika_subscriptions[0].user_id === null, '9 compra sin cuenta se guarda para ligarla, no se pierde');
 
+// ---- 10. invoice.upcoming manda el aviso de renovación en la moneda de la factura
+db = makeDb({ yayika_subscriptions: [{ id: 's10', user_id: UID, email: 'ana@mail.com', plan: 'guerrera', stripe_subscription_id: 'sub_10', stripe_customer_id: 'cus_10b', status: 'active' }] });
+emails.length = 0;
+r = await handler(signed({ id: 'evt_11', type: 'invoice.upcoming', data: { object: { customer: 'cus_10b', amount_due: 1800, currency: 'eur', next_payment_attempt: now + 7 * 86400, parent: { subscription_details: { subscription: 'sub_10' } } } } }));
+const rr = emails.find(e => e.type === 'renewal_reminder');
+ok(r.status === 200 && rr && rr.to === 'ana@mail.com' && rr.plan === 'guerrera' && /18/.test(rr.amount) && /EUR/.test(rr.amount) && rr.renewal_date, '10 aviso de renovación con fecha, monto y moneda');
+db = makeDb({ yayika_subscriptions: [{ id: 's11', user_id: UID, email: 'ana@mail.com', plan: 'guerrera', stripe_subscription_id: 'sub_11', status: 'canceled' }] });
+emails.length = 0;
+r = await handler(signed({ id: 'evt_12', type: 'invoice.upcoming', data: { object: { customer: 'cus_11', amount_due: 1800, currency: 'eur', parent: { subscription_details: { subscription: 'sub_11' } } } } }));
+ok(!emails.some(e => e.type === 'renewal_reminder'), '10 no avisa renovación de una membresía cancelada');
+
+
 console.log(`\n${pass} ok, ${failc} fallan`);
 process.exit(failc ? 1 : 0);

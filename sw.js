@@ -3,7 +3,7 @@
 // Enhanced PWA: navigation preload, better offline, period sync
 // ============================================================
 
-const CACHE_VERSION = 'yayika-v11';
+const CACHE_VERSION = 'yayika-v12';
 const STATIC_CACHE = 'yayika-static-v11';
 const DYNAMIC_CACHE = 'yayika-dynamic-v11';
 const OFFLINE_URL = '/offline.html';
@@ -49,6 +49,8 @@ const PRECACHE_ASSETS = [
   '/js/cycle-tracker.js',
   '/js/financial-tracker.js',
   '/js/badges.js',
+  '/js/consent.js',
+  '/js/crisis.js',
   '/js/ai-agent.js',
   '/js/admin.js',
   '/js/feature-flags.js',

@@ -401,7 +401,9 @@ async function getFinancialInsights(monthKey) {
 // UI HELPER: Format Currency
 // ============================================================
 
-function formatCurrency(amount, currency = 'MXN') {
+// Moneda de la usuaria según su país (la misma regla que los precios del sitio),
+// no siempre pesos mexicanos.
+function formatCurrency(amount, currency = (typeof yayikaCurrency === 'function' ? yayikaCurrency() : 'MXN')) {
   const localeMap = { es: 'es-MX', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
   const locale = localeMap[currentLang] || 'es-MX';
   const formatted = new Intl.NumberFormat(locale, {
