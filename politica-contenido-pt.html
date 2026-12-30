@@ -1,33 +1,244 @@
-<!DOCTYPE html><html lang="pt"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Política de Conteúdo — Yayika</title>  <!-- Security Headers -->  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://js.stripe.com https://*.stripe.com https://*.github.io https://cdnjs.cloudflare.com https://plausible.io; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">  <meta http-equiv="X-Content-Type-Options" content="nosniff">  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">  <meta http-equiv="X-XSS-Protection" content="1; mode=block">  <meta name="referrer" content="strict-origin-when-cross-origin">    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">    <style>        * { margin: 0; padding: 0; box-sizing: border-box; }        body { font-family: 'Inter', sans-serif; color: #1a1a2e; line-height: 1.7; background: #fafafa; }        nav { background: #fff; border-bottom: 1px solid #e5e5e5; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }        nav .logo { font-size: 1.5rem; font-weight: 700; color: #7c3aed; }        nav .lang-switch { display: flex; gap: 0.5rem; }        nav .lang-switch a { color: #7c3aed; text-decoration: none; font-size: 0.85rem; padding: 0.3rem 0.6rem; border-radius: 4px; }        nav .lang-switch a.active { background: #7c3aed; color: #fff; }        .hero { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); color: #fff; padding: 3rem 2rem; text-align: center; }        .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }        .hero p { opacity: 0.9; }        main { max-width: 800px; margin: 2rem auto; padding: 0 2rem; }        h2 { color: #7c3aed; font-size: 1.3rem; margin: 2rem 0 1rem; border-bottom: 2px solid #ede9fe; padding-bottom: 0.5rem; }        h3 { color: #4c1d95; font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }        p, li { margin-bottom: 0.8rem; }        ul, ol { padding-left: 1.5rem; }        .highlight { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 1rem 1.5rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }        .highlight h4 { color: #7c3aed; margin-bottom: 0.3rem; }        .warning { background: #fef3c7; border-left: 4px solid #d97706; padding: 1rem 1.5rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }        .warning h4 { color: #d97706; margin-bottom: 0.3rem; }        footer { background: #1a1a2e; color: #ccc; text-align: center; padding: 2rem; margin-top: 3rem; font-size: 0.85rem; }        footer a { color: #a855f7; text-decoration: none; }        .last-updated { color: #888; font-size: 0.85rem; margin-top: 1rem; }    </style><link rel="alternate" hreflang="pt" href="https://yayika.com/politica-contenido-pt.html">
-<link rel="alternate" hreflang="es" href="https://yayika.com/politica-contenido.html">
-<link rel="alternate" hreflang="en" href="https://yayika.com/politica-contenido-en.html">
-<link rel="alternate" hreflang="pt" href="https://yayika.com/politica-contenido-pt.html">
-<link rel="alternate" hreflang="fr" href="https://yayika.com/politica-contenido-fr.html">
-<link rel="alternate" hreflang="de" href="https://yayika.com/politica-contenido-de.html">
-<link rel="alternate" hreflang="x-default" href="https://yayika.com/politica-contenido.html">
+<!DOCTYPE html><html lang="pt"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Regras da Comunidade, Moderação e Recursos — Yayika</title>  <!-- Security Headers -->  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://js.stripe.com https://*.stripe.com https://*.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.supabase.co https://js.stripe.com https://*.stripe.com https://*.github.io https://cdnjs.cloudflare.com https://plausible.io; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://plausible.io; img-src 'self' https://*.supabase.co data: blob: https://*.github.io; frame-src https://js.stripe.com https://*.stripe.com; font-src 'self' https://fonts.gstatic.com;">  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">  <meta http-equiv="X-Content-Type-Options" content="nosniff">  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">  <meta http-equiv="X-XSS-Protection" content="1; mode=block">  <meta name="referrer" content="strict-origin-when-cross-origin">    <meta name="description" content="Documentos relacionados: Termos · Condições para vendedoras · Propriedade intelectual · IA e Laura · Anexo regional Estas regras se aplicam a tudo o que é…">    <link rel="preconnect" href="https://fonts.googleapis.com">    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">    <style>        :root {            --purple-50: #faf5ff;            --purple-100: #f3e8ff;            --purple-200: #e9d5ff;            --purple-500: #a855f7;            --purple-600: #9333ea;            --purple-700: #7e22ce;            --purple-800: #6b21a8;            --purple-900: #581c87;            --gray-50: #f9fafb;            --gray-100: #f3f4f6;            --gray-200: #e5e7eb;            --gray-400: #9ca3af;            --gray-600: #4b5563;            --gray-700: #374151;            --gray-800: #1f2937;            --gray-900: #111827;            --white: #ffffff;        }        * { margin: 0; padding: 0; box-sizing: border-box; }        body {            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;            color: var(--gray-800);            background: var(--gray-50);            line-height: 1.7;            font-size: 16px;        }        nav {            background: var(--white);            border-bottom: 1px solid var(--gray-200);            padding: 1rem 2rem;            position: sticky;            top: 0;            z-index: 100;        }        nav .nav-inner {            max-width: 900px;            margin: 0 auto;            display: flex;            align-items: center;            justify-content: space-between;        }        nav .logo {            font-size: 1.5rem;            font-weight: 700;            color: var(--purple-700);            text-decoration: none;        }        nav .logo span { color: var(--purple-500); }        nav .nav-links a {            color: var(--gray-600);            text-decoration: none;            margin-left: 1.5rem;            font-size: 0.9rem;            font-weight: 500;        }        nav .nav-links a:hover { color: var(--purple-600); }        .hero {            background: linear-gradient(135deg, var(--purple-700), var(--purple-900));            color: var(--white);            padding: 4rem 2rem;            text-align: center;        }        .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }        .hero p { color: var(--purple-200); font-size: 1rem; }        .container {            max-width: 900px;            margin: 0 auto;            padding: 3rem 2rem 5rem;        }        .toc {            background: var(--white);            border: 1px solid var(--gray-200);            border-radius: 12px;            padding: 2rem;            margin-bottom: 3rem;        }        .toc h2 {            font-size: 1.2rem;            margin-bottom: 1rem;            color: var(--purple-700);        }        .toc ol {            padding-left: 1.5rem;            color: var(--gray-700);        }        .toc ol li { margin-bottom: 0.4rem; }        .toc ol li a {            color: var(--purple-600);            text-decoration: none;        }        .toc ol li a:hover { text-decoration: underline; }        section {            background: var(--white);            border: 1px solid var(--gray-200);            border-radius: 12px;            padding: 2rem;            margin-bottom: 1.5rem;        }        section h2 {            font-size: 1.3rem;            color: var(--purple-700);            margin-bottom: 1rem;            padding-bottom: 0.5rem;            border-bottom: 2px solid var(--purple-100);        }        section h3 {            font-size: 1.05rem;            color: var(--gray-800);            margin: 1.2rem 0 0.5rem;        }        section p, section li {            color: var(--gray-700);            margin-bottom: 0.6rem;        }        section ul, section ol {            padding-left: 1.5rem;            margin-bottom: 1rem;        }        .highlight-box {            background: var(--purple-50);            border-left: 4px solid var(--purple-500);            padding: 1rem 1.2rem;            border-radius: 0 8px 8px 0;            margin: 1rem 0;        }        .highlight-box strong { color: var(--purple-700); }        footer {            background: var(--gray-900);            color: var(--gray-400);            padding: 2.5rem 2rem;            text-align: center;            font-size: 0.9rem;        }        footer a { color: var(--purple-400); text-decoration: none; }        footer a:hover { text-decoration: underline; }        @media (max-width: 640px) {            .hero h1 { font-size: 1.6rem; }            section { padding: 1.5rem; }            nav .nav-links a { margin-left: 0.8rem; font-size: 0.8rem; }        }    </style><link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-pt.html">
+<link rel="alternate" hreflang="es" href="https://yayika.com/terminos.html">
+<link rel="alternate" hreflang="en" href="https://yayika.com/terminos-en.html">
+<link rel="alternate" hreflang="pt" href="https://yayika.com/terminos-pt.html">
+<link rel="alternate" hreflang="fr" href="https://yayika.com/terminos-fr.html">
+<link rel="alternate" hreflang="de" href="https://yayika.com/terminos-de.html">
+<link rel="alternate" hreflang="x-default" href="https://yayika.com/terminos.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Pol\u00edtica de Conte\u00fado \u2014 Yayika",
-  "description": "Politica de Conteudo do Yayika - Diretrizes para criar e publicar conteudo na plataforma.",
-  "url": "https://yayika.com/politica-contenido-pt.html"
+  "name": "Termos e Condi\u00e7\u00f5es \u2014 Yayika",
+  "description": "Termos e Condi\u00e7\u00f5es de uso da plataforma Yayika para mulheres empreendedoras.",
+  "url": "https://yayika.com/terminos-pt.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Yayika",
+    "url": "https://yayika.com"
+  }
 }
 </script>
-<meta property="og:title" content="Política de Conteúdo — Yayika">
-<meta name="description" content="Politica de Conteudo do Yayika - Diretrizes para criar e publicar conteudo na plataforma.">
-    <meta property="og:description" content="Politica de Conteudo do Yayika - Diretrizes para criar e publicar conteudo na plataforma.">
+<meta property="og:title" content="Regras da Comunidade, Moderação e Recursos — Yayika">
+<meta property="og:description" content="Documentos relacionados: Termos · Condições para vendedoras · Propriedade intelectual · IA e Laura · Anexo regional Estas regras se aplicam a tudo o que é…">
 <meta property="og:url" content="https://yayika.com/politica-contenido-pt.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://yayika.com/assets/img/icon-512.png">
 <meta property="og:site_name" content="Yayika">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Política de Conteúdo — Yayika">
-<meta name="twitter:description" content="Politica de Conteudo do Yayika - Diretrizes para criar e publicar conteudo na plataforma.">
+<meta name="twitter:title" content="Termos e Condições — Yayika">
+<meta name="twitter:description" content="Termos e Condições de uso da plataforma Yayika para mulheres empreendedoras.">
 
-</head><body>    <nav>        <div class="logo">Yayika</div>        <div class="lang-switch">            <a href="politica-contenido.html">ES</a>            <a href="politica-contenido-en.html">EN</a>            <a href="politica-contenido-pt.html" class="active">PT</a>            <a href="politica-contenido-fr.html">FR</a>            <a href="politica-contenido-de.html">DE</a>        </div>    </nav>    <div class="hero">        <h1>Política de Conteúdo</h1>        <p>Diretrizes de conteúdo para o Yayika</p>    </div>    <main>        <p class="last-updated">Última atualização: Agosto 2026</p>        <h2>1. Propriedade do conteúdo</h2>        <div class="highlight">            <h4>Você mantém a propriedade do seu conteúdo</h4>            <p>Qualquer conteúdo que você publique no Yayika — fotos, descrições, vídeos, textos — continua sendo seu. O Yayika não reivindica propriedade sobre seu trabalho criativo.</p>        </div>        <p>Ao publicar conteúdo no Yayika, você nos concede uma licença limitada para:</p>        <ul>            <li>Exibir seu conteúdo dentro da plataforma Yayika</li>            <li>Promover seu conteúdo nos canais oficiais do Yayika (com atribuição)</li>            <li>Fazer cópias técnicas necessárias para o funcionamento do serviço</li>        </ul>        <p>Esta licença termina quando você remove seu conteúdo da plataforma ou encerra sua conta.</p>        <h2>2. Conteúdo original e sem pirataria</h2>        <p>No Yayika valorizamos a criatividade e o trabalho original. Por isso:</p>        <ul>            <li><strong>Só publique conteúdo que você criou</strong> ou para o qual tenha licença</li>            <li><strong>Conteúdo pirata não é permitido</strong>: não venda nem compartilhe produtos digitais protegidos por direitos autorais sem autorização</li>            <li><strong>Não plágio</strong>: não copie descrições, imagens ou produtos de outros criadores sem permissão</li>            <li>O plágio e a pirataria são motivos de remoção imediata de conteúdo e possível suspensão de conta</li>        </ul>        <h2>3. Descrições honestas e precisas</h2>        <div class="warning">            <h4>Sem descrições enganosas</h4>            <p>Todas as descrições de produtos e serviços devem ser verdadeiras e precisas. Não exagere as características, benefícios ou resultados dos seus produtos.</p>        </div>        <p>Suas publicações devem incluir:</p>        <ul>            <li>Descrição clara e verdadeira do que você oferece</li>            <li>Imagens reais do produto ou serviço</li>            <li>Preços transparentes sem custos ocultos</li>            <li>Condições de entrega ou prestação do serviço</li>        </ul>        <h2>4. Produtos digitais</h2>        <p>Se você vende produtos digitais (modelos, guias, cursos, arquivos, etc.), estes devem:</p>        <ul>            <li>Entregar exatamente o que é prometido na descrição</li>            <li>Ser da qualidade descrita</li>            <li>Estar livres de vírus, malware ou conteúdo prejudicial</li>            <li>Incluir instruções claras de uso ou acesso</li>            <li>Ser entregues no prazo anunciado</li>        </ul>        <p>Produtos digitais que não entregam o que foi prometido serão motivo de reclamação e possível remoção do anúncio.</p>        <h2>5. Direitos autorais e propriedade intelectual</h2>        <p>O Yayika respeita os direitos autorais e a propriedade intelectual. Se você acredita que seu conteúdo foi utilizado sem autorização:</p>        <ul>            <li>Envie um e-mail para <a href="mailto:copyright@yayika.com">copyright@yayika.com</a></li>            <li>Inclua: sua identificação, descrição do conteúdo original, localização do conteúdo infrator</li>            <li>Processaremos sua solicitação em um prazo de 72 horas</li>            <li>O conteúdo infrator será removido pendente de investigação</li>        </ul>        <h2>6. Remoção de conteúdo</h2>        <p>O Yayika reserva-se o direito de remover ou restringir conteúdo que:</p>        <ul>            <li>Viole direitos autorais ou propriedade intelectual</li>            <li>Contenha descrições enganosas ou falsas</li>            <li>Promova produtos ou serviços ilegais</li>            <li>Contenha material ofensivo, violento ou inadequado</li>            <li>Infrinja as normas da comunidade do Yayika</li>            <li>Não cumpra com as leis aplicáveis nos territórios onde o Yayika opera</li>        </ul>        <h2>7. Responsabilidade do criador</h2>        <p>Como criadora no Yayika, você é responsável por:</p>        <ul>            <li>Garantir que seu conteúdo é original e não infringe direitos de terceiros</li>            <li>Cumprir com as leis de proteção ao consumidor aplicáveis</li>            <li>Responder aos compradores de forma profissional e oportuna</li>            <li>Manter atualizadas as descrições e preços dos seus produtos</li>            <li>Cumprir com as obrigações fiscais e tributárias do seu país</li>        </ul>        <h2>8. Processo de reclamação por direitos autorais</h2>        <p>Seguindo as diretrizes da DMCA (Digital Millennium Copyright Act) e normativas equivalentes:</p>        <ol>            <li><strong>Notificação:</strong> Envie um e-mail para copyright@yayika.com com evidências da infração</li>            <li><strong>Avaliação:</strong> Nossa equipe revisará a solicitação em 72 horas</li>            <li><strong>Ação:</strong> O conteúdo infrator será removido e o usuário será notificado</li>            <li><strong>Contrarrecurso:</strong> O usuário afetado pode apresentar um contrarrecurso dentro de 14 dias</li>            <li><strong>Resolução:</strong> Uma decisão final será tomada com base nas evidências apresentadas</li>        </ol>        <h2>9. Contato</h2>        <p>Para dúvidas sobre esta política de conteúdo, envie um e-mail para <a href="mailto:contenido@yayika.com">contenido@yayika.com</a>.</p>    </main>    <footer>        <p>&copy; 2026 Yayika. Todos os direitos reservados.</p>        <p><a href="politica-cookies.html">Cookies</a> · <a href="politica-comunidad.html">Comunidade</a> · <a href="politica-contenido.html">Conteúdo</a></p>    </footer>  <!-- Security -->
+</head><body><nav>    <div class="nav-inner">        <a href="https://yayika.com" class="logo">yayi<span>ka</span></a>        <div class="nav-links">            <a href="https://yayika.com">Início</a>            <a href="https://yayika.com/terminos-pt.html">Termos</a>            <a href="https://yayika.com/privacidad-pt.html">Privacidade</a>        </div>    </div></nav><div class="hero"><h1>Regras da Comunidade, Moderação e Recursos</h1><p>Versão 3.0 · Atualizado em: 25 de dezembro de 2026 · Em vigor desde a sua publicação</p></div><div class="container"><section><p>Documentos relacionados: <a href="/terminos-pt.html">Termos</a> · <a
+href="/terminos-vendedoras-pt.html">Condições para vendedoras</a> · <a
+href="/politica-propiedad-intelectual-pt.html">Propriedade
+intelectual</a> · <a href="/politica-ia-pt.html">IA e Laura</a> · <a
+href="/anexo-regional-pt.html">Anexo regional</a></p>
+<p>Estas regras se aplicam a tudo o que é publicado na Yayika:
+publicações, comentários, reações, mensagens em círculos, perfis,
+anúncios da loja e qualquer conteúdo que você compartilhar. Elas fazem
+parte dos <a href="/terminos-pt.html">Termos</a>.</p>
+<hr /></section><section><h2 id="1-para-que-a-comunidade-existe">1. Para que a comunidade
+existe</h2>
+<p>Um espaço seguro para que mulheres adultas compartilhem experiências
+sobre bem-estar, ciclo, trabalho e dinheiro, se apoiem e aprendam.
+Cuidar desse espaço é tarefa de todas.</p></section><section><h2 id="2-o-que-esperamos">2. O que esperamos</h2>
+<ul>
+<li>Respeito, mesmo quando você não concorda.</li>
+<li>Compartilhar experiências próprias, sem apresentá-las como
+orientações médicas ou financeiras para as outras.</li>
+<li>Respeitar a privacidade: o que é compartilhado em um círculo fica no
+círculo.</li>
+<li>Avisar quando algo parecer prejudicial.</li>
+</ul></section><section><h2 id="3-o-que-não-é-permitido">3. O que não é permitido</h2>
+<p><strong>3.1. Conteúdo ilegal</strong>, segundo a lei do México ou do
+país da pessoa afetada: ameaças, incitação à violência, exploração ou
+abuso sexual de menores, tráfico de pessoas, venda de produtos
+proibidos, fraude, violação de direitos autorais ou marcas, divulgação
+de dados ou imagens íntimas sem consentimento, difamação, entre
+outros.</p>
+<p><strong>3.2. Assédio e violência</strong>: assédio, intimidação,
+insultos, ameaças, doxxing (publicar dados pessoais de alguém),
+perseguição.</p>
+<p><strong>3.3. Ódio e discriminação</strong> por origem, cor, etnia,
+religião, deficiência, orientação sexual, identidade de gênero, idade,
+condição de saúde, situação migratória ou qualquer outra condição.</p>
+<p><strong>3.4. Conteúdo sexual explícito</strong>, nudez e conteúdo que
+sexualize qualquer pessoa.</p>
+<p><strong>3.5. Automutilação</strong>: conteúdo que promova ou ensine a
+se machucar, o suicídio ou transtornos alimentares. Falar da sua
+experiência para pedir apoio <strong>é permitido</strong>; mostraremos
+recursos de ajuda.</p>
+<p><strong>3.6. Desinformação de saúde perigosa</strong>: recomendar
+abandonar tratamentos, doses de medicamentos, métodos "naturais"
+apresentados como contraceptivos seguros, ou curas falsas.</p>
+<p><strong>3.7. Spam, fraude e golpes</strong>: publicidade não
+autorizada, esquemas de pirâmide ou marketing multinível, links
+enganosos, phishing, pedir dinheiro ou dados bancários.</p>
+<p><strong>3.8. Falsidade de identidade</strong>: fingir ser outra
+pessoa, a Yayika ou uma profissional que você não é.</p>
+<p><strong>3.9. Conteúdo gerado com IA para enganar</strong>: imagens ou
+textos falsos sobre pessoas reais, ou remover etiquetas de "Gerado com
+IA".</p>
+<p><strong>3.10. Menores</strong>: a Yayika é só para maiores de 18
+anos. Não publique dados nem imagens identificáveis de crianças.</p>
+<p><strong>3.11. Vendas fora da loja</strong>: só é possível vender pela
+loja da comunidade e cumprindo as <a
+href="/terminos-vendedoras-pt.html">Condições para vendedoras</a>.</p></section><section><h2 id="4-como-moderamos">4. Como moderamos</h2>
+<p>4.1. Usamos <strong>filtros automáticos</strong> para detectar spam,
+palavras de ódio e links maliciosos, que podem ocultar um conteúdo
+enquanto uma pessoa o analisa. <strong>As suspensões e os encerramentos
+de conta são sempre decididos por uma pessoa.</strong></p>
+<p>4.2. Analisamos os conteúdos denunciados e, de forma proativa, alguns
+detectados pelos filtros.</p>
+<p>4.3. Podemos aplicar estas medidas, proporcionais à gravidade:</p>
+<ul>
+<li>ocultar ou remover um conteúdo, ou limitar a sua visibilidade;</li>
+<li>remover um anúncio da loja;</li>
+<li>advertência;</li>
+<li>suspensão temporária das funções da comunidade ou da conta;</li>
+<li>encerramento da conta.</li>
+</ul>
+<p>4.4. Escala habitual:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Conduta</th>
+<th>Medida habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Primeira falta leve (spam, publicidade não autorizada)</td>
+<td>Advertência e remoção do conteúdo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Segunda falta leve ou primeira moderada</td>
+<td>Suspensão da comunidade por 7 dias</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Falta grave (assédio, ódio, discriminação)</td>
+<td>Suspensão por 30 dias</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Falta muito grave ou reiterada</td>
+<td>Encerramento da conta</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>Fraude, phishing, ataques informáticos, abuso de menores, ameaças
+graves</td>
+<td>Encerramento imediato e, se for o caso, aviso às autoridades</td>
+</tr>
+</tbody>
+</table>
+<p>4.5. Antes de suspender alguém por publicar com frequência conteúdo
+manifestamente ilegal, ou por apresentar com frequência denúncias
+manifestamente infundadas, fazemos uma advertência. A suspensão é por um
+período razoável.</p>
+<p>4.6. Se um conteúdo levantar suspeita de um crime que ameace a vida
+ou a segurança de alguém, avisamos as autoridades competentes.</p></section><section><h2 id="5-como-denunciar-conteúdo">5. Como denunciar conteúdo</h2>
+<p>5.1. Use o botão <strong>"Denunciar"</strong> que aparece em cada
+publicação, comentário, mensagem, perfil ou anúncio. Você também pode
+escrever para <strong><a
+href="mailto:legal@yayika.com">legal@yayika.com</a></strong>. Você não
+precisa de conta para denunciar conteúdo ilegal por e-mail.</p>
+<p>5.2. Para que possamos agir, inclua:</p>
+<ul>
+<li>por que você acredita que o conteúdo é ilegal ou viola estas
+regras;</li>
+<li>o link ou a localização exata do conteúdo;</li>
+<li>o seu nome e e-mail (não é necessário se você denunciar abuso sexual
+de menores);</li>
+<li>uma declaração de que a denúncia é feita de boa-fé e de que as
+informações são exatas.</li>
+</ul>
+<p>5.3. Enviamos a você um <strong>aviso de recebimento</strong>,
+analisamos a denúncia com diligência e de forma objetiva e comunicamos a
+você <strong>a nossa decisão</strong> e as vias para contestá-la. Se
+usarmos meios automáticos para decidir, informaremos você.</p>
+<p>5.4. As denúncias por direitos autorais ou marcas seguem o
+procedimento de <a
+href="/politica-propiedad-intelectual-pt.html">Propriedade
+intelectual</a>.</p>
+<p>5.5. <strong>Não toleramos retaliações</strong> contra quem denuncia
+de boa-fé. A identidade de quem denuncia não é compartilhada com a
+pessoa denunciada, salvo se for necessária para resolver uma denúncia de
+propriedade intelectual ou se a lei exigir.</p></section><section><h2 id="6-explicamos-cada-decisão-e-você-pode-recorrer">6. Explicamos
+cada decisão e você pode recorrer</h2>
+<p>6.1. <strong>Exposição de motivos</strong>. Quando removemos ou
+limitamos o seu conteúdo, suspendemos ou encerramos a sua conta, ou
+removemos um anúncio da loja, enviamos a você, por e-mail e no app, uma
+explicação com:</p>
+<ul>
+<li>a medida que tomamos, o seu alcance e a sua duração;</li>
+<li>os fatos e as circunstâncias em que nos baseamos e se a medida
+decorreu de uma denúncia;</li>
+<li>se usamos meios automáticos para detectar ou decidir;</li>
+<li>a regra destas condições ou a lei que foi violada e por quê;</li>
+<li>como recorrer.</li>
+</ul>
+<p>Não enviamos essa explicação quando uma autoridade nos proíbe ou
+quando se trata de spam comercial em massa.</p>
+<p>6.2. <strong>Recurso interno</strong>. Você pode recorrer durante
+<strong>6 meses</strong> a partir da decisão, gratuitamente, pelo botão
+"Recorrer" da notificação ou escrevendo para <a
+href="mailto:legal@yayika.com">legal@yayika.com</a> com o assunto
+"Recurso". Quem fez a denúncia também pode recorrer, se não concordar
+com a nossa decisão. O recurso é analisado por uma pessoa diferente da
+que decidiu. Respondemos em no máximo <strong>15 dias</strong> e, se
+dermos razão a você, revertemos a medida sem demora.</p>
+<p>6.3. <strong>Outras vias</strong>. Se você mora na União Europeia,
+pode recorrer a um organismo de resolução extrajudicial de litígios
+certificado pelo coordenador dos serviços digitais do seu país;
+participaremos de boa-fé. Você sempre pode recorrer aos tribunais e às
+autoridades do seu país.</p></section><section><h2 id="7-ferramentas-para-você-se-cuidar">7. Ferramentas para você se
+cuidar</h2>
+<ul>
+<li><strong>Bloquear</strong> outra usuária: você deixa de ver o
+conteúdo dela e ela deixa de ver o seu.</li>
+<li><strong>Silenciar</strong> conversas ou círculos.</li>
+<li><strong>Publicar de forma anônima</strong> onde a comunidade
+permitir.</li>
+<li><strong>Sair</strong> de um círculo quando quiser.</li>
+<li><strong>Apagar</strong> as suas publicações a qualquer momento.</li>
+</ul>
+<p><mark>[[CONFIRMAR: verificar que bloquear y silenciar existen en web y app;
+si no, implementarlos (Apple 1.2); ver arreglos-de-codigo.md]]</mark></p></section><section><h2 id="8-ordens-de-autoridades">8. Ordens de autoridades</h2>
+<p>Cumprimos ordens válidas de autoridades competentes para agir contra
+conteúdo ilegal ou para entregar informações, com as garantias da <a
+href="/salud-del-consumidor-pt.html">Política de dados de saúde do
+consumidor, seção 6</a>. Informamos à autoridade o que fizemos e, salvo
+proibição, à usuária afetada.</p></section><section><h2 id="9-ponto-de-contato-e-representante-união-europeia">9. Ponto de
+contato e representante (União Europeia)</h2>
+<ul>
+<li><strong>Ponto de contato único</strong> para as autoridades da UE, a
+Comissão e as usuárias: <strong><a
+href="mailto:legal@yayika.com">legal@yayika.com</a></strong>. Idiomas:
+espanhol, inglês, português, francês e alemão.</li>
+<li><strong>Representante legal na UE</strong> (Regulamento dos Serviços
+Digitais): <mark>[[POR COMPLETAR: nombre, dirección y correo del representante
+DSA; puede ser el mismo representante del RGPD]]</mark></li>
+</ul></section><section><h2 id="10-reino-unido">10. Reino Unido</h2>
+<p>Para usuárias no Reino Unido, mantemos uma avaliação de riscos de
+conteúdo ilegal e de acesso de menores, um sistema de denúncias e
+reclamações e estas regras em linguagem clara. Como a Yayika é só para
+maiores de 18 anos, aplicamos verificação de idade no cadastro.
+<mark>[[CONFIRMAR: documentar la evaluación de riesgos de la Online Safety Act
+antes de ofrecer la comunidad en el Reino Unido]]</mark></p></section><section><h2 id="11-privacidade-na-comunidade">11. Privacidade na comunidade</h2>
+<p>Não compartilhe dados de saúde, endereço, telefone nem outros dados
+pessoais seus ou de terceiros em espaços públicos. Lembre-se de que o
+que você publica é visto pelas pessoas do espaço onde você publica.</p></section><section><h2 id="12-responsabilidade">12. Responsabilidade</h2>
+<p>O que cada usuária publica é responsabilidade de quem publica. Agimos
+com diligência quando tomamos conhecimento de um conteúdo ilegal. Isso
+não limita os direitos que a lei lhe garante.</p></section></div><footer>    <p>&copy; 2026 Yayika — Edgar Apolonio Aguilera. Todos os direitos reservados.</p>    <p style="margin-top: 0.5rem;">        <a href="https://yayika.com">Início</a> &middot;        <a href="https://yayika.com/terminos-pt.html">Termos</a> &middot;        <a href="https://yayika.com/privacidad-pt.html">Privacidade</a> &middot;        <a href="https://yayika.com/contacto-pt.html">Contato</a>    </p></footer>  <!-- Security -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" integrity="sha256-wIRQlqfEpnQfNirFBslMHH0n3GA7zBv2Slh/dvLb46E=" crossorigin="anonymous"></script>
   <script src="js/security.js"></script>
   <script src="js/cookie-banner.js"></script>
-</body></html>
+</body></html>
