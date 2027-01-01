@@ -258,21 +258,23 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--texto);mi
 // Inline Supabase init
 const SUPABASE_URL = 'https://odbhxiymteppgaqqdsoy.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kYmh4aXltdGVwcGdhcXFkc295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTc1NjUsImV4cCI6MjA5NTY3MzU2NX0.-AMG1zoszc05NJjAkXmm7kCZJuN3RA2OIzZRs221gkc';
-let supabase = null;
+// La biblioteca de Supabase ya declara la variable global `supabase`; con otro
+// `let supabase` el navegador detenía todo el script y la página no cargaba nada.
+let sb = null;
 let currentUser = null;
 let currentLang = localStorage.getItem('yayika_lang') || 'es';
 
 function initSupabase() {
   if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
-    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     return true;
   }
   return false;
 }
 
 async function checkAuth() {
-  if (!supabase) return;
-  const { data: { session } } = await supabase.auth.getSession();
+  if (!sb) return;
+  const { data: { session } } = await sb.auth.getSession();
   if (session?.user) {
     currentUser = session.user;
   } else {
@@ -339,7 +341,7 @@ const Achievements = {
   async _loadData() {
     try {
       // Get earned badges
-      const { data: badges } = await supabase
+      const { data: badges } = await sb
         .from('yayika_badges')
         .select('*')
         .eq('user_id', currentUser.id)
@@ -348,7 +350,7 @@ const Achievements = {
       this._earned = badges || [];
 
       // Get progress (XP, streak)
-      const { data: progress } = await supabase
+      const { data: progress } = await sb
         .from('yayika_progress')
         .select('xp_total, streak_days')
         .eq('user_id', currentUser.id)
