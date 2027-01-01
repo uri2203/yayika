@@ -446,7 +446,9 @@ const Achievements = {
   },
 
   _badgeCard(badge, isEarned) {
-    const date = badge.earnedAt ? new Date(badge.earnedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : '';
+    const lang = currentLang || 'es';
+    const locale = { es: 'es-MX', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' }[lang] || 'es-MX';
+    const date = badge.earnedAt ? new Date(badge.earnedAt).toLocaleDateString(locale, { day: 'numeric', month: 'short' }) : '';
     return `
       <div class="badge-card ${isEarned ? '' : 'locked'}" onclick="Achievements.showBadge('${badge.key}')" style="${isEarned ? '' : ''}">
         ${isEarned ? '<div class="badge-check">✓</div>' : ''}
