@@ -98,9 +98,17 @@ serve(async (req) => {
   // Si el correo es de una cuenta, se liga la solicitud a ella.
   let userId: string | null = null;
   try {
-    const r = await rest(`yayika_profiles?select=id&email=eq.${encodeURIComponent(email)}&limit=1`);
-    if (r.ok) { const rows = await r.json(); userId = rows?.[0]?.id ?? null; }
-  } catch (_) { /* sin cuenta: se guarda igual */ }
+    // Primero en las cuentas (función de la migración 024, solo para el servicio)...
+    const r = await rest("rpc/yayika_user_id_by_email", { method: "POST", body: JSON.stringify({ p_email: email }) });
+    if (r.ok) { const id = await r.json(); if (typeof id === "string" && id) userId = id; }
+  } catch (_) { /* sigue con el perfil */ }
+  if (!userId) {
+    try {
+      // ...y si no, en el perfil.
+      const r = await rest(`yayika_profiles?select=id&email=eq.${encodeURIComponent(email)}&limit=1`);
+      if (r.ok) { const rows = await r.json(); userId = rows?.[0]?.id ?? null; }
+    } catch (_) { /* sin cuenta: se guarda igual */ }
+  }
 
   let stored = false;
   try {
