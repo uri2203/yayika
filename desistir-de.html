@@ -58,7 +58,7 @@ a{color:#4E3470}
 </main>
 <script>
 (function(){
-  var T = {"ok": "Erledigt. Wir haben deinen Widerruf mit der Vorgangsnummer {ref} erhalten. Die Bestätigung ist per E-Mail unterwegs.", "okmail": "Falls du sie in ein paar Minuten nicht siehst, schau im Spam-Ordner nach.", "err": "Wir konnten deine Anfrage nicht speichern. Schreib an hola@yayika.com mit diesen Angaben, dann bearbeiten wir sie genauso.", "req": "Bitte Name, E-Mail und Produkt ausfüllen.", "sending": "Wird gesendet…", "review": "Prüfe deine Angaben. Mit der Bestätigung erklärst du den Widerruf des Kaufvertrags über:"};
+  var T = {"ok": "Erledigt. Wir haben deinen Widerruf mit der Vorgangsnummer {ref} erhalten. Die Bestätigung ist per E-Mail unterwegs.", "okmail": "Falls du sie in ein paar Minuten nicht siehst, schau im Spam-Ordner nach.", "nomail": "Erledigt. Wir haben deinen Widerruf mit der Vorgangsnummer {ref} gespeichert, konnten dir die Bestätigung aber nicht per E-Mail schicken. Bewahre diese Nummer als Nachweis auf; du kannst auch an hola@yayika.com schreiben.", "err": "Wir konnten deine Anfrage nicht speichern. Schreib an hola@yayika.com mit diesen Angaben, dann bearbeiten wir sie genauso.", "req": "Bitte Name, E-Mail und Produkt ausfüllen.", "sending": "Wird gesendet…", "review": "Prüfe deine Angaben. Mit der Bestätigung erklärst du den Widerruf des Kaufvertrags über:"};
   var FN = "https://odbhxiymteppgaqqdsoy.supabase.co/functions/v1/withdrawal-request", ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kYmh4aXltdGVwcGdhcXFkc295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTc1NjUsImV4cCI6MjA5NTY3MzU2NX0.-AMG1zoszc05NJjAkXmm7kCZJuN3RA2OIzZRs221gkc", LANG = "de";
   var f = document.getElementById('wdForm'), rv = document.getElementById('wdReview'), msg = document.getElementById('wdMsg');
   function val(id){ return document.getElementById(id).value.trim(); }
@@ -75,7 +75,7 @@ a{color:#4E3470}
     fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON },
       body: JSON.stringify({ name: val('wdName'), email: val('wdEmail'), product: val('wdProduct'), order: val('wdOrder'), purchase_date: val('wdDate'), lang: LANG, country: country(), confirmed: true }) })
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
-    .then(function(x){ if (!x.ok || !x.j.ref) throw new Error('fail'); rv.hidden = true; msg.textContent = T.ok.replace('{ref}', x.j.ref) + ' ' + T.okmail; })
+    .then(function(x){ if (!x.ok || !x.j.ref) throw new Error('fail'); rv.hidden = true; msg.textContent = x.j.receipt_sent === false ? T.nomail.replace('{ref}', x.j.ref) : T.ok.replace('{ref}', x.j.ref) + ' ' + T.okmail; })
     .catch(function(){ b.disabled = false; msg.textContent = T.err; });
   });
 })();

@@ -58,7 +58,7 @@ a{color:#4E3470}
 </main>
 <script>
 (function(){
-  var T = {"ok": "C'est fait. Nous avons reçu ta rétractation sous la référence {ref}. Nous t'avons envoyé l'accusé par e-mail.", "okmail": "Si tu ne le vois pas dans quelques minutes, regarde tes spams.", "err": "Nous n'avons pas pu enregistrer ta demande. Écris à hola@yayika.com avec ces informations et nous la traiterons de la même façon.", "req": "Remplis le nom, l'e-mail et le produit.", "sending": "Envoi…", "review": "Vérifie tes informations. En confirmant, tu déclares te rétracter du contrat d'achat de :"};
+  var T = {"ok": "C'est fait. Nous avons reçu ta rétractation sous la référence {ref}. Nous t'avons envoyé l'accusé par e-mail.", "okmail": "Si tu ne le vois pas dans quelques minutes, regarde tes spams.", "nomail": "C'est fait. Nous avons enregistré ta rétractation sous la référence {ref}, mais nous n'avons pas pu t'envoyer l'accusé par e-mail. Garde cette référence comme preuve ; tu peux aussi écrire à hola@yayika.com.", "err": "Nous n'avons pas pu enregistrer ta demande. Écris à hola@yayika.com avec ces informations et nous la traiterons de la même façon.", "req": "Remplis le nom, l'e-mail et le produit.", "sending": "Envoi…", "review": "Vérifie tes informations. En confirmant, tu déclares te rétracter du contrat d'achat de :"};
   var FN = "https://odbhxiymteppgaqqdsoy.supabase.co/functions/v1/withdrawal-request", ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kYmh4aXltdGVwcGdhcXFkc295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTc1NjUsImV4cCI6MjA5NTY3MzU2NX0.-AMG1zoszc05NJjAkXmm7kCZJuN3RA2OIzZRs221gkc", LANG = "fr";
   var f = document.getElementById('wdForm'), rv = document.getElementById('wdReview'), msg = document.getElementById('wdMsg');
   function val(id){ return document.getElementById(id).value.trim(); }
@@ -75,7 +75,7 @@ a{color:#4E3470}
     fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': ANON },
       body: JSON.stringify({ name: val('wdName'), email: val('wdEmail'), product: val('wdProduct'), order: val('wdOrder'), purchase_date: val('wdDate'), lang: LANG, country: country(), confirmed: true }) })
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
-    .then(function(x){ if (!x.ok || !x.j.ref) throw new Error('fail'); rv.hidden = true; msg.textContent = T.ok.replace('{ref}', x.j.ref) + ' ' + T.okmail; })
+    .then(function(x){ if (!x.ok || !x.j.ref) throw new Error('fail'); rv.hidden = true; msg.textContent = x.j.receipt_sent === false ? T.nomail.replace('{ref}', x.j.ref) : T.ok.replace('{ref}', x.j.ref) + ' ' + T.okmail; })
     .catch(function(){ b.disabled = false; msg.textContent = T.err; });
   });
 })();
