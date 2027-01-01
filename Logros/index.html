@@ -334,7 +334,10 @@ const Achievements = {
     await checkAuth();
     if (!currentUser) return;
 
-    this._render();
+    // Primero se pintan las insignias bloqueadas y luego llegan los datos (antes
+    // llamaba a this._render(), que no existe, y la página se quedaba vacía).
+    this._updateHero();
+    this._renderBadges();
     await this._loadData();
     this._setupFilters();
   },
@@ -355,7 +358,7 @@ const Achievements = {
         .from('yayika_progress')
         .select('xp_total, streak_days')
         .eq('user_id', currentUser.id)
-        .single();
+        .maybeSingle();
 
       this._xp = progress?.xp_total || 0;
       this._streak = progress?.streak_days || 0;
