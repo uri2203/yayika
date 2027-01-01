@@ -262,7 +262,8 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // `let supabase` el navegador detenía todo el script y la página no cargaba nada.
 let sb = null;
 let currentUser = null;
-let currentLang = localStorage.getItem('yayika_lang') || 'es';
+// i18n.js ya declara currentLang; declararla otra vez detenía el script de la página.
+if (typeof currentLang === 'undefined') { window.currentLang = localStorage.getItem('yayika_lang') || 'es'; }
 
 function initSupabase() {
   if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
